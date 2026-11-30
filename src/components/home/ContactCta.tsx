@@ -1,5 +1,6 @@
-import { siteConfig, whatsappHref } from "@/config/site";
-import { MailIcon, PhoneIcon, WhatsAppIcon } from "../icons";
+import { whatsappHref } from "@/config/site";
+import { ContactDialog } from "../contact/ContactDialog";
+import { WhatsAppIcon } from "../icons";
 
 export function ContactCta() {
   return (
@@ -9,14 +10,19 @@ export function ContactCta() {
           <span className="eyebrow eyebrow--light">Parlons de votre projet</span>
           <h2>Prêt à démarrer ? Nous vous répondons rapidement.</h2>
           <p>
-            Décrivez-nous votre besoin par téléphone, WhatsApp ou e-mail. Un
-            conseiller vous recontacte pour étudier votre situation.
+            Remplissez notre fiche d&apos;évaluation en ligne ou retrouvez toutes nos
+            coordonnées sur la page contact. Un conseiller vous recontacte pour
+            étudier votre situation.
           </p>
         </div>
 
         <div className="cta-band__actions">
+          <ContactDialog
+            buttonClassName="btn btn--light btn--lg"
+            buttonLabel="Demander une évaluation"
+          />
           <a
-            className="btn btn--light btn--lg"
+            className="btn btn--whatsapp btn--lg"
             href={whatsappHref()}
             target="_blank"
             rel="noopener noreferrer"
@@ -24,13 +30,8 @@ export function ContactCta() {
             <WhatsAppIcon size={18} />
             Discuter sur WhatsApp
           </a>
-          <a className="btn btn--outline-light btn--lg" href={siteConfig.phoneHref}>
-            <PhoneIcon size={18} />
-            {siteConfig.phoneDisplay}
-          </a>
-          <a className="cta-band__mail" href={`mailto:${siteConfig.email}`}>
-            <MailIcon size={17} />
-            {siteConfig.email}
+          <a className="btn btn--outline-light btn--lg" href="/contact">
+            Voir la page contact
           </a>
         </div>
       </div>

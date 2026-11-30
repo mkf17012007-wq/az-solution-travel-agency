@@ -1,9 +1,15 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import { ContactCta } from "@/components/home/ContactCta";
 import { PageHero } from "@/components/PageHero";
 import { SectionHeading } from "@/components/SectionHeading";
 import { siteConfig } from "@/config/site";
-import { aboutTimeline } from "@/content/pages";
+import {
+  aboutTimeline,
+  companyDepartments,
+  founderProfile,
+  teamImageSrc
+} from "@/content/pages";
 import { steps } from "@/content/home";
 import { CheckIcon, ShieldIcon, UsersIcon } from "@/components/icons";
 
@@ -14,6 +20,11 @@ export const metadata: Metadata = {
 };
 
 export default function AboutPage() {
+  const teamImage = teamImageSrc ? `url(${teamImageSrc})` : "none";
+  const founderImage = founderProfile.photoSrc
+    ? `url(${founderProfile.photoSrc})`
+    : "none";
+
   return (
     <>
       <PageHero
@@ -27,16 +38,17 @@ export default function AboutPage() {
           <div>
             <span className="eyebrow">Notre histoire</span>
             <h2 className="section-title">Deux villes, une seule ambition</h2>
-            <p>
-              Créée en {siteConfig.foundedYear}, AZ Solution accompagne les particuliers et les
-              entreprises à Douala, Yaoundé et au-delà. Ce qui a commencé avec l'immigration
-              et le voyage s'est élargi à d'autres services, toujours avec la même exigence
-              dans le suivi des dossiers.
+              <p>
+              Fondée en {siteConfig.foundedYear} par M. Wandji Loïc, AZ Solution accompagne les
+              particuliers et les entreprises à Douala, Yaoundé et à l&apos;international. Ce
+              qui a commencé avec l&apos;immigration et le voyage (AZ Solution Travel Agency)
+              s&apos;est élargi à cinq autres pôles complémentaires, toujours avec la même
+              exigence dans le suivi des dossiers.
             </p>
             <p>
-              Notre fondateur et notre équipe ont construit l'entreprise autour d'un principe
-              simple : expliquer clairement, vérifier avec soin et rester joignable. Chaque
-              demande est traitée comme un projet singulier, jamais comme une formalité.
+              Notre organisation interne — accueil, pôle commercial, pôle technique et
+              conseillers de suivi — repose sur un principe simple : expliquer clairement,
+              vérifier avec soin et rester joignable à chaque étape.
             </p>
           </div>
           <ol className="timeline" role="list">
@@ -54,6 +66,32 @@ export default function AboutPage() {
       </section>
 
       <section className="section section--muted">
+        <div className="container founder-section">
+          <div
+            className="founder-photo"
+            role="img"
+            aria-label={
+              founderProfile.photoSrc
+                ? `${founderProfile.name} — ${founderProfile.role}`
+                : "Photo du PDG d'AZ Solution à ajouter"
+            }
+            style={{ "--img": founderImage } as CSSProperties}
+          >
+            {!founderProfile.photoSrc && (
+              <span>Photo du PDG à ajouter (public/images/pdg-az.jpg)</span>
+            )}
+          </div>
+          <div className="founder-content">
+            <span className="eyebrow">Direction</span>
+            <h2 className="section-title">{founderProfile.name}</h2>
+            <p className="founder-role">{founderProfile.role}</p>
+            <blockquote className="founder-quote">« {founderProfile.quote} »</blockquote>
+            <p className="founder-bio">{founderProfile.bio}</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
         <div className="container team-section">
           <div>
             <SectionHeading
@@ -77,8 +115,36 @@ export default function AboutPage() {
               </div>
             </div>
           </div>
-          <div className="team-photo" role="img" aria-label="Photo de l'équipe AZ Solution à ajouter">
-            <span>Photo de l'équipe à ajouter</span>
+          <div
+            className="team-photo"
+            role="img"
+            aria-label={
+              teamImageSrc
+                ? "L'équipe AZ Solution"
+                : "Photo de l'équipe AZ Solution à ajouter"
+            }
+            style={{ "--img": teamImage } as CSSProperties}
+          >
+            {!teamImageSrc && <span>Photo de l&apos;équipe à ajouter</span>}
+          </div>
+        </div>
+      </section>
+
+      <section className="section section--muted">
+        <div className="container">
+          <SectionHeading
+            eyebrow="Organisation"
+            title="Nos pôles opérationnels"
+            lead="Quatre services coordonnés pour assurer l'accueil, le conseil, la logistique voyage et le suivi de votre dossier."
+          />
+          <div className="process">
+            {companyDepartments.map((dept, index) => (
+              <article className="process__step" key={dept.title}>
+                <span className="process__num">{String(index + 1).padStart(2, "0")}</span>
+                <h3>{dept.title}</h3>
+                <p>{dept.text}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>

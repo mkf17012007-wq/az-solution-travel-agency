@@ -17,9 +17,6 @@ export function Header() {
   const pathname = usePathname();
   const close = () => setOpen(false);
   const linkHref = (href: string) => {
-    if (href === "#contact") {
-      return "#contact";
-    }
     if (href.startsWith("#")) {
       return pathname === "/" ? href : `/${href}`;
     }
@@ -54,7 +51,7 @@ export function Header() {
           </nav>
 
           <div className="header-actions">
-            <a className="btn btn--primary btn--sm header-cta" href={linkHref("#contact")}>
+            <a className="btn btn--primary btn--sm header-cta" href="/contact">
               Prendre contact
               <ArrowRightIcon size={16} />
             </a>
@@ -90,7 +87,7 @@ export function Header() {
           ))}
         </nav>
         <div className="mobile-menu__actions">
-          <a className="btn btn--primary btn--block" href={linkHref("#contact")} onClick={close}>
+          <a className="btn btn--primary btn--block" href="/contact" onClick={close}>
             Prendre contact
           </a>
           <a

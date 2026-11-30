@@ -3,6 +3,7 @@ import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { AnalyticsTracker } from "@/components/AnalyticsTracker";
 import { siteConfig } from "@/config/site";
 
 const siteUrl = `https://${siteConfig.domain}`;
@@ -67,6 +68,7 @@ export default function RootLayout({
         <main id="main">{children}</main>
         <Footer />
         <WhatsAppButton />
+        <AnalyticsTracker />
       </body>
     </html>
   );

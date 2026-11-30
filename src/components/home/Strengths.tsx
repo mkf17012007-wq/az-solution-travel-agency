@@ -17,7 +17,7 @@ export function Strengths() {
             Notre approche est simple : comprendre votre situation, vous expliquer
             chaque étape sans jargon, et rester à vos côtés jusqu&apos;au bout.
           </p>
-          <a className="btn btn--primary" href="#contact">
+          <a className="btn btn--primary" href="/contact">
             Contacter l&apos;équipe
           </a>
         </div>

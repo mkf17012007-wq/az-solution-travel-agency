@@ -107,6 +107,7 @@ export type Testimonial = {
   quote: string;
   name: string;
   service: string;
+  serviceSlug: string;
 };
 
 export const testimonials: Testimonial[] = [
@@ -114,19 +115,22 @@ export const testimonials: Testimonial[] = [
     quote:
       "Mon dossier de visa études a été préparé avec rigueur et suivi jusqu'au bout. Je recommande vivement AZ Solution.",
     name: "Aïcha N.",
-    service: "Visa études"
+    service: "Visa études",
+    serviceSlug: "immigration"
   },
   {
     quote:
       "Les cours d'anglais m'ont réellement aidé à réussir mon test. Des formateurs à l'écoute et disponibles.",
     name: "Samuel T.",
-    service: "Cours de langues"
+    service: "Cours de langues",
+    serviceSlug: "cours-de-langues"
   },
   {
     quote:
       "Une équipe sérieuse et disponible. Mon puits a été réalisé dans les délais annoncés.",
     name: "Famille Tchoumi",
-    service: "Puits & aménagement"
+    service: "Puits & aménagement",
+    serviceSlug: "puits-et-amenagement"
   }
 ];
 

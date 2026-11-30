@@ -1,10 +1,12 @@
 import Image from "next/image";
+import Link from "next/link";
 import { siteConfig, whatsappHref } from "@/config/site";
 import { services } from "@/content/home";
 import {
   ClockIcon,
   FacebookIcon,
   InstagramIcon,
+  LinkedInIcon,
   MailIcon,
   MapPinIcon,
   PhoneIcon,
@@ -15,7 +17,8 @@ export function Footer() {
   const year = new Date().getFullYear();
   const socials = [
     { href: siteConfig.socials.facebook, label: "Facebook", icon: FacebookIcon },
-    { href: siteConfig.socials.instagram, label: "Instagram", icon: InstagramIcon }
+    { href: siteConfig.socials.instagram, label: "Instagram", icon: InstagramIcon },
+    { href: siteConfig.socials.linkedin, label: "LinkedIn", icon: LinkedInIcon }
   ].filter((item) => item.href);
 
   return (
@@ -109,6 +112,11 @@ export function Footer() {
           <span>
             © {year} {siteConfig.legalName}. Tous droits réservés.
           </span>
+          <div className="site-footer__legal-links">
+            <Link href="/mentions-legales">Mentions légales</Link>
+            <Link href="/confidentialite">Confidentialité</Link>
+            <Link href="/admin">Espace admin</Link>
+          </div>
         </div>
       </div>
     </footer>

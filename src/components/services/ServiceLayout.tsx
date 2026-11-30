@@ -1,9 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { mailtoHref, whatsappHref } from "@/config/site";
 import { services } from "@/content/home";
 import type { ServicePageData } from "@/content/services";
-import { ArrowRightIcon, CheckIcon, MailIcon, WhatsAppIcon } from "../icons";
+import type { FormMode } from "@/lib/contactSchema";
+import { ContactDialog } from "../contact/ContactDialog";
+import { ArrowRightIcon, CheckIcon } from "../icons";
 import { SectionHeading } from "../SectionHeading";
 import { ServiceCta } from "./ServiceCta";
 
@@ -11,9 +12,46 @@ type ServiceLayoutProps = {
   page: ServicePageData;
 };
 
+const dedicatedFormConfig: Partial<
+  Record<
+    string,
+    {
+      mode: FormMode;
+      eyebrow: string;
+      title: string;
+      lead: string;
+      submitLabel: string;
+    }
+  >
+> = {
+  "cours-de-langues": {
+    mode: "cours-de-langues",
+    eyebrow: "Inscription",
+    title: "Demander une inscription aux cours de langues",
+    lead: "Indiquez la langue souhaitée, votre niveau actuel et vos disponibilités pour recevoir notre programme.",
+    submitLabel: "Envoyer ma demande d'inscription"
+  },
+  placement: {
+    mode: "placement",
+    eyebrow: "Candidature ou recrutement",
+    title: "Déposer une candidature ou un besoin en personnel",
+    lead: "Que vous soyez candidat ou entreprise, décrivez le profil recherché pour une mise en relation ciblée.",
+    submitLabel: "Transmettre ma demande de placement"
+  },
+  "puits-et-amenagement": {
+    mode: "puits-et-amenagement",
+    eyebrow: "Devis travaux",
+    title: "Demander une étude et un devis pour vos travaux",
+    lead: "Précisez la nature du projet et la localisation du site pour planifier une visite technique et un devis.",
+    submitLabel: "Demander mon devis"
+  }
+};
+
 export function ServiceLayout({ page }: ServiceLayoutProps) {
-  const message = `Bonjour AZ Solution, je souhaite obtenir des informations sur ${page.title}.`;
   const related = services.filter((service) => service.slug !== page.slug);
+  const dedicatedForm = dedicatedFormConfig[page.slug];
+  const formServiceSlug =
+    page.parent?.href === "/services/immigration" ? "immigration" : page.slug;
 
   return (
     <>
@@ -37,21 +75,13 @@ export function ServiceLayout({ page }: ServiceLayoutProps) {
             <h1>{page.title}</h1>
             <p className="service-hero__lead">{page.lead}</p>
             <div className="service-hero__actions">
-              <a
-                className="btn btn--primary btn--lg"
-                href={whatsappHref(message)}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <WhatsAppIcon size={18} />
-                Demander des informations
-              </a>
-              <a
-                className="btn btn--ghost btn--lg"
-                href={mailtoHref(`Information — ${page.title}`)}
-              >
-                <MailIcon size={18} />
-                Nous écrire
+              <ContactDialog
+                buttonClassName="btn btn--primary btn--lg"
+                buttonLabel="Demander une évaluation"
+                defaultServices={[formServiceSlug]}
+              />
+              <a className="btn btn--ghost btn--lg" href="/contact">
+                Nous contacter
               </a>
             </div>
           </div>
@@ -154,7 +184,29 @@ export function ServiceLayout({ page }: ServiceLayoutProps) {
         </div>
       </section>
 
-      <ServiceCta title={page.title} />
+      {dedicatedForm && (
+        <section className="section" id="formulaire-dedie">
+          <div className="container dedicated-form-section">
+            <SectionHeading
+              align="left"
+              eyebrow={dedicatedForm.eyebrow}
+              title={dedicatedForm.title}
+              lead={dedicatedForm.lead}
+            />
+            <ContactDialog
+              buttonClassName="btn btn--primary btn--lg"
+              buttonLabel={dedicatedForm.submitLabel}
+              mode={dedicatedForm.mode}
+              defaultServices={[formServiceSlug]}
+              submitLabel={dedicatedForm.submitLabel}
+              dialogEyebrow={dedicatedForm.eyebrow}
+              dialogTitle={dedicatedForm.title}
+            />
+          </div>
+        </section>
+      )}
+
+      <ServiceCta title={page.title} slug={formServiceSlug} />
     </>
   );
 }

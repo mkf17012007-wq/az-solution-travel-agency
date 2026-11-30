@@ -6,44 +6,44 @@ Ce document décrit les phases, les tâches et les critères d'acceptation. Il s
 
 ---
 
-## Phase 0 — Cadrage & socle technique
+## Phase 0 — Cadrage & socle technique (TERMINÉE)
 **Objectif :** disposer d'une base de code propre, versionnée et exécutable.
 
-- [ ] Projet Next.js (TypeScript, App Router) initialisé.
-- [ ] Structure de dossiers : `src/app`, `src/components`, `src/config`, `src/content`, `public`.
-- [ ] Config centralisée du site (`src/config/site.ts`) : nom, coordonnées, WhatsApp, réseaux — **valeurs provisoires marquées à remplacer**.
-- [ ] `.gitignore`, README minimal.
-- [ ] `npm run dev` et `npm run build` opérationnels.
+- [x] Projet Next.js (TypeScript, App Router) initialisé.
+- [x] Structure de dossiers : `src/app`, `src/components`, `src/config`, `src/content`, `public`.
+- [x] Config centralisée du site (`src/config/site.ts`) : nom, coordonnées, WhatsApp, réseaux — **valeurs provisoires marquées à remplacer**.
+- [x] `.gitignore`, README minimal.
+- [x] `npm run dev` et `npm run build` opérationnels.
 
 **Acceptation :** le projet démarre et compile sans erreur.
 
 ---
 
-## Phase 1 — Charte & layout global
+## Phase 1 — Charte & layout global (TERMINÉE)
 **Objectif :** identité visuelle et navigation communes à toutes les pages.
 
-- [ ] Design tokens CSS (couleurs, typographie, espacements, rayons, ombres).
-- [ ] Charte provisoire cohérente (le client fournira logo/couleurs/polices ; tout est centralisé pour remplacement rapide).
-- [ ] Header : logo texte, menu fixe, navigation mobile (menu burger accessible), CTA « Prendre contact ».
-- [ ] Footer : coordonnées, plan du site, mentions, réseaux.
-- [ ] Bouton WhatsApp flottant visible sur toutes les pages (message prérempli).
-- [ ] Composants de base : boutons, cartes, conteneur, section.
+- [x] Design tokens CSS (couleurs, typographie, espacements, rayons, ombres).
+- [x] Charte provisoire cohérente (le client fournira logo/couleurs/polices ; tout est centralisé pour remplacement rapide).
+- [x] Header : logo texte, menu fixe, navigation mobile (menu burger accessible), CTA « Prendre contact ».
+- [x] Footer : coordonnées, plan du site, mentions, réseaux.
+- [x] Bouton WhatsApp flottant visible sur toutes les pages (message prérempli).
+- [x] Composants de base : boutons, cartes, conteneur, section.
 
 **Acceptation :** header/footer/WhatsApp fonctionnels sur mobile, tablette, desktop.
 
 ---
 
-## Phase 2 — Page d'accueil (LIVRAISON EN COURS)
+## Phase 2 — Page d'accueil (TERMINÉE)
 **Objectif :** présenter AZ Solution et orienter vers le bon service.
 
 Sections (cf. CDC §4) :
-- [ ] Hero : accroche + sous-titre + CTA principal (contact) + CTA secondaire (services).
-- [ ] Mise en avant AZ Solution Travel Agency (offre phare : immigration/voyage).
-- [ ] Blocs des 6 services (Immigration, Cours de langues, Placement, Puits & aménagement, Immobilier, Auto-école) avec liens.
-- [ ] Processus en 5 étapes.
-- [ ] 2 à 3 témoignages (données provisoires).
-- [ ] Atouts de l'entreprise.
-- [ ] Bandeau CTA contact (en attendant le formulaire de la Phase 5 : e-mail + WhatsApp).
+- [x] Hero : accroche + sous-titre + CTA principal (contact) + CTA secondaire (services).
+- [x] Mise en avant AZ Solution Travel Agency (offre phare : immigration/voyage).
+- [x] Blocs des 6 services (Immigration, Cours de langues, Placement, Puits & aménagement, Immobilier, Auto-école) avec liens.
+- [x] Processus en 5 étapes.
+- [x] 2 à 3 témoignages (données provisoires).
+- [x] Atouts de l'entreprise.
+- [x] Bandeau CTA contact (en attendant le formulaire de la Phase 5 : e-mail + WhatsApp).
 
 **Acceptation :** page responsive, lisible, rapide, sans lien mort ; métadonnées SEO de base ; le CTA prépare l'arrivée du formulaire.
 
@@ -62,49 +62,47 @@ Sections (cf. CDC §4) :
 
 ---
 
-## Phase 4 — Pages institutionnelles & conversion (EN COURS)
+## Phase 4 — Pages institutionnelles & conversion (SOCLE TERMINÉ — contenus client en attente)
 - [x] À propos (histoire depuis 2022, fondateur, équipe, traitement de dossier).
-- [x] Témoignages (cartes texte + emplacements photos/vidéos ; filtre par service à ajouter).
-- [x] Contact (photo équipe à fournir, formulaire avec services + créneau, coordonnées, horaires).
-- [ ] Mentions légales & politique de confidentialité (textes client à fournir).
-- [ ] Carte Google Maps et réseaux sociaux (informations client à fournir).
+- [x] Témoignages (cartes texte + filtre par service + emplacements photos/vidéos).
+- [x] Contact (emplacement photo équipe, coordonnées, horaires, bouton d'évaluation ouvrant la fiche flotante).
+- [x] Mentions légales & politique de confidentialité (pages `/mentions-legales` et `/confidentialite` + liens footer ; RCCM/NIU/hébergeur à compléter).
+- [ ] Carte Google Maps et réseaux sociaux (emplacements prêts dans `site.ts` / Footer, URLs client à fournir).
 
 **Acceptation :** parcours de contact complet et lisible.
 
 ---
 
-## Phase 5 — Formulaires & anti-spam
+## Phase 5 — Formulaires & anti-spam (SOCLE TERMINÉ — clés SMTP / Turnstile à configurer)
 **Objectif :** chaque demande devient une fiche d'évaluation exploitable par le service commercial.
 
-- [ ] Formulaire de contact avec **service souhaité obligatoire** (les 6 services de `src/content/home.ts`) : nom, téléphone, e-mail, service, message.
+- [x] Formulaire de contact avec **service souhaité obligatoire** (les 6 services de `src/content/home.ts`) : nom, téléphone, e-mail, service, message.
   - Ce champ sert à **l'évaluation/qualification de la demande** et au routage interne : aucune demande sans service.
-- [ ] Envoi de la demande **par e-mail au service commercial AZ** (adresse exacte à fournir par le client).
-- [ ] **Notification de la même demande vers les différents numéros WhatsApp d'AZ** (message prérempli incluant les détails de la demande).
-- [ ] Accusé de réception au visiteur.
-- [ ] Protection anti-spam (honeypot + Turnstile + rate-limit).
-- [ ] Formulaires dédiés : inscription cours, candidature placement, devis puits.
-- [ ] Validation serveur + messages d'erreur clairs.
+- [x] Envoi de la demande **par e-mail au service commercial AZ** via SMTP (`nodemailer`, adresse configurable dans `.env` / `siteConfig.email`).
+- [x] **Notification de la même demande vers les différents numéros WhatsApp d'AZ** (`siteConfig.whatsappContacts`, Option A sans coût supplémentaire avec fiche préremplie vers le Chef du service commercial `+237 6 51 78 70 79`).
+- [x] Accusé de réception au visiteur (lorsqu'un e-mail est renseigné et SMTP configuré).
+- [x] Protection anti-spam (honeypot + rate-limit + Cloudflare Turnstile activé dès que `TURNSTILE_SECRET` et `NEXT_PUBLIC_TURNSTILE_SITE_KEY` sont renseignés).
+- [x] Formulaires dédiés : inscription cours, candidature placement, devis puits.
+- [x] Validation serveur + messages d'erreur clairs (`/api/contact`).
 
 **Acceptation :** envoi fiable vers l'e-mail commercial **et** tous les numéros WhatsApp ; chaque demande indique le service ; aucune donnée sensible demandée.
 
 ---
 
-## Phase 6 — Sanity (CMS & admin)
-- [ ] Schémas : service, témoignage (statut brouillon/publié), galerie, tarif, paramètres du site, équipe, FAQ.
-- [ ] Studio admin pour édition des textes, tarifs et témoignages.
-- [ ] Dépôt de témoignage visiteur → modération avant publication.
-- [ ] Aperçu/ISR et images via CDN Sanity.
-
-**Acceptation :** le client édite le contenu sans développeur.
+## Phase 6 — Administration, analytique & CMS
+- [x] Espace administrateur (`/admin`) protégé par mot de passe (`ADMIN_PASSWORD` dans `.env`).
+- [x] Tableau de bord analytique : pages vues, visiteurs uniques, clics WhatsApp, **service le plus demandé**, répartition par ville/bureau (`Douala` / `Yaoundé`), dernières demandes.
+- [x] Gestion des témoignages vidéo en streaming (liens YouTube, Facebook, Instagram, TikTok, Vimeo sans stockage lourd sur le serveur).
+- [ ] Option CMS Sanity (si édition complète multi-utilisateurs souhaitée : schémas service, tarif, FAQ, galerie, équipe).
 
 ---
 
-## Phase 7 — SEO, analytics, performance, accessibilité
-- [ ] Métadonnées par page, `sitemap.xml`, `robots.txt`.
-- [ ] JSON-LD `LocalBusiness`/`Organization`, Open Graph.
-- [ ] Analytics respectueux (Plausible) + événements clics WhatsApp/formulaires.
+## Phase 7 — SEO, analytics, performance, accessibilité (EN COURS)
+- [x] Métadonnées par page, `sitemap.xml`, `robots.txt`.
+- [x] JSON-LD `LocalBusiness`, Open Graph.
+- [x] Analytics interne respectueux (`/admin`) + événements clics WhatsApp/formulaires (option Plausible en complément si souhaité).
 - [ ] Bandeau cookies si nécessaire.
-- [ ] Optimisation images, Core Web Vitals, socle accessibilité (contrastes, alt, clavier).
+- [ ] Optimisation images (`public/images/*.jpg`), Core Web Vitals, socle accessibilité (contrastes, alt, clavier).
 
 **Acceptation :** scores Lighthouse corrects, indexation prête.
 
@@ -130,4 +128,6 @@ Sections (cf. CDC §4) :
 - Commits : `feat:`, `fix:`, `refactor:`, `docs:`, `chore:`.
 - Mobile-first, pages légères, aucune promesse de résultat (mentions légales).
 - Le formulaire de contact est la source de l'évaluation : le **service demandé** est toujours renseigné et transmis (e-mail + WhatsApp).
+- Tous les appels à l'évaluation (« Demander une évaluation », devis, inscription, candidature) ouvrent **la fiche flotante** (`ContactDialog`) via un bouton ; aucun formulaire d'évaluation n'est affiché en direct dans une page.
+- Tous les appels à « contact » (« Prendre contact », « Contacter l'équipe », « Nous contacter », « Nous écrire ») renvoient vers **la page `/contact`**, qui affiche uniquement les coordonnées et le bouton d'évaluation ouvrant la fiche flotante.
 - Architecture multi-pages (Phases 3 & 4) : chaque service et page institutionnelle a sa propre route, pas seulement des ancres.

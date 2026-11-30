@@ -30,10 +30,14 @@ export default function ContactPage() {
           <div
             className="team-photo team-photo--large"
             role="img"
-            aria-label="Photo de l'équipe AZ Solution à ajouter"
+            aria-label={
+              teamImageSrc
+                ? "L'équipe AZ Solution"
+                : "Photo de l'équipe AZ Solution à ajouter"
+            }
             style={{ "--img": teamImage } as CSSProperties}
           >
-            <span>Photo de l'équipe AZ Solution à ajouter</span>
+            {!teamImageSrc && <span>Photo de l&apos;équipe AZ Solution à ajouter</span>}
           </div>
 
           <div className="contact-page__details">
@@ -84,29 +88,20 @@ export default function ContactPage() {
       <section className="section section--muted" id="contact">
         <div className="container contact-page__appointment">
           <div>
-            <span className="eyebrow">Rendez-vous</span>
+            <span className="eyebrow">Rendez-vous &amp; évaluation</span>
             <h2 className="section-title">Choisissez un créneau qui vous arrange</h2>
             <p>
-              Remplissez le formulaire en indiquant le ou les services qui vous intéressent et
-              la tranche horaire qui vous convient. Nous vous recontactons pour confirmer
-              l&apos;échange avec un agent.
+              Cliquez sur « Évaluer ma demande » pour ouvrir la fiche flottante. Indiquez le ou
+              les services qui vous intéressent et la tranche horaire qui vous convient. Votre
+              fiche est préparée pour notre service commercial (e-mail et WhatsApp).
             </p>
             <ol className="contact-page__steps" role="list">
               <li>Vous indiquez vos coordonnées et vos disponibilités.</li>
               <li>Vous précisez le service souhaité et votre message.</li>
-              <li>Un agent d&apos;AZ Solution vous rappelle sous peu.</li>
+              <li>Vous envoyez la fiche au Chef du service commercial qui vous rappelle.</li>
             </ol>
             <div className="contact-page__actions">
-              <ContactDialog />
-              <a
-                className="btn btn--ghost"
-                href={whatsappHref()}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <WhatsAppIcon size={18} />
-                Passer directement sur WhatsApp
-              </a>
+              <ContactDialog buttonLabel="Évaluer ma demande" />
             </div>
           </div>
         </div>

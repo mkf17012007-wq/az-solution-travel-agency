@@ -27,13 +27,51 @@ export const aboutTimeline: TimelineItem[] = [
   }
 ];
 
+export type FounderProfile = {
+  name: string;
+  role: string;
+  quote: string;
+  bio: string;
+  photoSrc: string;
+};
+
+export const founderProfile: FounderProfile = {
+  name: "M. Wandji Loïc",
+  role: "Fondateur & Directeur Général — AZ Solution SARL",
+  quote:
+    "Chaque démarche est un projet de vie. Notre engagement est de vous offrir un accompagnement clair, rigoureux et humain à chaque étape.",
+  bio: "Fondateur d'AZ Solution SARL en 2022, M. Wandji Loïc dirige l'entreprise et ses pôles opérationnels (Accueil, Commercial, Technique et Suivi & Conseil) entre Douala et Yaoundé avec une exigence constante de sérieux et de proximité.",
+  photoSrc: ""
+};
+
+export const companyDepartments = [
+  {
+    title: "Service d'accueil",
+    text: "Renseigne chaque visiteur, écoute son besoin et enregistre sa demande initiale."
+  },
+  {
+    title: "Service commercial",
+    text: "Conseille sur les options de voyage et d'immigration, qualifie les dossiers et suit la relation client."
+  },
+  {
+    title: "Service technique",
+    text: "Gère les réservations de vols et d'hôtels ainsi que les outils numériques de l'entreprise."
+  },
+  {
+    title: "Service de suivi & conseil",
+    text: "Accompagne le montage des pièces, le suivi des démarches et l'orientation jusqu'à l'aboutissement."
+  }
+] as const;
+
 export type TestimonialMedia = {
   id: string;
   name: string;
   service: string;
+  serviceSlug?: string;
   quote: string;
   photoSrc: string;
   videoSrc: string;
+  videoUrl?: string;
 };
 
 export const testimonialMedia: TestimonialMedia[] = [
@@ -67,6 +105,13 @@ export const testimonialMedia: TestimonialMedia[] = [
 ];
 
 export const teamImageSrc = "";
+export const clientCities = [
+  "Douala",
+  "Yaoundé",
+  "Autre ville (Cameroun)",
+  "À l'étranger"
+] as const;
+
 export const availabilitySlots = [
   "Matin — 8h à 12h",
   "Après-midi — 12h à 17h",

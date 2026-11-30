@@ -35,22 +35,22 @@ export const servicePages: Record<string, ServicePageData> = {
     blocks: [
       {
         title: "Visas long et court séjour",
-        text: "Nous vous orientons vers la catégorie de visa adaptée à votre situation et vous accompagnons dans la préparation du dossier.",
+        text: "Nous vous orientons vers la catégorie de visa adaptée à votre situation : résidence permanente, études, travail, regroupement familial, tourisme, affaires ou séjour linguistique.",
         points: [
-          "Visa d'études",
-          "Visa de travail",
-          "Visiteur et court séjour",
+          "Visa d'études & résidence permanente",
+          "Visa de travail & regroupement familial",
+          "Visiteur, tourisme, affaires & court séjour",
           "Vérification des pièces et suivi du dossier"
         ]
       },
       {
-        title: "Voyage et billetterie",
-        text: "La logistique du départ est préparée en parallèle des démarches administratives, pour un voyage organisé sereinement.",
+        title: "Voyage, billetterie et hôtels",
+        text: "La logistique du départ est préparée par notre pôle technique en parallèle des démarches administratives, pour un voyage organisé sereinement.",
         points: [
-          "Réservation de vols",
+          "Réservation de vols et billetterie",
+          "Réservation d'hôtels et hébergement",
           "Information sur les conditions d'entrée",
-          "Préparation des documents de voyage",
-          "Accompagnement avant le départ"
+          "Préparation des documents de voyage"
         ]
       },
       {
@@ -99,8 +99,8 @@ export const servicePages: Record<string, ServicePageData> = {
     parent: { title: "Immigration & voyage", href: "/services/immigration" },
     blocks: [
       {
-        title: "Choisir un programme",
-        text: "Avant de constituer le dossier, nous clarifions votre projet et les exigences du pays et de l'établissement visés.",
+        title: "Choisir un programme et une destination",
+        text: "Nous vous orientons selon votre projet parmi nos principales destinations d'études (Canada, France, États-Unis, Allemagne, Italie, Belgique, Luxembourg, Chine, Turquie, Tunisie) avec des délais indicatifs de 3 à 6 mois.",
         points: [
           "Orientation vers une formation adaptée",
           "Vérification des conditions d'admission",
@@ -109,12 +109,12 @@ export const servicePages: Record<string, ServicePageData> = {
         ]
       },
       {
-        title: "Constituer le dossier",
-        text: "Chaque pièce est vérifiée pour éviter les incohérences et les allers-retours inutiles.",
+        title: "Constituer le dossier en 3 étapes",
+        text: "Chaque étape est suivie méthodiquement : admission, justificatifs provinciaux/administratifs (ex. CAQ) et demande de visa consulaire.",
         points: [
           "Lettre d'admission et documents scolaires",
-          "Justificatifs financiers",
-          "Formulaire et pièces d'identité",
+          "Certificat provincial (ex. CAQ) et justificatifs financiers",
+          "Formulaire consulaire et pièces d'identité",
           "Préparation de l'entretien si nécessaire"
         ]
       },
@@ -147,11 +147,11 @@ export const servicePages: Record<string, ServicePageData> = {
     parent: { title: "Immigration & voyage", href: "/services/immigration" },
     blocks: [
       {
-        title: "Vérifier l'éligibilité",
-        text: "Nous examinons avec vous votre situation professionnelle et les conditions applicables à votre destination.",
+        title: "Vérifier l'éligibilité et les destinations",
+        text: "Nous examinons votre profil pour les principales destinations de mobilité professionnelle (Canada, Dubaï, Bahreïn...) avec des délais indicatifs de 2 à 8 mois selon le pays.",
         points: [
-          "Nature du contrat ou de l'offre",
-          "Qualifications et expérience",
+          "Nature du contrat ou de l'offre de travail",
+          "Qualifications et expérience professionnelle",
           "Conditions propres au pays de destination",
           "Orientation vers la bonne catégorie de visa"
         ]
@@ -253,7 +253,7 @@ export const servicePages: Record<string, ServicePageData> = {
           "Du débutant au niveau avancé",
           "Expression orale et compréhension",
           "Écrit et vocabulaire professionnel",
-          "Préparation aux tests de langue"
+          "Préparation aux tests (TOEFL, IELTS, TCF, TEF...)"
         ]
       },
       {

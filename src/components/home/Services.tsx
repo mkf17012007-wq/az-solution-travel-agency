@@ -1,6 +1,6 @@
+import Image from "next/image";
 import { services } from "@/content/home";
 import { IconByKey } from "../IconByKey";
-import type { CSSProperties } from "react";
 import { Reveal } from "../Reveal";
 import { SectionHeading } from "../SectionHeading";
 import { ArrowRightIcon } from "../icons";
@@ -23,14 +23,17 @@ export function Services() {
                   service.featured ? " service-card--featured" : ""
                 }`}
               >
-                <div
-                  className="service-card__media"
-                  style={
-                    {
-                      "--img": `url(/images/services/${service.slug}.jpg)`
-                    } as CSSProperties
-                  }
-                >
+                <div className="service-card__media">
+                  {/* Image optimisée automatiquement en WebP/AVIF par Next.js */}
+                  <Image
+                    src={`/images/services/${service.slug}.jpg`}
+                    alt={service.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    quality={75}
+                    style={{ objectFit: "cover", objectPosition: "center" }}
+                    className="service-card__img"
+                  />
                   <span className="service-card__icon">
                     <IconByKey name={service.icon} size={26} />
                   </span>

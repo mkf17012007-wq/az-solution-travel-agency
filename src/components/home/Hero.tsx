@@ -1,11 +1,25 @@
+import Image from "next/image";
 import { siteConfig } from "@/config/site";
 import { heroChips } from "@/content/home";
-import { ArrowRightIcon, CheckIcon, PlaneIcon } from "../icons";
+import { ContactDialog } from "../contact/ContactDialog";
+import { CheckIcon, PlaneIcon } from "../icons";
 
 export function Hero() {
   return (
     <section className="hero">
-      <div className="hero__bg" aria-hidden="true" />
+      <div className="hero__bg" aria-hidden="true">
+        {/* Image optimisée automatiquement en WebP/AVIF par Next.js */}
+        <Image
+          src="/images/hero.jpg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          quality={80}
+          className="hero__bg-img"
+          style={{ objectFit: "cover", objectPosition: "center" }}
+        />
+      </div>
       <div className="container hero__inner">
         <div className="hero__content">
           <span className="pill">
@@ -25,10 +39,10 @@ export function Hero() {
           </p>
 
           <div className="hero__actions">
-            <a className="btn btn--primary btn--lg" href="#contact">
-              Demander une évaluation
-              <ArrowRightIcon size={18} />
-            </a>
+            <ContactDialog
+              buttonClassName="btn btn--primary btn--lg"
+              buttonLabel="Demander une évaluation"
+            />
             <a className="btn btn--ghost btn--lg" href="#services">
               Découvrir nos services
             </a>
@@ -43,8 +57,6 @@ export function Hero() {
             ))}
           </ul>
         </div>
-
-
       </div>
     </section>
   );
