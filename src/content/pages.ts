@@ -67,7 +67,7 @@ export type TestimonialMedia = {
   id: string;
   name: string;
   service: string;
-  serviceSlug?: string;
+  serviceSlug: string;
   quote: string;
   photoSrc: string;
   videoSrc: string;
@@ -79,6 +79,7 @@ export const testimonialMedia: TestimonialMedia[] = [
     id: "aicha",
     name: "Aïcha N.",
     service: "Visa études",
+    serviceSlug: "immigration",
     quote:
       "Mon dossier de visa études a été préparé avec rigueur et suivi jusqu'au bout. Je recommande vivement AZ Solution.",
     photoSrc: "",
@@ -88,6 +89,7 @@ export const testimonialMedia: TestimonialMedia[] = [
     id: "samuel",
     name: "Samuel T.",
     service: "Cours de langues",
+    serviceSlug: "cours-de-langues",
     quote:
       "Les cours d'anglais m'ont réellement aidé à réussir mon test. Des formateurs à l'écoute et disponibles.",
     photoSrc: "",
@@ -97,6 +99,7 @@ export const testimonialMedia: TestimonialMedia[] = [
     id: "famille-tchoumi",
     name: "Famille Tchoumi",
     service: "Puits & aménagement",
+    serviceSlug: "puits-et-amenagement",
     quote:
       "Une équipe sérieuse et disponible. Mon puits a été réalisé dans les délais annoncés.",
     photoSrc: "",
