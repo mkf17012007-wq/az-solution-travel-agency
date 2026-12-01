@@ -34,9 +34,10 @@ export const siteConfig = {
   googleMapsUrl: "https://www.google.com/maps/place/AZ+Solution+Travel+Agency/@3.8343896,11.491429,17z/data=!4m6!3m5!1s0x108bcf62a2f480cd:0xf04539cdd0253c6f!8m2!3d3.8343896!4d11.491429!16s%2Fg%2F11_1r7gk15?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
   hours: "Lun. – Sam. : 8h – 18h",
   socials: {
-    facebook: "",
+    facebook: "https://www.facebook.com/profile.php?id=61571910947406",
     instagram: "",
-    linkedin: ""
+    linkedin: "",
+    tiktok: "https://www.tiktok.com/@azsolution_travel_agency"
   }
 } as const;
 
