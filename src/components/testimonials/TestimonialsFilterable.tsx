@@ -64,7 +64,7 @@ export function TestimonialsFilterable({
             <div className="testimonials">
               {filteredItems.map((testimonial) => (
                 <figure className="testimonial" key={testimonial.name}>
-                  <div className="testimonial__stars" aria-label="Note : 5 sur 5">
+                  <div className="testimonial__stars" role="img" aria-label="Note : 5 sur 5">
                     {Array.from({ length: 5 }).map((_, index) => (
                       <StarIcon key={index} size={16} />
                     ))}

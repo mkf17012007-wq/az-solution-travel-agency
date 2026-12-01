@@ -15,7 +15,7 @@ export function Testimonials() {
         <div className="testimonials">
           {testimonials.map((testimonial) => (
             <figure key={testimonial.name} className="testimonial">
-              <div className="testimonial__stars" aria-label="Note : 5 sur 5">
+              <div className="testimonial__stars" role="img" aria-label="Note : 5 sur 5">
                 {Array.from({ length: 5 }).map((_, index) => (
                   <StarIcon key={index} size={16} />
                 ))}

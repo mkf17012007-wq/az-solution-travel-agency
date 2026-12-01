@@ -257,7 +257,7 @@ section[id] {
 }
 
 .brand__text small {
-  color: var(--muted);
+  color: #4a4536;
   font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.16em;
