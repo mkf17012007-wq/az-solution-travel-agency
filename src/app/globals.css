@@ -1167,6 +1167,16 @@ section[id] {
   gap: clamp(2rem, 5vw, 4rem);
 }
 
+.about-map {
+  display: grid;
+  gap: 1rem;
+}
+
+.about-map iframe {
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
 .about-story p {
   margin-top: 1rem;
   color: var(--ink-soft);

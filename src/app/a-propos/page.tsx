@@ -5,7 +5,6 @@ import { PageHero } from "@/components/PageHero";
 import { SectionHeading } from "@/components/SectionHeading";
 import { siteConfig } from "@/config/site";
 import {
-  aboutTimeline,
   companyDepartments,
   founderProfile,
   teamImageSrc
@@ -33,37 +32,38 @@ export default function AboutPage() {
         lead="AZ Solution SARL réunit plusieurs expertises autour d'une même idée : rendre les démarches plus simples et le suivi plus humain."
       />
 
-      <section className="section">
-        <div className="container about-story">
-          <div>
-            <span className="eyebrow">Notre histoire</span>
-            <h2 className="section-title">Deux villes, une seule ambition</h2>
-              <p>
-               Fondée en {siteConfig.foundedYear} par M. Wandji Loïck, AZ Solution accompagne les
-              particuliers et les entreprises à Douala, Yaoundé et à l&apos;international. Ce
-              qui a commencé avec l&apos;immigration et le voyage (AZ Solution Travel Agency)
-              s&apos;est élargi à cinq autres pôles complémentaires, toujours avec la même
-              exigence dans le suivi des dossiers.
-            </p>
-            <p>
-              Notre organisation interne — accueil, pôle commercial, pôle technique et
-              conseillers de suivi — repose sur un principe simple : expliquer clairement,
-              vérifier avec soin et rester joignable à chaque étape.
-            </p>
-          </div>
-          <ol className="timeline" role="list">
-            {aboutTimeline.map((item) => (
-              <li className="timeline__item" key={item.year}>
-                <span className="timeline__year">{item.year}</span>
-                <div>
-                  <h3>{item.title}</h3>
-                  <p>{item.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+  <section className="section">
+    <div className="container about-story">
+      <div>
+        <span className="eyebrow">Notre histoire</span>
+        <h2 className="section-title">Deux villes, une seule ambition</h2>
+          <p>
+           Fondée en {siteConfig.foundedYear} par M. Wandji Loïck, AZ Solution accompagne les
+          particuliers et les entreprises à Douala, Yaoundé et à l&apos;international. Ce
+          qui a commencé avec l&apos;immigration et le voyage (AZ Solution Travel Agency)
+          s&apos;est élargi à cinq autres pôles complémentaires, toujours avec la même
+          exigence dans le suivi des dossiers.
+        </p>
+        <p>
+          Notre organisation interne — accueil, pôle commercial, pôle technique et
+          conseillers de suivi — repose sur un principe simple : expliquer clairement,
+          vérifier avec soin et rester joignable à chaque étape.
+        </p>
+      </div>
+      <div className="about-map">
+        <iframe
+          title="Carte Google Maps — AZ Solution Travel Agency"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3980.829!2d11.491429!3d3.8343896!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x108bcf62a2f480cd%3A0xf04539cdd0253c6f!2sAZ%20Solution%20Travel%20Agency!5e0!3m2!1sfr!2scm!4v1700000000000!5m2!1sfr!2scm"
+          width="100%"
+          height="400"
+          style={{ border: 0 }}
+          allowFullScreen
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+        />
+      </div>
+    </div>
+  </section>
 
       <section className="section section--muted">
         <div className="container founder-section">
