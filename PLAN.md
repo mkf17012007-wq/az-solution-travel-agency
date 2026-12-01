@@ -127,7 +127,7 @@ Sections (cf. CDC §4) :
 - Textes, photos, témoignages signés et informations légales **à fournir par le client** (chemin critique).
 - Décisions en attente : tarifs affichés ou non, périmètre RDV/témoignages/galerie.
 - Contrainte déploiement : Next.js 16 sans `output: 'export'` → runtime **Node.js 20+** requis. Hébergement retenu : **Vercel** ; le domaine `azsolutionsarl.com` reste enregistré chez Namecheap et ses DNS sont pointés vers Vercel. PostgreSQL externe obligatoire pour la persistance admin/analytique/rate-limit. SMTP autorisé sur les ports 465/587 (port 25 bloqué par Vercel).
-- Le client a déjà : domaine `azsolutionsarl.com` chez Namecheap et e-mail professionnel `contact@azsolutionsarl.com`.
+- Le client a déjà : domaine `azsolutionsarl.com` chez Namecheap et e-mail professionnel `info@azsolutionsarl.com`.
 - **À fournir impérativement par le client :** la **liste complète des numéros WhatsApp** devant recevoir les demandes (numéros actuellement provisoires dans `src/config/site.ts`).
 
 ## Conventions

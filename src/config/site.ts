@@ -29,7 +29,7 @@ export const siteConfig = {
   ] satisfies WhatsAppContact[],
   whatsappMessage:
     "Bonjour AZ Solution, je souhaite obtenir des informations sur vos services.",
-  email: "contact@azsolutionsarl.com",
+  email: "info@azsolutionsarl.com",
   addressLines: ["Douala & Yaoundé, Cameroun"],
   googleMapsUrl: "",
   hours: "Lun. – Sam. : 8h – 18h",
