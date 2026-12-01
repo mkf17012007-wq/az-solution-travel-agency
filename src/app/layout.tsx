@@ -4,6 +4,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { AnalyticsTracker } from "@/components/AnalyticsTracker";
+import { CookieBanner } from "@/components/CookieBanner";
 import { siteConfig } from "@/config/site";
 
 const siteUrl = `https://${siteConfig.domain}`;
@@ -67,6 +68,7 @@ export default function RootLayout({
         <a className="skip-link" href="#main">
           Aller au contenu
         </a>
+        <CookieBanner />
         <Header />
         <main id="main">{children}</main>
         <Footer />
