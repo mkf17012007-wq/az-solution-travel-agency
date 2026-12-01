@@ -13,7 +13,31 @@ export const metadata: Metadata = {
   title: {
     absolute: "AZ Solution SARL — Immigration, voyage et services au Cameroun"
   },
-  description: siteConfig.description
+  description: siteConfig.description,
+  openGraph: {
+    type: "website",
+    locale: "fr_FR",
+    url: `https://${siteConfig.domain}`,
+    siteName: siteConfig.legalName,
+    title: "AZ Solution SARL — Immigration, voyage et services au Cameroun",
+    description: siteConfig.description,
+    images: [
+      {
+        url: `https://${siteConfig.domain}/images/tiktok.jpg`,
+        width: 800,
+        height: 600,
+        alt: "TikTok AZ Solution"
+      }
+    ]
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "AZ Solution SARL — Immigration, voyage et services au Cameroun",
+    description: siteConfig.description,
+    images: [
+      `https://${siteConfig.domain}/images/tiktok.jpg`
+    ]
+  }
 };
 
 const jsonLd = {
