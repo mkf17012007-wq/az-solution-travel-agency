@@ -123,18 +123,19 @@ export function Footer() {
             <Link href="/admin">Espace admin</Link>
             </div>
           </div>
-          {showTikTok && (
+            {showTikTok && (
             <a
               href={tiktokUrl}
               aria-label="TikTok"
               target="_blank"
               rel="noopener noreferrer"
             >
-              <img
+              <Image
                 src="/images/logo-url.jpg"
-                alt="TikTok"
+                alt="TikTok AZ Solution"
                 width={24}
                 height={24}
+                loading="lazy"
               />
             </a>
           )}
