@@ -41,7 +41,7 @@ export const founderProfile: FounderProfile = {
   quote:
     "Chaque démarche est un projet de vie. Notre engagement est de vous offrir un accompagnement clair, rigoureux et humain à chaque étape.",
   bio: "Fondateur d'AZ Solution SARL en 2022, M. Wandji Loïc dirige l'entreprise et ses pôles opérationnels (Accueil, Commercial, Technique et Suivi & Conseil) entre Douala et Yaoundé avec une exigence constante de sérieux et de proximité.",
-  photoSrc: ""
+  photoSrc: "/images/pdg-az.jpg"
 };
 
 export const companyDepartments = [
