@@ -2481,7 +2481,7 @@ section[id] {
 
 .tiktok-link {
   display: inline-block;
-  color: var(--brand);
+  color: var(--navy-900);
   font-size: 1.15rem;
   line-height: 1;
   text-decoration: none;
