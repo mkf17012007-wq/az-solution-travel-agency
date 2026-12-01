@@ -125,6 +125,14 @@ export const postgresStoreDriver: AnalyticsStoreDriver = {
   }
 };
 
+export async function resetPostgresRateLimit(key: string): Promise<void> {
+  if (!pool) return;
+  await ensureRateLimitSchema();
+  await getPool().query("DELETE FROM az_rate_limits WHERE key = $1", [
+    key.slice(0, 160)
+  ]);
+}
+
 export async function consumePostgresRateLimit(
   key: string,
   limit: number,

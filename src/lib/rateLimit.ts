@@ -1,4 +1,8 @@
-import { consumePostgresRateLimit, hasPostgres } from "./store/postgres";
+import {
+  consumePostgresRateLimit,
+  hasPostgres,
+  resetPostgresRateLimit
+} from "./store/postgres";
 
 type RateEntry = {
   count: number;
@@ -75,5 +79,18 @@ export async function checkRateLimit(
       remaining: 0,
       retryAfterSeconds: 60
     };
+  }
+}
+
+export async function resetRateLimit(key: string): Promise<void> {
+  localStore.delete(key);
+
+  if (!hasPostgres) return;
+
+  try {
+    await resetPostgresRateLimit(key);
+  } catch (error) {
+    const code = (error as { code?: string })?.code ?? "erreur inconnue";
+    console.error("[AZ Solution] Reset rate limit PostgreSQL impossible :", code);
   }
 }

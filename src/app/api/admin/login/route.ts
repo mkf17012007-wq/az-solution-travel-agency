@@ -6,7 +6,7 @@ import {
   verifyAdminPassword
 } from "@/lib/adminAuth";
 import { getClientIp } from "@/lib/clientIp";
-import { checkRateLimit } from "@/lib/rateLimit";
+import { checkRateLimit, resetRateLimit } from "@/lib/rateLimit";
 
 export async function POST(request: Request) {
   if (!isAdminConfigured()) {
@@ -16,11 +16,8 @@ export async function POST(request: Request) {
     );
   }
 
-  const limit = await checkRateLimit(
-    `admin-login:${getClientIp(request)}`,
-    5,
-    15 * 60 * 1000
-  );
+  const rateLimitKey = `admin-login:${getClientIp(request)}`;
+  const limit = await checkRateLimit(rateLimitKey, 5, 15 * 60 * 1000);
   if (!limit.allowed) {
     return NextResponse.json(
       {
@@ -51,6 +48,7 @@ export async function POST(request: Request) {
   }
 
   const token = createAdminSessionToken();
+  await resetRateLimit(rateLimitKey);
   const response = NextResponse.json({ ok: true });
   response.cookies.set(ADMIN_COOKIE_NAME, token, {
     httpOnly: true,
