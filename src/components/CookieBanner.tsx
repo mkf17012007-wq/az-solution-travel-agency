@@ -53,8 +53,8 @@ export function CookieBanner() {
         </button>
         <button
           onClick={() => {
-            localStorage.removeItem("cookieAccepted");
-            setAccepted(false);
+            localStorage.setItem("cookieAccepted", "true");
+            setAccepted(true);
           }}
           style={{
             background: "var(--surface, #f5f5f5)",
