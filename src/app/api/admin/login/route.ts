@@ -5,12 +5,34 @@ import {
   isAdminConfigured,
   verifyAdminPassword
 } from "@/lib/adminAuth";
+import { getClientIp } from "@/lib/clientIp";
+import { checkRateLimit } from "@/lib/rateLimit";
 
 export async function POST(request: Request) {
   if (!isAdminConfigured()) {
     return NextResponse.json(
       { ok: false, error: "Mot de passe administrateur non configuré sur le serveur." },
       { status: 503 }
+    );
+  }
+
+  const limit = await checkRateLimit(
+    `admin-login:${getClientIp(request)}`,
+    5,
+    15 * 60 * 1000
+  );
+  if (!limit.allowed) {
+    return NextResponse.json(
+      {
+        ok: false,
+        error: `Trop de tentatives de connexion. Réessayez dans ${Math.ceil(
+          limit.retryAfterSeconds / 60
+        )} minute(s).`
+      },
+      {
+        status: 429,
+        headers: { "Retry-After": String(limit.retryAfterSeconds) }
+      }
     );
   }
 

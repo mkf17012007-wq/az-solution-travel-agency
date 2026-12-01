@@ -30,7 +30,7 @@ export function Header() {
           <a className="brand" href={linkHref("#top")} aria-label={`${siteConfig.name} — accueil`}>
             <Image
               className="brand__logo"
-              src={siteConfig.logo}
+              src={siteConfig.headerLogo}
               alt={siteConfig.name}
               width={68}
               height={68}

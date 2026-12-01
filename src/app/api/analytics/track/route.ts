@@ -1,7 +1,18 @@
 import { NextResponse } from "next/server";
 import { recordPageView, recordWhatsappClick } from "@/lib/analyticsStore";
+import { getClientIp } from "@/lib/clientIp";
+import { checkRateLimit } from "@/lib/rateLimit";
 
 export async function POST(request: Request) {
+  const limit = await checkRateLimit(
+    `analytics:${getClientIp(request)}`,
+    30,
+    10 * 60 * 1000
+  );
+  if (!limit.allowed) {
+    return NextResponse.json({ ok: false }, { status: 429 });
+  }
+
   try {
     const body = (await request.json()) as {
       type?: string;
@@ -19,7 +30,9 @@ export async function POST(request: Request) {
       );
     }
     return NextResponse.json({ ok: true });
-  } catch {
+  } catch (error) {
+    const code = (error as { code?: string })?.code ?? "erreur inconnue";
+    console.error("[AZ Solution] Suivi analytique indisponible :", code);
     return NextResponse.json({ ok: false }, { status: 400 });
   }
 }

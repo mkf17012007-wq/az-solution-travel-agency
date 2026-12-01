@@ -1,22 +1,15 @@
 import { NextResponse } from "next/server";
 import { siteConfig, whatsappHref } from "@/config/site";
 import { recordInquiryEvent } from "@/lib/analyticsStore";
+import { getClientIp } from "@/lib/clientIp";
 import { formatInquirySummary, validateInquiry } from "@/lib/contactSchema";
 import { sendInquiryEmails } from "@/lib/mailer";
 import { checkRateLimit } from "@/lib/rateLimit";
 import { verifyTurnstileToken } from "@/lib/turnstile";
 
-function getClientIp(request: Request): string {
-  const forwarded = request.headers.get("x-forwarded-for");
-  if (forwarded) {
-    return forwarded.split(",")[0]?.trim() || "unknown";
-  }
-  return request.headers.get("x-real-ip")?.trim() || "unknown";
-}
-
 export async function POST(request: Request) {
   const clientIp = getClientIp(request);
-  const limit = checkRateLimit(`contact:${clientIp}`);
+  const limit = await checkRateLimit(`contact:${clientIp}`);
   if (!limit.allowed) {
     return NextResponse.json(
       {
@@ -89,17 +82,23 @@ export async function POST(request: Request) {
     href: whatsappHref(summary, contact.number)
   }));
 
-  await recordInquiryEvent({
-    mode: validation.data.mode,
-    name: validation.data.name,
-    phone: validation.data.phone,
-    city: validation.data.city,
-    serviceSlugs: validation.data.serviceSlugs,
-    slot: validation.data.slot
-  });
-
   try {
     const delivery = await sendInquiryEmails(validation.data);
+
+    try {
+      await recordInquiryEvent({
+        mode: validation.data.mode,
+        name: validation.data.name,
+        phone: validation.data.phone,
+        city: validation.data.city,
+        serviceSlugs: validation.data.serviceSlugs,
+        slot: validation.data.slot
+      });
+    } catch (error) {
+      const code = (error as { code?: string })?.code ?? "erreur inconnue";
+      console.error("[AZ Solution] Enregistrement analytique indisponible :", code);
+    }
+
     return NextResponse.json({
       ok: true,
       emailSent: delivery.emailSent,
@@ -108,7 +107,8 @@ export async function POST(request: Request) {
       whatsappLinks
     });
   } catch (error) {
-    console.error("[AZ Solution] Erreur d'envoi e-mail :", error);
+    const code = (error as { code?: string })?.code ?? "erreur inconnue";
+    console.error("[AZ Solution] Erreur d'envoi e-mail :", code);
     return NextResponse.json(
       {
         ok: false,

@@ -93,6 +93,8 @@ Sections (cf. CDC §4) :
 - [x] Espace administrateur (`/admin`) protégé par mot de passe (`ADMIN_PASSWORD` dans `.env`).
 - [x] Tableau de bord analytique : pages vues, visiteurs uniques, clics WhatsApp, **service le plus demandé**, répartition par ville/bureau (`Douala` / `Yaoundé`), dernières demandes.
 - [x] Gestion des témoignages vidéo en streaming (liens YouTube, Facebook, Instagram, TikTok, Vimeo sans stockage lourd sur le serveur).
+- [x] Stockage abstrait : fichier local en développement, PostgreSQL via `DATABASE_URL` en production avec verrou transactionnel (compatible Vercel).
+- [x] Rate-limit partagé en PostgreSQL quand `DATABASE_URL` est présente, repli mémoire sinon.
 - [ ] Option CMS Sanity (si édition complète multi-utilisateurs souhaitée : schémas service, tarif, FAQ, galerie, équipe).
 
 ---
@@ -110,19 +112,23 @@ Sections (cf. CDC §4) :
 
 ## Phase 8 — Recette & mise en ligne
 - [ ] Recette client (5 jours ouvrés), corrections.
-- [ ] Mise en ligne sur l'hébergement/domaine existants du client.
+- [ ] Mise en ligne sur Vercel : domaine `azsolutionsarl.com` enregistré chez Namecheap, DNS A `@` et CNAME `www` vers Vercel, enregistrements MX/TXT conservés.
+- [ ] Appliquer `migrations/001_store.sql` à la base PostgreSQL (le code crée aussi les tables si le rôle en a le droit).
+- [ ] Variables Vercel à renseigner : `ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET`, `CONTACT_TO_EMAIL`, `SMTP_*` (port 465 ou 587), `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET`, `TURNSTILE_HOSTNAMES`, `DATABASE_URL`.
+- [ ] Ne pas définir `DATABASE_SSL=disable` ni `DATABASE_SSL_REJECT_UNAUTHORIZED=false` en production (valeurs refusées au démarrage).
+- [ ] Turnstile est obligatoire en production : sans `TURNSTILE_SECRET`, le formulaire refuse les envois.
 - [ ] Formation à l'administration + documentation d'utilisation.
-- [ ] Sauvegardes planifiées (export Sanity + dépôt Git).
+- [ ] Sauvegardes planifiées (base PostgreSQL + dépôt Git).
 - [ ] Garantie 1 mois (correction de bogues).
 
 ---
 
 ## Dépendances & points bloquants
 - Textes, photos, témoignages signés et informations légales **à fournir par le client** (chemin critique).
-- Décisions en attente : tarifs affichés ou non, périmètre RDV/témoignages/galerie, **plateforme de déploiement**.
-- Contrainte déploiement : Next.js 16 sans `output: 'export'` → runtime **Node.js 20+** requis (formulaire → e-mail/WhatsApp, Turnstile, rate-limit, ISR Sanity). À vérifier : l'hébergement existant du client accepte-t-il Node.js/Docker ? Sinon, redirection du domaine vers Vercel/Netlify.
-- Le client a déjà : domaine, hébergement, e-mail de réception (adresse exacte à communiquer).
-- **À fournir impérativement par le client :** l'adresse e-mail exacte du **service commercial** et la **liste complète des numéros WhatsApp** devant recevoir les demandes (Numéros actuellement provisoires dans `src/config/site.ts`).
+- Décisions en attente : tarifs affichés ou non, périmètre RDV/témoignages/galerie.
+- Contrainte déploiement : Next.js 16 sans `output: 'export'` → runtime **Node.js 20+** requis. Hébergement retenu : **Vercel** ; le domaine `azsolutionsarl.com` reste enregistré chez Namecheap et ses DNS sont pointés vers Vercel. PostgreSQL externe obligatoire pour la persistance admin/analytique/rate-limit. SMTP autorisé sur les ports 465/587 (port 25 bloqué par Vercel).
+- Le client a déjà : domaine `azsolutionsarl.com` chez Namecheap et e-mail professionnel `contact@azsolutionsarl.com`.
+- **À fournir impérativement par le client :** la **liste complète des numéros WhatsApp** devant recevoir les demandes (numéros actuellement provisoires dans `src/config/site.ts`).
 
 ## Conventions
 - Commits : `feat:`, `fix:`, `refactor:`, `docs:`, `chore:`.

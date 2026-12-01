@@ -1,3 +1,4 @@
+import { siteConfig } from "@/config/site";
 import { services } from "@/content/home";
 import { availabilitySlots, clientCities } from "@/content/pages";
 
@@ -264,7 +265,7 @@ export function buildInquiryEmails(inquiry: ValidatedInquiry) {
   const ackText = [
     `Bonjour ${inquiry.name},`,
     "",
-    "Nous avons bien reçu votre demande sur www.azsolution.com.",
+    `Nous avons bien reçu votre demande sur ${siteConfig.domain}.`,
     `Service(s) concerné(s) : ${inquiry.serviceTitles.join(", ")}`,
     inquiry.slot ? `Créneau souhaité : ${inquiry.slot}` : "",
     "",

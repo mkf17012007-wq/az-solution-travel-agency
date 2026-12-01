@@ -10,8 +10,9 @@ export const siteConfig = {
   legalName: "AZ Solution SARL",
   agencyName: "AZ Solution Travel Agency",
   foundedYear: 2022,
-  domain: "www.azsolution.com",
+  domain: "www.azsolutionsarl.com",
   logo: "/images/logo-az.jpg",
+  headerLogo: "/images/logo-url.jpg",
   favicon: "/images/logo-url.jpg",
   description:
     "AZ Solution SARL vous accompagne en immigration et voyage, cours de langues, placement de personnel, puits et aménagement, immobilier et auto-école.",
@@ -28,7 +29,7 @@ export const siteConfig = {
   ] satisfies WhatsAppContact[],
   whatsappMessage:
     "Bonjour AZ Solution, je souhaite obtenir des informations sur vos services.",
-  email: "contact@azsolution.com",
+  email: "contact@azsolutionsarl.com",
   addressLines: ["Douala & Yaoundé, Cameroun"],
   googleMapsUrl: "",
   hours: "Lun. – Sam. : 8h – 18h",

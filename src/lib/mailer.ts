@@ -81,7 +81,8 @@ export async function sendInquiryEmails(
       });
       acknowledgmentSent = true;
     } catch (err) {
-      console.warn("[AZ Solution] Échec de l'accusé de réception visiteur :", err);
+      const code = (err as { code?: string })?.code ?? "erreur inconnue";
+      console.warn("[AZ Solution] Échec de l'accusé de réception visiteur :", code);
     }
   }
 

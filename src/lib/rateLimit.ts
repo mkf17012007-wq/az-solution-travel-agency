@@ -1,33 +1,38 @@
+import { consumePostgresRateLimit, hasPostgres } from "./store/postgres";
+
 type RateEntry = {
   count: number;
   resetAt: number;
 };
 
-const store = new Map<string, RateEntry>();
+type RateLimitResult = {
+  allowed: boolean;
+  remaining: number;
+  retryAfterSeconds: number;
+};
+
+const localStore = new Map<string, RateEntry>();
 
 function pruneExpired(now: number) {
-  if (store.size < 500) return;
-  for (const [key, entry] of store.entries()) {
+  if (localStore.size < 500) return;
+  for (const [key, entry] of localStore.entries()) {
     if (entry.resetAt <= now) {
-      store.delete(key);
+      localStore.delete(key);
     }
   }
 }
 
-/**
- * Simple sliding-window in-memory rate limiter for form submissions.
- */
-export function checkRateLimit(
+function checkLocalRateLimit(
   key: string,
-  limit = 5,
-  windowMs = 10 * 60 * 1000
-): { allowed: boolean; remaining: number; retryAfterSeconds: number } {
+  limit: number,
+  windowMs: number
+): RateLimitResult {
   const now = Date.now();
   pruneExpired(now);
 
-  const current = store.get(key);
+  const current = localStore.get(key);
   if (!current || current.resetAt <= now) {
-    store.set(key, { count: 1, resetAt: now + windowMs });
+    localStore.set(key, { count: 1, resetAt: now + windowMs });
     return {
       allowed: true,
       remaining: limit - 1,
@@ -49,4 +54,26 @@ export function checkRateLimit(
     remaining: Math.max(0, limit - current.count),
     retryAfterSeconds: Math.max(1, Math.ceil((current.resetAt - now) / 1000))
   };
+}
+
+export async function checkRateLimit(
+  key: string,
+  limit = 5,
+  windowMs = 10 * 60 * 1000
+): Promise<RateLimitResult> {
+  if (!hasPostgres) {
+    return checkLocalRateLimit(key, limit, windowMs);
+  }
+
+  try {
+    return await consumePostgresRateLimit(key, limit, windowMs);
+  } catch (error) {
+    const code = (error as { code?: string })?.code ?? "erreur inconnue";
+    console.error("[AZ Solution] Rate limit PostgreSQL indisponible :", code);
+    return {
+      allowed: false,
+      remaining: 0,
+      retryAfterSeconds: 60
+    };
+  }
 }

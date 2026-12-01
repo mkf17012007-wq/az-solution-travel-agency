@@ -2,6 +2,7 @@
 const nextConfig = {
   poweredByHeader: false,
   compress: true,
+  serverExternalPackages: ["pg"],
   allowedDevOrigins: ["192.168.1.126"],
   images: {
     formats: ["image/avif", "image/webp"],

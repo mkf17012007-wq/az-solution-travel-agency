@@ -15,6 +15,9 @@ export async function verifyTurnstileToken(params: {
 }): Promise<{ ok: boolean; skipped?: boolean }> {
   const secret = process.env.TURNSTILE_SECRET?.trim();
   if (!secret) {
+    if (process.env.NODE_ENV === "production") {
+      return { ok: false };
+    }
     return { ok: true, skipped: true };
   }
 
