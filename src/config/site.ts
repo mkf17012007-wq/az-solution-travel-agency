@@ -36,7 +36,7 @@ export const siteConfig = {
   socials: {
     facebook: "https://www.facebook.com/profile.php?id=61571910947406",
     instagram: "",
-    linkedin: "",
+    linkedin: "https://www.linkedin.com/company/az-solution-sarl/",
     tiktok: "https://www.tiktok.com/@azsolution_travel_agency"
   }
 } as const;
