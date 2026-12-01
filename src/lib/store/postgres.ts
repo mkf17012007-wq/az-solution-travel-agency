@@ -23,9 +23,20 @@ if (!rejectUnauthorized && process.env.NODE_ENV === "production") {
 
 export const hasPostgres = Boolean(connectionString);
 
+function stripSslMode(value: string): string {
+  try {
+    const url = new URL(value);
+    url.searchParams.delete("sslmode");
+    url.searchParams.delete("sslaccept");
+    return url.toString();
+  } catch {
+    return value;
+  }
+}
+
 const pool = connectionString
   ? new Pool({
-      connectionString,
+      connectionString: stripSslMode(connectionString),
       max: 5,
       ssl: sslDisabled
         ? false

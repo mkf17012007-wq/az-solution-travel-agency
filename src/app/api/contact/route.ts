@@ -108,7 +108,9 @@ export async function POST(request: Request) {
     });
   } catch (error) {
     const code = (error as { code?: string })?.code ?? "erreur inconnue";
-    console.error("[AZ Solution] Erreur d'envoi e-mail :", code);
+    const message =
+      (error as { message?: string })?.message ?? "message indisponible";
+    console.error("[AZ Solution] Erreur d'envoi e-mail :", code, message);
     return NextResponse.json(
       {
         ok: false,
