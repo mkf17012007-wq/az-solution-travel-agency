@@ -22,11 +22,11 @@ export function CookieBanner() {
         bottom: 0,
         left: 0,
         right: 0,
-        background: "#fff",
+        background: "var(--surface) #fff",
         padding: "1rem",
-        borderTop: "1px solid #ccc",
+        borderTop: "1px solid var(--ink-soft)",
         zIndex: 9999,
-        color: "#222",
+        color: "var(--ink-soft)",
       }}
       role="alert"
     >
@@ -34,14 +34,40 @@ export function CookieBanner() {
         Nous utilisons des cookies pour améliorer votre expérience de navigation.
         En continuant, vous acceptez notre politique de confidentialité.
       </p>
-      <button
-        onClick={() => {
-          localStorage.setItem("cookieAccepted", "true");
-          setAccepted(true);
-        }}
-      >
-        Accepter
-      </button>
+      <div style={{ display: "flex", gap: "1rem", justifyContent: "flex-end" }}>
+        <button
+          onClick={() => {
+            localStorage.setItem("cookieAccepted", "true");
+            setAccepted(true);
+          }}
+          style={{
+            background: "var(--brand)",
+            color: "#fff",
+            border: "none",
+            padding: "0.5rem 1rem",
+            borderRadius: "0.3rem",
+            cursor: "pointer",
+          }}
+        >
+          Accepter
+        </button>
+        <button
+          onClick={() => {
+            localStorage.removeItem("cookieAccepted");
+            setAccepted(false);
+          }}
+          style={{
+            background: "var(--surface)",
+            color: "var(--ink-soft)",
+            border: "1px solid var(--ink-soft)",
+            padding: "0.5rem 1rem",
+            borderRadius: "0.3rem",
+            cursor: "pointer",
+          }}
+        >
+          Refuser
+        </button>
+      </div>
     </div>
   );
 }

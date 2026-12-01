@@ -130,13 +130,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              <Image
-                src="/images/logo-url.jpg"
-                alt="TikTok AZ Solution"
-                width={24}
-                height={24}
-                loading="lazy"
-              />
+              <span className="tiktok-link">T</span>
             </a>
           )}
         </div>
