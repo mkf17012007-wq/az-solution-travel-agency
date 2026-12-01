@@ -19,12 +19,6 @@ if (!rejectUnauthorized && process.env.NODE_ENV === "production") {
 
 export const hasPostgres = Boolean(connectionString);
 
-if (process.env.VERCEL && !hasPostgres) {
-  throw new Error(
-    "DATABASE_URL est obligatoire sur Vercel pour l'administration et l'analytique."
-  );
-}
-
 const pool = connectionString
   ? new Pool({
       connectionString,
@@ -38,6 +32,11 @@ let rateLimitSchemaReady: Promise<void> | null = null;
 
 function getPool(): Pool {
   if (!pool) {
+    if (process.env.VERCEL) {
+      throw new Error(
+        "DATABASE_URL est obligatoire sur Vercel pour l'administration et l'analytique."
+      );
+    }
     throw new Error("DATABASE_URL n'est pas configuré.");
   }
   return pool;
