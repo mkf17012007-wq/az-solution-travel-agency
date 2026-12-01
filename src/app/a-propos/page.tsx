@@ -39,7 +39,7 @@ export default function AboutPage() {
             <span className="eyebrow">Notre histoire</span>
             <h2 className="section-title">Deux villes, une seule ambition</h2>
               <p>
-              Fondée en {siteConfig.foundedYear} par M. Wandji Loïc, AZ Solution accompagne les
+               Fondée en {siteConfig.foundedYear} par M. Wandji Loïck, AZ Solution accompagne les
               particuliers et les entreprises à Douala, Yaoundé et à l&apos;international. Ce
               qui a commencé avec l&apos;immigration et le voyage (AZ Solution Travel Agency)
               s&apos;est élargi à cinq autres pôles complémentaires, toujours avec la même

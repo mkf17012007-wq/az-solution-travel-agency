@@ -36,11 +36,11 @@ export type FounderProfile = {
 };
 
 export const founderProfile: FounderProfile = {
-  name: "M. Wandji Loïc",
+  name: "M. Wandji Loïck",
   role: "Fondateur & Directeur Général — AZ Solution SARL",
   quote:
     "Chaque démarche est un projet de vie. Notre engagement est de vous offrir un accompagnement clair, rigoureux et humain à chaque étape.",
-  bio: "Fondateur d'AZ Solution SARL en 2022, M. Wandji Loïc dirige l'entreprise et ses pôles opérationnels (Accueil, Commercial, Technique et Suivi & Conseil) entre Douala et Yaoundé avec une exigence constante de sérieux et de proximité.",
+  bio: "Fondateur d'AZ Solution SARL en 2022, M. Wandji Loïck dirige l'entreprise et ses pôles opérationnels (Accueil, Commercial, Technique et Suivi & Conseil) entre Douala et Yaoundé avec une exigence constante de sérieux et de proximité.",
   photoSrc: "/images/pdg-az.jpg"
 };
 

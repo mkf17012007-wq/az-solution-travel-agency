@@ -11,7 +11,7 @@ export function Strengths() {
             align="left"
             eyebrow="À propos"
             title="Un partenaire de confiance depuis 2022"
-            lead="Fondée par M. Wandji Loïc, AZ Solution SARL réunit plusieurs expertises pour accompagner les particuliers comme les entreprises dans leurs projets les plus importants."
+            lead="Fondée par M. Wandji Loïck, AZ Solution SARL réunit plusieurs expertises pour accompagner les particuliers comme les entreprises dans leurs projets les plus importants."
           />
           <p>
             Notre approche est simple : comprendre votre situation, vous expliquer
