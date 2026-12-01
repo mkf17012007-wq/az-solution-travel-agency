@@ -23,10 +23,10 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     images: [
       {
-        url: `https://${siteConfig.domain}/images/tiktok.jpg`,
+        url: `https://${siteConfig.domain}/images/logo-url.jpg`,
         width: 800,
         height: 600,
-        alt: "TikTok AZ Solution"
+        alt: "Logo TikTok AZ Solution"
       }
     ]
   },
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     title: "AZ Solution SARL — Immigration, voyage et services au Cameroun",
     description: siteConfig.description,
     images: [
-      `https://${siteConfig.domain}/images/tiktok.jpg`
+      `https://${siteConfig.domain}/images/logo-url.jpg`
     ]
   }
 };

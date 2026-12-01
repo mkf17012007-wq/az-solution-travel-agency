@@ -19,9 +19,12 @@ export function Footer() {
   const socials = [
     { href: siteConfig.socials.facebook, label: "Facebook", icon: FacebookIcon },
     { href: siteConfig.socials.instagram, label: "Instagram", icon: InstagramIcon },
-    { href: siteConfig.socials.linkedin, label: "LinkedIn", icon: LinkedInIcon },
-    { href: siteConfig.socials.tiktok, label: "TikTok", icon: GlobeIcon }
+    { href: siteConfig.socials.linkedin, label: "LinkedIn", icon: LinkedInIcon }
   ].filter((item) => item.href);
+
+  // TikTok s'affiche séparément avec l'image logo-url.jpg
+  const tiktokUrl = siteConfig.socials.tiktok;
+  const showTikTok = tiktokUrl?.length > 0;
 
   return (
     <footer className="site-footer">
@@ -118,9 +121,24 @@ export function Footer() {
             <Link href="/mentions-legales">Mentions légales</Link>
             <Link href="/confidentialite">Confidentialité</Link>
             <Link href="/admin">Espace admin</Link>
+            </div>
           </div>
+          {showTikTok && (
+            <a
+              href={tiktokUrl}
+              aria-label="TikTok"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="/images/logo-url.jpg"
+                alt="TikTok"
+                width={24}
+                height={24}
+              />
+            </a>
+          )}
         </div>
-      </div>
     </footer>
   );
 }
