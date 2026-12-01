@@ -22,11 +22,11 @@ export function CookieBanner() {
         bottom: 0,
         left: 0,
         right: 0,
-        background: "var(--surface) #fff",
+        background: "var(--navy-black, #0a0f28)",
         padding: "1rem",
-        borderTop: "1px solid var(--ink-soft)",
+        borderTop: "1px solid var(--ink-soft, #aaa)",
         zIndex: 9999,
-        color: "var(--ink-soft)",
+        color: "var(--yellow-light, #FFEA00)",
       }}
       role="alert"
     >
@@ -41,8 +41,8 @@ export function CookieBanner() {
             setAccepted(true);
           }}
           style={{
-            background: "var(--brand)",
-            color: "#fff",
+            background: "var(--yellow-light, #FFEA00)",
+            color: "#000",
             border: "none",
             padding: "0.5rem 1rem",
             borderRadius: "0.3rem",
@@ -57,9 +57,9 @@ export function CookieBanner() {
             setAccepted(false);
           }}
           style={{
-            background: "var(--surface)",
-            color: "var(--ink-soft)",
-            border: "1px solid var(--ink-soft)",
+            background: "var(--surface, #f5f5f5)",
+            color: "var(--ink-soft, #666)",
+            border: "1px solid var(--ink-soft, #666)",
             padding: "0.5rem 1rem",
             borderRadius: "0.3rem",
             cursor: "pointer",
