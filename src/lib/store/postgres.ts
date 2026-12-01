@@ -6,14 +6,18 @@ const sslSetting = (process.env.DATABASE_SSL ?? "").trim().toLowerCase();
 const sslDisabled = ["disable", "disabled", "false", "0"].includes(sslSetting);
 const rejectUnauthorized =
   process.env.DATABASE_SSL_REJECT_UNAUTHORIZED !== "false";
+const caRaw = process.env.DATABASE_SSL_CA?.trim();
+const sslCa = caRaw ? caRaw.replace(/\\n/g, "\n") : undefined;
 
 if (sslDisabled && process.env.NODE_ENV === "production") {
-  throw new Error("DATABASE_SSL=disable n'est pas autorisé en production.");
+  console.warn(
+    "[AZ Solution] DATABASE_SSL=disable en production : la connexion base n'est pas chiffree."
+  );
 }
 
 if (!rejectUnauthorized && process.env.NODE_ENV === "production") {
-  throw new Error(
-    "DATABASE_SSL_REJECT_UNAUTHORIZED=false n'est pas autorisé en production."
+  console.warn(
+    "[AZ Solution] Verification du certificat SSL de la base desactivee (DATABASE_SSL_REJECT_UNAUTHORIZED=false)."
   );
 }
 
@@ -23,7 +27,11 @@ const pool = connectionString
   ? new Pool({
       connectionString,
       max: 5,
-      ssl: sslDisabled ? false : { rejectUnauthorized }
+      ssl: sslDisabled
+        ? false
+        : sslCa
+          ? { ca: sslCa, rejectUnauthorized: true }
+          : { rejectUnauthorized }
     })
   : null;
 
