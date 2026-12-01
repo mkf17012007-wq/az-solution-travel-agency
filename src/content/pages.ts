@@ -36,7 +36,7 @@ export type FounderProfile = {
 };
 
 export const founderProfile: FounderProfile = {
-  name: "M. Wandji Loïc",
+  name: "M. Wandji Loïck",
   role: "Fondateur & Directeur Général — AZ Solution SARL",
   quote:
     "Chaque démarche est un projet de vie. Notre engagement est de vous offrir un accompagnement clair, rigoureux et humain à chaque étape.",
