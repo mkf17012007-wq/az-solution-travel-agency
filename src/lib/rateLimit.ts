@@ -73,11 +73,17 @@ export async function checkRateLimit(
     return await consumePostgresRateLimit(key, limit, windowMs);
   } catch (error) {
     const code = (error as { code?: string })?.code ?? "erreur inconnue";
-    console.error("[AZ Solution] Rate limit PostgreSQL indisponible :", code);
+    const message =
+      (error as { message?: string })?.message ?? "message indisponible";
+    console.error(
+      "[AZ Solution] Rate limit PostgreSQL indisponible, requete autorisee (fail-open) :",
+      code,
+      message
+    );
     return {
-      allowed: false,
-      remaining: 0,
-      retryAfterSeconds: 60
+      allowed: true,
+      remaining: limit,
+      retryAfterSeconds: 0
     };
   }
 }
