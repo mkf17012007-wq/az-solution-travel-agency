@@ -153,7 +153,7 @@ Chaque page de service (`/services/[slug]`) génère automatiquement :
 
 | Item | Statut | Commentaires |
 |------|--------|--------------|
-| RCCM/NIU | ✅ Fournis (M012216905812R) | Déjà intégrés dans les mentions légales |
+| RCCM/NIU | ✅ Fournis  | Déjà intégrés dans les mentions légales |
 | Liste numéros WhatsApp | ❌ Non fourni | Nécessaire pour les notifications formulaires |
 | Photos definitives des services | ❌ Non fournies | Visuels de secours en place |
 | Tarifs affichés | ❌ Non décidé | À déterminer |
