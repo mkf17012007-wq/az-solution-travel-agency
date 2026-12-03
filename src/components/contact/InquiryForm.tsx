@@ -2,13 +2,14 @@
 
 import type { FormEvent } from "react";
 import { useCallback, useState } from "react";
+import { usePathname } from "next/navigation";
 import { siteConfig, whatsappHref } from "@/config/site";
 import { services } from "@/content/home";
 import { availabilitySlots, clientCities } from "@/content/pages";
+import { trackGtmEvent } from "@/lib/consent";
 import type { FormMode } from "@/lib/contactSchema";
 import { MailIcon, WhatsAppIcon } from "@/components/icons";
 import { isTurnstileEnabled, TurnstileWidget } from "./TurnstileWidget";
-import { sendGAEvent } from "@next/third-parties/google";
 
 type WhatsappLinkTarget = {
   id: string;
@@ -40,6 +41,7 @@ export function InquiryForm({
   submitLabel = "Envoyer ma demande",
   onClose
 }: InquiryFormProps) {
+  const pathname = usePathname();
   const initialServices =
     defaultServices ?? (mode !== "contact" ? [mode] : []);
 
@@ -169,7 +171,12 @@ export function InquiryForm({
         setTurnstileReset((count) => count + 1);
       }
 
-      sendGAEvent("event", "formulaire_envoyé", { page: "accueil" });
+      trackGtmEvent({
+        event: "formulaire_envoye",
+        page: pathname || "/",
+        mode,
+        services: selectedServices
+      });
     } catch {
       setError(
         "Impossible de joindre le serveur pour le moment. Vous pouvez nous contacter directement sur WhatsApp."

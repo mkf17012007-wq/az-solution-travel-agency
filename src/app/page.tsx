@@ -9,18 +9,23 @@ import { Testimonials } from "@/components/home/Testimonials";
 import { Strengths } from "@/components/home/Strengths";
 import { ContactCta } from "@/components/home/ContactCta";
 
+const homeTitle = "Matériaux, Plomberie & Services au Cameroun | AZ Solution";
+const homeDescription =
+  "Matériaux de construction, plomberie, forage, auto-école, placement, langues et immigration à Douala et Yaoundé. Demandez votre évaluation.";
+
 export const metadata: Metadata = {
   title: {
-    absolute: "AZ Solution SARL — Matériaux de construction, plomberie et services au Cameroun"
+    absolute: homeTitle
   },
-  description: siteConfig.description,
+  description: homeDescription,
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "fr_FR",
     url: `https://${siteConfig.domain}`,
     siteName: siteConfig.legalName,
-    title: "AZ Solution SARL — Matériaux de construction, plomberie et services au Cameroun",
-    description: siteConfig.description,
+    title: homeTitle,
+    description: homeDescription,
     images: [
       {
         url: `https://${siteConfig.domain}/images/logo.png`,
@@ -32,8 +37,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "AZ Solution SARL — Matériaux de construction, plomberie et services au Cameroun",
-    description: siteConfig.description,
+    title: homeTitle,
+    description: homeDescription,
     images: [
       `https://${siteConfig.domain}/images/logo.png`
     ]

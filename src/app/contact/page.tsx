@@ -15,7 +15,8 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
-  const teamImage = teamImageSrc ? `url(${teamImageSrc})` : "none";
+  const hasTeamImage = Boolean(teamImageSrc);
+  const teamImage = hasTeamImage ? `url(${teamImageSrc})` : "none";
 
   return (
     <>
@@ -26,19 +27,15 @@ export default function ContactPage() {
       />
 
       <section className="section">
-        <div className="container contact-page__grid">
-          <div
-            className="team-photo team-photo--large"
-            role="img"
-            aria-label={
-              teamImageSrc
-                ? "L'équipe AZ Solution"
-                : "Photo de l'équipe AZ Solution à ajouter"
-            }
-            style={{ "--img": teamImage } as CSSProperties}
-          >
-            {!teamImageSrc && <span>Photo de l&apos;équipe AZ Solution à ajouter</span>}
-          </div>
+        <div className={`container contact-page__grid${hasTeamImage ? "" : " contact-page__grid--single"}`}>
+          {hasTeamImage && (
+            <div
+              className="team-photo team-photo--large"
+              role="img"
+              aria-label="L'équipe AZ Solution"
+              style={{ "--img": teamImage } as CSSProperties}
+            />
+          )}
 
           <div className="contact-page__details">
             <SectionHeading

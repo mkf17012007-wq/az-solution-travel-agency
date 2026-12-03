@@ -2,44 +2,23 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-
-const CONSENT_KEY = "az_cookie_consent";
-const LEGACY_KEY = "cookieAccepted";
-
-type Consent = "accepted" | "refused";
-
-function readConsent(): Consent | null {
-  try {
-    const stored = localStorage.getItem(CONSENT_KEY);
-    if (stored === "accepted" || stored === "refused") return stored;
-    if (localStorage.getItem(LEGACY_KEY) === "true") return "accepted";
-    return null;
-  } catch {
-    return null;
-  }
-}
-
-function writeConsent(value: Consent) {
-  try {
-    localStorage.setItem(CONSENT_KEY, value);
-    localStorage.removeItem(LEGACY_KEY);
-    window.dispatchEvent(new Event("az-consent-changed"));
-  } catch {
-    // Stockage bloqué : le bandeau est simplement masqué.
-  }
-}
+import {
+  readAnalyticsConsent,
+  writeAnalyticsConsent,
+  type AnalyticsConsent
+} from "@/lib/consent";
 
 export function CookieBanner() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    setVisible(readConsent() === null);
+    setVisible(readAnalyticsConsent() === null);
   }, []);
 
   if (!visible) return null;
 
-  const choose = (value: Consent) => {
-    writeConsent(value);
+  const choose = (value: AnalyticsConsent) => {
+    writeAnalyticsConsent(value);
     setVisible(false);
   };
 

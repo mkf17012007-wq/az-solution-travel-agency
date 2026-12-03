@@ -1,0 +1,33 @@
+# AZ Solution SARL
+
+> Site vitrine officiel d'AZ Solution SARL, entreprise multisectorielle basée à Douala et Yaoundé (Cameroun), fondée en 2022 par M. Wandji Loïck.
+
+## Informations générales
+
+- **Domaine** : https://www.azsolutionsarl.com
+- **Immatriculation** : RCCM RC/YAO/2022/B/69 du 11/01/2022 — NIU M012216905812R
+- **Zones d'intervention** : Douala, Yaoundé, Cameroun et accompagnement international
+- **Horaires** : Lundi à Samedi, 8h à 18h
+- **Téléphone / WhatsApp** : +237 6 51 78 70 79
+- **E-mail** : info@azsolutionsarl.com
+
+## Services principaux
+
+- [Vente de matériaux de construction](https://www.azsolutionsarl.com/services/materiaux-de-construction) : Ciment, fer, sable, gravier, tôles, quincaillerie, devis et livraison sur chantier.
+- [Plomberie, forage de puits & aménagement](https://www.azsolutionsarl.com/services/plomberie-puits-amenagement) : Fourniture et pose sanitaire/industrielle, forage de puits, aménagement de terrains et maçonnerie.
+- [Auto-école](https://www.azsolutionsarl.com/services/auto-ecole) : Code de la route, conduite pratique, perfectionnement et préparation à l'examen.
+- [Placement de personnel](https://www.azsolutionsarl.com/services/placement) : Recrutement pour entreprises et accompagnement des candidats (commerce, administration, bâtiment, restauration).
+- [Cours de langues](https://www.azsolutionsarl.com/services/cours-de-langues) : Français, anglais, allemand, italien et préparation aux certifications (TOEFL, IELTS, TCF, TEF).
+- [Immigration & voyage](https://www.azsolutionsarl.com/services/immigration) : Orientation, constitution de dossiers de visas, billetterie et accompagnement à l'installation.
+  - [Visa études](https://www.azsolutionsarl.com/services/immigration/visa-etudes)
+  - [Visa travail](https://www.azsolutionsarl.com/services/immigration/visa-travail)
+  - [Visiteur & court séjour](https://www.azsolutionsarl.com/services/immigration/visa-visiteur)
+
+## Pages institutionnelles
+
+- [Accueil](https://www.azsolutionsarl.com/)
+- [À propos](https://www.azsolutionsarl.com/a-propos)
+- [Témoignages](https://www.azsolutionsarl.com/temoignages)
+- [Contact & évaluation](https://www.azsolutionsarl.com/contact)
+- [Mentions légales](https://www.azsolutionsarl.com/mentions-legales)
+- [Politique de confidentialité](https://www.azsolutionsarl.com/confidentialite)

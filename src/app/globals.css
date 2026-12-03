@@ -1260,6 +1260,10 @@ section[id] {
   gap: clamp(2rem, 5vw, 4rem);
 }
 
+.team-section--single {
+  grid-template-columns: 1fr;
+}
+
 .team-values {
   display: grid;
   gap: 0.9rem;
@@ -1372,6 +1376,10 @@ section[id] {
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
   align-items: stretch;
   gap: clamp(2rem, 5vw, 3.5rem);
+}
+
+.contact-page__grid--single {
+  grid-template-columns: 1fr;
 }
 
 .contact-page__details {

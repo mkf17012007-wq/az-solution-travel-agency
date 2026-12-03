@@ -35,7 +35,7 @@ export const servicePages: Record<string, ServicePageData> = {
     lead: "Tout ce qu'il faut pour vos chantiers : ciment, fer, sable, gravier, tôles et quincaillerie, pour particuliers et entreprises.",
     intro:
       "Un chantier réussi commence par des matériaux de qualité, disponibles au bon moment et au bon prix. Nous vous accompagnons dans le choix, la commande et la livraison de vos matériaux de construction. Notre expertise permet de conseiller sur les quantités nécessaires, les délais d'approvisionnement et les options de livraison adaptées à chaque type de projet.",
-    image: "/images/services/materiaux-de-construction.jpg",
+    image: "/images/services/materiaux-de-construction.webp",
     blocks: [
       {
         title: "Matériaux de base",
@@ -96,7 +96,7 @@ export const servicePages: Record<string, ServicePageData> = {
     lead: "Fourniture et pose de plomberie, forage de puits et aménagement de terrains, du devis à la remise des ouvrages.",
     intro:
       "Une installation fiable demande des matériaux adaptés, une pose soignée et un suivi rigoureux. Nous accompagnons les particuliers et les entreprises de l'étude du besoin jusqu'à la remise des ouvrages, pour la plomberie, le forage de puits et l'aménagement. Notre équipe analyse vos besoins techniques, vous conseille sur les meilleures solutions et vous accompagne de l'étude initiale jusqu'à la remise finale des ouvrages.",
-    image: "/images/services/plomberie-puits-amenagement.jpg",
+    image: "/images/services/plomberie-puits-amenagement.webp",
     blocks: [
       {
         title: "Fourniture de matériel",
@@ -153,7 +153,7 @@ export const servicePages: Record<string, ServicePageData> = {
     lead: "Une formation structurée pour apprendre à conduire et préparer le passage du permis en toute confiance.",
     intro:
       "Notre auto-école accompagne les apprenants de la première leçon jusqu'à l'examen. Le programme est adapté à votre rythme, avec un suivi régulier de vos progrès. Nous proposons des formules adaptées à chaque niveau, du code de la route à la conduite pratique, en passant par le perfectionnement. Nos moniteurs qualifiés vous accompagnent à chaque étape de votre apprentissage.",
-    image: "/images/services/auto-ecole.jpg",
+    image: "/images/services/auto-ecole.webp",
     blocks: [
       {
         title: "Formation",
@@ -214,7 +214,7 @@ export const servicePages: Record<string, ServicePageData> = {
     lead: "Mettre en relation les entreprises et les candidats, avec une méthode claire et un suivi des deux côtés.",
     intro:
       "Nous accompagnons les entreprises dans leur recherche de profils et les candidats dans leur démarche d'emploi. Notre rôle est de qualifier les besoins, de présenter des profils pertinents et de suivre les échanges jusqu'à la décision. Nous intervenons dans plusieurs secteurs (commerce, administration, bâtiment, restauration) et adaptons notre méthode à chaque recherche, en garantissant confidentialité et suivi des informations transmises.",
-    image: "/images/services/placement.jpg",
+    image: "/images/services/placement.webp",
     blocks: [
       {
         title: "Volet entreprises",
@@ -275,7 +275,7 @@ export const servicePages: Record<string, ServicePageData> = {
     lead: "Apprendre une langue pour étudier, travailler ou communiquer, à votre rythme et avec un suivi régulier.",
     intro:
       "Nos formations s'adressent aux débutants comme aux apprenants qui souhaitent consolider un niveau ou préparer un test. Le contenu est adapté à votre objectif et à votre niveau de départ. Nous proposons des cours en français, anglais, allemand et italien, avec une évaluation initiale pour déterminer votre niveau et des objectifs personnalisés pour chaque apprenant.",
-    image: "/images/services/cours-de-langues.jpg",
+    image: "/images/services/cours-de-langues.webp",
     blocks: [
       {
         title: "Langues proposées",
@@ -331,7 +331,7 @@ export const servicePages: Record<string, ServicePageData> = {
     lead: "Un seul interlocuteur pour préparer votre départ, constituer votre dossier et vous accompagner jusqu'à votre installation.",
     intro:
       "Étudier, travailler, rendre visite à un proche ou découvrir un nouveau pays : chaque projet suit une procédure précise. Nous vous expliquons les étapes, vérifions les pièces demandées et suivons votre dossier avec vous. Notre équipe vous aide à choisir la bonne destination, à préparer un dossier complet et à suivre votre demande jusqu'à aboutissement, que ce soit pour des études, un travail ou un court séjour.",
-    image: "/images/services/immigration.jpg",
+    image: "/images/services/immigration.webp",
     blocks: [
       {
         title: "Visas long et court séjour",
@@ -409,7 +409,7 @@ export const servicePages: Record<string, ServicePageData> = {
     lead: "De l'orientation du programme à la préparation du départ, nous structurons votre demande d'études à l'étranger.",
     intro:
       "Une demande de visa études repose sur un dossier complet et cohérent : choix de formation, justificatifs financiers, documents d'admission et préparation du départ. Nous vous aidons à y voir clair et à avancer étape par étape.",
-    image: "/images/services/immigration.jpg",
+    image: "/images/services/immigration.webp",
     parent: { title: "Immigration & voyage", href: "/services/immigration" },
     blocks: [
       {
@@ -471,7 +471,7 @@ export const servicePages: Record<string, ServicePageData> = {
     lead: "Préparez votre mobilité professionnelle avec un dossier clair et un suivi adapté à votre situation.",
     intro:
       "Une demande de visa de travail implique souvent plusieurs intervenants : employeur, autorités administratives et services consulaires. Nous vous aidons à identifier les pièces attendues et à organiser les étapes dans le bon ordre.",
-    image: "/images/services/immigration.jpg",
+    image: "/images/services/immigration.webp",
     parent: { title: "Immigration & voyage", href: "/services/immigration" },
     blocks: [
       {
@@ -517,8 +517,8 @@ export const servicePages: Record<string, ServicePageData> = {
         answer: "Nous accompagnons principalement vers le Canada, Dubaï et Bahreïn, avec des délais indicatifs de 2 à 8 mois selon le pays."
       },
       {
-        question: "Dois avoir une offre d'emploi préalable ?",
-        answer: "Pour la plupart des visas travail, une offre d'emploi ou un contrat est requis ; nous vous aidons àidentifier les exigences spécifiques au pays de destination."
+        question: "Dois-je avoir une offre d'emploi préalable ?",
+        answer: "Pour la plupart des visas travail, une offre d'emploi ou un contrat est requis ; nous vous aidons à identifier les exigences spécifiques au pays de destination."
       },
       {
         question: "Aidez-vous également pour le logement à l'arrivée ?",
@@ -533,7 +533,7 @@ export const servicePages: Record<string, ServicePageData> = {
     lead: "Un séjour temporaire bien préparé : dossier, documents de voyage et organisation sur place.",
     intro:
       "Visite familiale, tourisme ou séjour professionnel de courte durée : nous vous accompagnons dans la préparation de votre demande et dans l'organisation de votre voyage.",
-    image: "/images/services/immigration.jpg",
+    image: "/images/services/immigration.webp",
     parent: { title: "Immigration & voyage", href: "/services/immigration" },
     blocks: [
       {

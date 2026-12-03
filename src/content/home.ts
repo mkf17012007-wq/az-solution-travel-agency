@@ -143,7 +143,7 @@ export const testimonials: Testimonial[] = [
   },
   {
     quote:
-      "Des cours deanglais excellents avec un suivi personnalisé. J'ai pu progresser rapidement grâce à l'évaluation initiale.",
+      "Des cours d'anglais excellents avec un suivi personnalisé. J'ai pu progresser rapidement grâce à l'évaluation initiale.",
     name: "Dr. Robert K.",
     service: "Cours de langues",
     serviceSlug: "cours-de-langues",

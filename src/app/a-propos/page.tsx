@@ -19,7 +19,8 @@ export const metadata: Metadata = {
 };
 
 export default function AboutPage() {
-  const teamImage = teamImageSrc ? `url(${teamImageSrc})` : "none";
+  const hasTeamImage = Boolean(teamImageSrc);
+  const teamImage = hasTeamImage ? `url(${teamImageSrc})` : "none";
   const founderImage = founderProfile.photoSrc
     ? `url(${founderProfile.photoSrc})`
     : "none";
@@ -92,7 +93,7 @@ export default function AboutPage() {
       </section>
 
       <section className="section">
-        <div className="container team-section">
+        <div className={`container team-section${hasTeamImage ? "" : " team-section--single"}`}>
           <div>
             <SectionHeading
               align="left"
@@ -115,18 +116,14 @@ export default function AboutPage() {
               </div>
             </div>
           </div>
-          <div
-            className="team-photo"
-            role="img"
-            aria-label={
-              teamImageSrc
-                ? "L'équipe AZ Solution"
-                : "Photo de l'équipe AZ Solution à ajouter"
-            }
-            style={{ "--img": teamImage } as CSSProperties}
-          >
-            {!teamImageSrc && <span>Photo de l&apos;équipe à ajouter</span>}
-          </div>
+          {hasTeamImage && (
+            <div
+              className="team-photo"
+              role="img"
+              aria-label="L'équipe AZ Solution"
+              style={{ "--img": teamImage } as CSSProperties}
+            />
+          )}
         </div>
       </section>
 

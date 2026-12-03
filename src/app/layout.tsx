@@ -6,15 +6,14 @@ import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { AnalyticsTracker } from "@/components/AnalyticsTracker";
 import { CookieBanner } from "@/components/CookieBanner";
 import { siteConfig } from "@/config/site";
-import { GoogleAnalytics } from "@next/third-parties/google";
 
 const siteUrl = `https://${siteConfig.domain}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.azsolutionsarl.com"),
-  title: "Matériaux de construction & plomberie au Cameroun | AZ Solution",
+  title: "Matériaux, plomberie & services au Cameroun | AZ Solution",
   description:
-    "Matériaux de construction, plomberie, forage de puits, auto-école, cours de langues et immigration à Douala et Yaoundé. Demandez votre évaluation.",
+    "Matériaux de construction, plomberie, forage, auto-école, placement, langues et immigration à Douala et Yaoundé. Demandez votre évaluation.",
   keywords: [
     "matériaux de construction Cameroun",
     "plomberie habitat industrie",
@@ -72,7 +71,6 @@ export default function RootLayout({
         <Footer />
         <WhatsAppButton />
         <AnalyticsTracker />
-        <GoogleAnalytics gaId="G-XXXXXXXXXX" />
       </body>
     </html>
   );

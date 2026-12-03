@@ -1,18 +1,16 @@
 "use client";
 
+import { GoogleTagManager } from "@next/third-parties/google";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import {
+  CONSENT_EVENT,
+  hasAnalyticsConsent,
+  trackGtmEvent
+} from "@/lib/consent";
 
 const SESSION_KEY = "az_visitor_session";
-const CONSENT_KEY = "az_cookie_consent";
-
-function hasAnalyticsConsent(): boolean {
-  try {
-    return localStorage.getItem(CONSENT_KEY) === "accepted";
-  } catch {
-    return false;
-  }
-}
+const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID?.trim() || "GTM-M3F8WJJC";
 
 function getSessionId(): string {
   try {
@@ -55,10 +53,10 @@ export function AnalyticsTracker() {
   useEffect(() => {
     const sync = () => setConsented(hasAnalyticsConsent());
     sync();
-    window.addEventListener("az-consent-changed", sync);
+    window.addEventListener(CONSENT_EVENT, sync);
     window.addEventListener("storage", sync);
     return () => {
-      window.removeEventListener("az-consent-changed", sync);
+      window.removeEventListener(CONSENT_EVENT, sync);
       window.removeEventListener("storage", sync);
     };
   }, []);
@@ -73,16 +71,21 @@ export function AnalyticsTracker() {
   }, [consented, pathname]);
 
   useEffect(() => {
-    if (!consented) return;
+    if (!consented || pathname?.startsWith("/admin")) return;
 
     const handleClick = (event: MouseEvent) => {
       const target = event.target as HTMLElement | null;
       const link = target?.closest("a[href]") as HTMLAnchorElement | null;
       if (!link) return;
       if (link.href.includes("wa.me/")) {
+        const currentPath = pathname || "/";
         sendBeaconEvent({
           type: "whatsapp_click",
-          path: pathname || "/"
+          path: currentPath
+        });
+        trackGtmEvent({
+          event: "clic_whatsapp",
+          page: currentPath
         });
       }
     };
@@ -91,5 +94,9 @@ export function AnalyticsTracker() {
     return () => document.removeEventListener("click", handleClick, true);
   }, [consented, pathname]);
 
-  return null;
+  if (!consented || !GTM_ID || pathname?.startsWith("/admin")) {
+    return null;
+  }
+
+  return <GoogleTagManager gtmId={GTM_ID} />;
 }

@@ -7,7 +7,7 @@ import { CheckIcon, ShieldIcon } from "../icons";
 export function Hero() {
   return (
     <section className="hero">
-      <div className="hero__bg" aria-hidden="true">
+      <div className="hero__bg">
         {/* Image optimisée automatiquement en WebP/AVIF par Next.js */}
           <Image
             src="/images/hero.webp"

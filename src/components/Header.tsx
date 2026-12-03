@@ -1,10 +1,10 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { siteConfig } from "@/config/site";
-import { sendGAEvent } from "@next/third-parties/google";
 import { navLinks } from "@/content/home";
 import {
   ArrowRightIcon,
@@ -28,7 +28,7 @@ export function Header() {
     <header className="site-header" id="top">
       <div className="header-main">
         <div className="container header-main__inner">
-          <a className="brand" href={linkHref("#top")} aria-label={`${siteConfig.legalName} — accueil`}>
+          <Link className="brand" href={linkHref("#top")} aria-label={`${siteConfig.legalName} — accueil`}>
             <Image
               className="brand__logo"
               src={siteConfig.headerLogo}
@@ -40,21 +40,21 @@ export function Header() {
             <span className="brand__text">
               <strong>{siteConfig.legalName}</strong>
             </span>
-          </a>
+          </Link>
 
           <nav className="nav nav--desktop" aria-label="Navigation principale">
             {navLinks.map((link) => (
-              <a key={link.href} className="nav__link" href={linkHref(link.href)}>
+              <Link key={link.href} className="nav__link" href={linkHref(link.href)}>
                 {link.label}
-              </a>
+              </Link>
             ))}
           </nav>
 
           <div className="header-actions">
-            <a className="btn btn--primary btn--sm header-cta" href="/contact">
+            <Link className="btn btn--primary btn--sm header-cta" href="/contact">
               Prendre contact
               <ArrowRightIcon size={16} />
-            </a>
+            </Link>
             <button
               type="button"
               className="nav-toggle"
@@ -76,30 +76,27 @@ export function Header() {
       >
         <nav className="mobile-menu__links" aria-label="Navigation mobile">
           {navLinks.map((link) => (
-            <a
+            <Link
               key={link.href}
               className="mobile-menu__link"
               href={linkHref(link.href)}
               onClick={close}
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
         <div className="mobile-menu__actions">
-          <a className="btn btn--primary btn--block" href="/contact" onClick={close}>
+          <Link className="btn btn--primary btn--block" href="/contact" onClick={close}>
             Prendre contact
-          </a>
-<a
-              className="btn btn--whatsapp btn--block"
-              href={`https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(siteConfig.whatsappMessage)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => {
-                sendGAEvent("event", "clic_whatsapp", { page: "accueil" });
-                close();
-              }}
-            >
+          </Link>
+          <a
+            className="btn btn--whatsapp btn--block"
+            href={`https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(siteConfig.whatsappMessage)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={close}
+          >
             <WhatsAppIcon size={18} />
             WhatsApp
           </a>

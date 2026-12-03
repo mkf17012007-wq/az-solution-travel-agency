@@ -27,7 +27,7 @@ export function Footer() {
     <footer className="site-footer">
       <div className="container site-footer__grid">
         <div className="site-footer__brand">
-          <a className="brand brand--footer" href="/#top" aria-label={`${siteConfig.legalName} — accueil`}>
+          <Link className="brand brand--footer" href="/#top" aria-label={`${siteConfig.legalName} — accueil`}>
             <Image
               className="brand__logo"
               src={siteConfig.logo}
@@ -35,7 +35,7 @@ export function Footer() {
               width={104}
               height={104}
             />
-          </a>
+          </Link>
           <p className="site-footer__desc">{siteConfig.description}</p>
           {socials.length > 0 && (
             <div className="site-footer__socials">
@@ -63,7 +63,7 @@ export function Footer() {
           <ul>
             {services.map((service) => (
               <li key={service.slug}>
-                <a href={service.href}>{service.title}</a>
+                <Link href={service.href}>{service.title}</Link>
               </li>
             ))}
           </ul>
@@ -72,9 +72,9 @@ export function Footer() {
         <div className="site-footer__col">
           <h3>Entreprise</h3>
           <ul>
-            <li><a href="/a-propos">À propos</a></li>
-            <li><a href="/temoignages">Témoignages</a></li>
-            <li><a href="/contact">Contact</a></li>
+            <li><Link href="/a-propos">À propos</Link></li>
+            <li><Link href="/temoignages">Témoignages</Link></li>
+            <li><Link href="/contact">Contact</Link></li>
           </ul>
         </div>
 
