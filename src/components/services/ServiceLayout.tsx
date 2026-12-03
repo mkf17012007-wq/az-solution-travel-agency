@@ -164,6 +164,48 @@ export function ServiceLayout({ page }: ServiceLayoutProps) {
         </div>
       </section>
 
+      {page.faqs && (
+        <section className="section" id="faqs">
+          <div className="container">
+            <SectionHeading
+              align="left"
+              eyebrow="Questions fréquentes"
+              title="Nos réponses aux questions les plus posées"
+            />
+            <div className="faqs">
+              {page.faqs.map((faq) => (
+                <div className="faq-item" key={faq.question}>
+                  <details>
+                    <summary>{faq.question}</summary>
+                    <p>{faq.answer}</p>
+                  </details>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {page.faqs && (
+        <script
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              mainEntity: page.faqs.map((faq) => ({
+                "@type": "Question",
+                name: faq.question,
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: faq.answer
+                }
+              }))
+            }, null, 2)
+          }}
+          type="application/ld+json"
+        />
+      )}
+
       {page.subServices && (
         <section className="section">
           <div className="container">

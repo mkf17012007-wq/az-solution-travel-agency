@@ -8,6 +8,7 @@ import { availabilitySlots, clientCities } from "@/content/pages";
 import type { FormMode } from "@/lib/contactSchema";
 import { MailIcon, WhatsAppIcon } from "@/components/icons";
 import { isTurnstileEnabled, TurnstileWidget } from "./TurnstileWidget";
+import { sendGAEvent } from "@next/third-parties/google";
 
 type WhatsappLinkTarget = {
   id: string;
@@ -163,6 +164,12 @@ export function InquiryForm({
         summary: payload.summary || "",
         whatsappLinks: payload.whatsappLinks || []
       });
+
+      if (turnstileRequired) {
+        setTurnstileReset((count) => count + 1);
+      }
+
+      sendGAEvent("event", "formulaire_envoyé", { page: "accueil" });
     } catch {
       setError(
         "Impossible de joindre le serveur pour le moment. Vous pouvez nous contacter directement sur WhatsApp."

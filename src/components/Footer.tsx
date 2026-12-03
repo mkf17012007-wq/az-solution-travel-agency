@@ -121,7 +121,6 @@ export function Footer() {
           <div className="site-footer__legal-links">
             <Link href="/mentions-legales">Mentions légales</Link>
             <Link href="/confidentialite">Confidentialité</Link>
-            <Link href="/admin">Espace admin</Link>
             </div>
           </div>
         </div>

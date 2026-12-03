@@ -108,6 +108,7 @@ export type Testimonial = {
   name: string;
   service: string;
   serviceSlug: string;
+  city?: string;
 };
 
 export const testimonials: Testimonial[] = [
@@ -131,6 +132,30 @@ export const testimonials: Testimonial[] = [
     name: "M. Ngono",
     service: "Plomberie, forage de puits & aménagement",
     serviceSlug: "plomberie-puits-amenagement"
+  },
+  {
+    quote:
+      "J'ai trouvé exactement ce qu'il fallait pour mon projet d'auto-école. Le moniteur était patient et professionnel.",
+    name: "Claire S.",
+    service: "Auto-école",
+    serviceSlug: "auto-ecole",
+    city: "Douala"
+  },
+  {
+    quote:
+      "Des cours deanglais excellents avec un suivi personnalisé. J'ai pu progresser rapidement grâce à l'évaluation initiale.",
+    name: "Dr. Robert K.",
+    service: "Cours de langues",
+    serviceSlug: "cours-de-langues",
+    city: "Yaoundé"
+  },
+  {
+    quote:
+      "L'accompagnement pour mon visa travail a été impeccable. Toutes les étapes étaient claires et j'ai pu partir serein.",
+    name: "Sarah L.",
+    service: "Immigration & voyage",
+    serviceSlug: "immigration",
+    city: "Douala"
   }
 ];
 

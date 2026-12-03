@@ -4,6 +4,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { siteConfig } from "@/config/site";
+import { sendGAEvent } from "@next/third-parties/google";
 import { navLinks } from "@/content/home";
 import {
   ArrowRightIcon,
@@ -89,13 +90,16 @@ export function Header() {
           <a className="btn btn--primary btn--block" href="/contact" onClick={close}>
             Prendre contact
           </a>
-          <a
-            className="btn btn--whatsapp btn--block"
-            href={`https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(siteConfig.whatsappMessage)}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={close}
-          >
+<a
+              className="btn btn--whatsapp btn--block"
+              href={`https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(siteConfig.whatsappMessage)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => {
+                sendGAEvent("event", "clic_whatsapp", { page: "accueil" });
+                close();
+              }}
+            >
             <WhatsAppIcon size={18} />
             WhatsApp
           </a>

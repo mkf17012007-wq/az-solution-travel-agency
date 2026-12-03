@@ -11,7 +11,7 @@ export function Hero() {
         {/* Image optimisée automatiquement en WebP/AVIF par Next.js */}
           <Image
             src="/images/hero.webp"
-          alt=""
+          alt="Chantier de construction avec matériaux AZ Solution au Cameroun"
           fill
           priority
           sizes="100vw"

@@ -21,9 +21,21 @@ export async function generateMetadata({ params }: ServiceRouteProps): Promise<M
     return {};
   }
 
+  // Mots-clés locaux par service (type safety)
+  const cityMap: Record<string, string> = {
+    "materiaux-de-construction": "Douala",
+    "plomberie-puits-amenagement": "Yaoundé",
+    "auto-ecole": "Douala",
+    "placement": "Yaoundé",
+    "cours-de-langues": "Yaoundé",
+    "immigration": "Douala"
+  };
+
+  const city = cityMap[slug] || "Cameroun";
+
   return {
-    title: page.title,
-    description: page.lead,
+    title: `${page.title} à ${city} | AZ Solution`,
+    description: page.lead + " Demande d'évaluation disponible à " + city,
     alternates: { canonical: `/services/${slug}` },
     openGraph: {
       title: `${page.title} · AZ Solution`,

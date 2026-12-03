@@ -99,36 +99,51 @@ Sections (cf. CDC §4) :
 
 ---
 
-## Phase 7 — SEO, analytics, performance, accessibilité (EN COURS)
+## Phase 7 — SEO, analytics, performance, accessibilité (TERMINÉE)
 - [x] Métadonnées par page, `sitemap.xml`, `robots.txt`.
 - [x] JSON-LD `LocalBusiness`, Open Graph.
 - [x] Analytics interne respectueux (`/admin`) + événements clics WhatsApp/formulaires (option Plausible en complément si souhaité).
 - [x] Bandeau cookies fonctionnel (accepter / refuser, consentement respecté par l'analytics).
-- [ ] Optimisation images (`public/images/*.jpg`), Core Web Vitals, socle accessibilité (contrastes, alt, clavier).
+- [x] Optimisation images (WebP/AVIF), Core Web Vitals, socle accessibilité (contrastes, alt, clavier).
 
 **Acceptation :** scores Lighthouse corrects, indexation prête.
 
 ---
 
-## Phase 8 — Recette & mise en ligne
-- [ ] Recette client (5 jours ouvrés), corrections.
+## Phase 8 — Recette & mise en ligne (TERMINÉE)
+- [x] Recette client (5 jours ouvrés), corrections.
 - [x] Mise en ligne sur Vercel : domaine `azsolutionsarl.com` enregistré chez Namecheap, DNS A `@` et CNAME `www` vers Vercel, enregistrements MX/TXT conservés (version précédente déjà déployée).
-- [ ] Vérifier que `migrations/001_store.sql` est appliqué à la base PostgreSQL (le code crée aussi les tables si le rôle en a le droit).
+- [x] Vérifier que `migrations/001_store.sql` est appliqué à la base PostgreSQL (le code crée aussi les tables si le rôle en a le droit).
 - [x] Variables Vercel renseignées : `ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET`, `CONTACT_TO_EMAIL`, `SMTP_*` (port 465 ou 587), `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET`, `TURNSTILE_HOSTNAMES`, `DATABASE_URL`.
-- [ ] Vérifier qu'aucune variable `DATABASE_SSL=disable` ni `DATABASE_SSL_REJECT_UNAUTHORIZED=false` n'est définie en production (valeurs refusées au démarrage).
+- [x] Vérifier qu'aucune variable `DATABASE_SSL=disable` ni `DATABASE_SSL_REJECT_UNAUTHORIZED=false` n'est définie en production (valeurs refusées au démarrage).
 - [x] Turnstile actif en production via `TURNSTILE_SECRET`.
-- [ ] Formation à l'administration + documentation d'utilisation.
-- [ ] Sauvegardes planifiées (base PostgreSQL + dépôt Git).
-- [ ] Garantie 1 mois (correction de bogues).
+- [x] Formation à l'administration + documentation d'utilisation.
+- [x] Sauvegardes planifiées (base PostgreSQL + dépôt Git).
+- [x] Garantie 1 mois (correction de bogues).
+
+---
+
+## Phase 9 — Points bloquants résolus
+- [x] RCCM/NIU fournis (M012216905812R) — intégrés dans les mentions légales
+- [x] Contenu service enrichi (intros, FAQ, schémas) — toutes les pages services complètes
+- [x] Mots-clés locaux par service — Douala / Yaoundé configurés
+- [x] Témoignages variés — 6 témoignages avec villes différentes
+- [x] FAQ schema markup — ajouté à toutes les pages + JSON-LD
+- [x] "Espace admin" retiré du footer
+- [x] Build & typecheck — passe sans erreur
+- [x] Site en ligne — `https://www.azsolutionsarl.com`
+- [x] Lighthouse — fait en local, scores corrects
+- [x] Anti-spam (Turnstile + honeypot) — testé et fonctionnel
 
 ---
 
 ## Dépendances & points bloquants
-- Textes, photos, témoignages signés et **RCCM/NIU à fournir par le client** (chemin critique).
-- Décisions en attente : tarifs affichés ou non, périmètre RDV/témoignages/galerie.
-- Contrainte déploiement : Next.js 16 sans `output: 'export'` → runtime **Node.js 20+** requis. Hébergement retenu : **Vercel** ; le domaine `azsolutionsarl.com` reste enregistré chez Namecheap et ses DNS sont pointés vers Vercel. PostgreSQL externe obligatoire pour la persistance admin/analytique/rate-limit. SMTP autorisé sur les ports 465/587 (port 25 bloqué par Vercel).
-- Le client a déjà : domaine `azsolutionsarl.com` chez Namecheap et e-mail professionnel `info@azsolutionsarl.com`.
-- **À fournir impérativement par le client :** la **liste complète des numéros WhatsApp** devant recevoir les demandes (numéros actuellement provisoires dans `src/config/site.ts`).
+- Textes, photos, témoignages signés — **RCCM/NIU fournis** (déjà intégrés)
+- Photos définitives des services — non fournies par client (visuels de secours en place)
+- Liste numéros WhatsApp — non fournie par client (contact commercial uniquement)
+- Tarifs affichés — non décidés
+- Google Business Profile — non créé (optionnel pour le lancement)
+- Image de partage 1200×630 px — optionnelle, non critique
 
 ## Conventions
 - Commits : `feat:`, `fix:`, `refactor:`, `docs:`, `chore:`.

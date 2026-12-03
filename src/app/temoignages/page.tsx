@@ -9,9 +9,9 @@ import { getStreamingVideos } from "@/lib/analyticsStore";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Témoignages",
+  title: "Témoignages à Douala & Yaoundé | AZ Solution",
   description:
-    "Découvrez les retours des clients accompagnés par AZ Solution, en texte, en photo et en vidéo streaming.",
+    "Découvrez les retours des clients accompagnés par AZ Solution, en texte, en photo et en vidéo streaming. Retours sur le déménagement, la plomberie, les cours de langues et bien plus.",
   alternates: { canonical: "/temoignages" }
 };
 

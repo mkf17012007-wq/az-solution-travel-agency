@@ -8,9 +8,9 @@ import { siteConfig, whatsappHref } from "@/config/site";
 import { teamImageSrc } from "@/content/pages";
 
 export const metadata: Metadata = {
-  title: "Contact",
+  title: "Contactez AZ Solution | Douala & Yaoundé",
   description:
-    "Contactez AZ Solution à Douala et Yaoundé : formulaire, WhatsApp, téléphone et e-mail.",
+    "Contactez AZ Solution à Douala et Yaoundé par formulaire, WhatsApp, téléphone ou e-mail. Demande d'évaluation ou renseignement sur nos services.",
   alternates: { canonical: "/contact" }
 };
 
