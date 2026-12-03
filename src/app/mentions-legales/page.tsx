@@ -21,7 +21,7 @@ export default function LegalNoticePage() {
       <section className="section">
         <div className="container legal-content">
           <div className="legal-note">
-            Le RCCM fera l'objet d'une mise à jour ultérieure. Le NIU reçu est **M012216905812R**.
+            RCCM : RC/YAO/2022/B/69 du 11/01/2022. NIU : M012216905812R
           </div>
 
           <article className="legal-card">
@@ -49,7 +49,7 @@ export default function LegalNoticePage() {
                 <strong>Conception et développement :</strong> M. Fredy Miafo Kengne
               </li>
               <li>
-                <strong>Immatriculation :</strong> RCCM en attente, NIU **M012216905812R**
+                <strong>Immatriculation :</strong> RCCM RC/YAO/2022/B/69 du 11/01/2022, NIU M012216905812R
               </li>
             </ul>
           </article>
