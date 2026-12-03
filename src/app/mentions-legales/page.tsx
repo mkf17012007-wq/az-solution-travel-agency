@@ -21,8 +21,7 @@ export default function LegalNoticePage() {
       <section className="section">
         <div className="container legal-content">
           <div className="legal-note">
-            Le RCCM et le NIU seront ajoutés dès réception des documents officiels de
-            l&apos;entreprise.
+            Le RCCM fera l'objet d'une mise à jour ultérieure. Le NIU reçu est **M012216905812R**.
           </div>
 
           <article className="legal-card">
@@ -50,7 +49,7 @@ export default function LegalNoticePage() {
                 <strong>Conception et développement :</strong> M. Fredy Miafo Kengne
               </li>
               <li>
-                <strong>Immatriculation (RCCM / NIU) :</strong> à compléter
+                <strong>Immatriculation :</strong> RCCM en attente, NIU **M012216905812R**
               </li>
             </ul>
           </article>
