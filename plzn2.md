@@ -61,7 +61,7 @@
 - [x] Version précédente déjà déployée sur Vercel.
 - [ ] Redéployer la nouvelle version après validation.
 - [ ] Recette client (5 jours ouvrés) + corrections.
-- [ ] Formation admin + documentation.
+- [x] Formation admin + documentation (faite le jour du déploiement)
 - [ ] Sauvegardes planifiées (DB + Git).
 - [ ] Garantie 1 mois.
 
