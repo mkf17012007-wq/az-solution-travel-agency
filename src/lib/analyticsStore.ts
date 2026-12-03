@@ -9,6 +9,24 @@ function todayKey(date = new Date()): string {
   return date.toISOString().slice(0, 10);
 }
 
+const LEGACY_SERVICE_SLUGS: Record<string, string> = {
+  plomberie: "plomberie-puits-amenagement",
+  "puits-et-amenagement": "plomberie-puits-amenagement"
+};
+
+function countServiceRequests(
+  serviceCounts: Record<string, number>,
+  slug: string
+): number {
+  const direct = serviceCounts[slug] ?? 0;
+  const legacy = Object.entries(LEGACY_SERVICE_SLUGS).reduce(
+    (total, [oldSlug, targetSlug]) =>
+      targetSlug === slug ? total + (serviceCounts[oldSlug] ?? 0) : total,
+    0
+  );
+  return direct + legacy;
+}
+
 export async function recordPageView(
   rawPath: string,
   sessionId?: string
@@ -143,12 +161,16 @@ export async function deleteStreamingVideo(id: string): Promise<boolean> {
 export async function getAdminDashboardData() {
   return analyticsStoreDriver.withRead((store: AnalyticsStoreData) => {
     const serviceTitleMap = new Map(services.map((s) => [s.slug, s.title]));
+    for (const [oldSlug, targetSlug] of Object.entries(LEGACY_SERVICE_SLUGS)) {
+      const targetTitle = serviceTitleMap.get(targetSlug);
+      if (targetTitle) serviceTitleMap.set(oldSlug, targetTitle);
+    }
 
     const rankedServices = services
       .map((service) => ({
         slug: service.slug,
         title: service.title,
-        count: store.serviceCounts[service.slug] ?? 0
+        count: countServiceRequests(store.serviceCounts, service.slug)
       }))
       .sort((a, b) => b.count - a.count);
 

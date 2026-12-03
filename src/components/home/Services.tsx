@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { services } from "@/content/home";
 import { IconByKey } from "../IconByKey";
 import { Reveal } from "../Reveal";
@@ -23,10 +24,14 @@ export function Services() {
                   service.featured ? " service-card--featured" : ""
                 }`}
               >
-                <div className="service-card__media">
+                <Link
+                  className="service-card__media"
+                  href={service.href}
+                  aria-label={`Découvrir ${service.title}`}
+                >
                   {/* Image optimisée automatiquement en WebP/AVIF par Next.js */}
                   <Image
-                    src={`/images/services/${service.slug}.jpg`}
+                    src={`/images/services/${service.slug}.webp`}
                     alt={service.title}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
@@ -40,7 +45,7 @@ export function Services() {
                   {service.featured && (
                     <span className="service-card__badge">Service phare</span>
                   )}
-                </div>
+                </Link>
                 <div className="service-card__body">
                   <h3>{service.title}</h3>
                   <p>{service.description}</p>

@@ -92,15 +92,28 @@ export function InquiryForm({
     const website = String(formData.get("website") ?? "");
 
     const details: Record<string, string> = {};
-    if (mode === "cours-de-langues") {
+    if (mode === "materiaux-de-construction") {
+      details.projectType = String(formData.get("projectType") ?? "").trim();
+      details.materialsNeeded = String(formData.get("materialsNeeded") ?? "").trim();
+      details.deliveryLocation = String(formData.get("deliveryLocation") ?? "").trim();
+      details.quantity = String(formData.get("quantity") ?? "").trim();
+    } else if (mode === "cours-de-langues") {
       details.language = String(formData.get("language") ?? "").trim();
       details.level = String(formData.get("level") ?? "").trim();
       details.objective = String(formData.get("objective") ?? "").trim();
+    } else if (mode === "auto-ecole") {
+      details.trainingType = String(formData.get("trainingType") ?? "").trim();
+      details.availability = String(formData.get("availability") ?? "").trim();
+      details.experience = String(formData.get("experience") ?? "").trim();
     } else if (mode === "placement") {
       details.profile = String(formData.get("profile") ?? "").trim();
       details.sector = String(formData.get("sector") ?? "").trim();
       details.position = String(formData.get("position") ?? "").trim();
-    } else if (mode === "puits-et-amenagement") {
+    } else if (mode === "immigration") {
+      details.destination = String(formData.get("destination") ?? "").trim();
+      details.visaType = String(formData.get("visaType") ?? "").trim();
+      details.timeline = String(formData.get("timeline") ?? "").trim();
+    } else if (mode === "plomberie-puits-amenagement") {
       details.workType = String(formData.get("workType") ?? "").trim();
       details.siteLocation = String(formData.get("siteLocation") ?? "").trim();
       details.siteStatus = String(formData.get("siteStatus") ?? "").trim();
@@ -312,6 +325,65 @@ export function InquiryForm({
         </fieldset>
       )}
 
+      {mode === "materiaux-de-construction" && (
+        <>
+          <div className="contact-form__row">
+            <label>
+              Type de projet <span aria-hidden="true">*</span>
+              <select name="projectType" defaultValue="" required>
+                <option value="" disabled>
+                  Choisir le type de projet
+                </option>
+                <option value="Construction neuve">Construction neuve</option>
+                <option value="Rénovation">Rénovation</option>
+                <option value="Extension">Extension</option>
+                <option value="Aménagement de chantier">Aménagement de chantier</option>
+                <option value="Autre projet">Autre projet</option>
+              </select>
+              {fieldErrors.projectType && (
+                <span className="contact-form__field-error">{fieldErrors.projectType}</span>
+              )}
+            </label>
+            <label>
+              Lieu de livraison <span aria-hidden="true">*</span>
+              <input
+                name="deliveryLocation"
+                type="text"
+                placeholder="Ex. : Bonamoussadi, Douala"
+                required
+              />
+              {fieldErrors.deliveryLocation && (
+                <span className="contact-form__field-error">
+                  {fieldErrors.deliveryLocation}
+                </span>
+              )}
+            </label>
+          </div>
+          <label>
+            Matériaux recherchés <span aria-hidden="true">*</span>
+            <textarea
+              name="materialsNeeded"
+              rows={3}
+              placeholder="Ex. : ciment, fer à béton, sable, gravier, tôles..."
+              required
+            />
+            {fieldErrors.materialsNeeded && (
+              <span className="contact-form__field-error">
+                {fieldErrors.materialsNeeded}
+              </span>
+            )}
+          </label>
+          <label>
+            Quantités estimées
+            <input
+              name="quantity"
+              type="text"
+              placeholder="Ex. : 50 sacs de ciment, 2 tonnes de fer..."
+            />
+          </label>
+        </>
+      )}
+
       {mode === "cours-de-langues" && (
         <div className="contact-form__row">
           <label>
@@ -356,6 +428,54 @@ export function InquiryForm({
             placeholder="Ex. : préparation d'un test, études à l'étranger, emploi..."
           />
         </label>
+      )}
+
+      {mode === "auto-ecole" && (
+        <>
+          <div className="contact-form__row">
+            <label>
+              Formule souhaitée <span aria-hidden="true">*</span>
+              <select name="trainingType" defaultValue="" required>
+                <option value="" disabled>
+                  Choisir une formule
+                </option>
+                <option value="Permis B">Permis B</option>
+                <option value="Code de la route">Code de la route</option>
+                <option value="Perfectionnement">Perfectionnement</option>
+                <option value="Stage de conduite">Stage de conduite</option>
+                <option value="À définir ensemble">À définir ensemble</option>
+              </select>
+              {fieldErrors.trainingType && (
+                <span className="contact-form__field-error">{fieldErrors.trainingType}</span>
+              )}
+            </label>
+            <label>
+              Disponibilités <span aria-hidden="true">*</span>
+              <select name="availability" defaultValue="" required>
+                <option value="" disabled>
+                  Choisir vos disponibilités
+                </option>
+                <option value="Matin">Matin</option>
+                <option value="Après-midi">Après-midi</option>
+                <option value="Soir">Soir</option>
+                <option value="Week-end">Week-end</option>
+                <option value="À convenir">À convenir</option>
+              </select>
+              {fieldErrors.availability && (
+                <span className="contact-form__field-error">{fieldErrors.availability}</span>
+              )}
+            </label>
+          </div>
+          <label>
+            Expérience de conduite
+            <select name="experience" defaultValue="">
+              <option value="">Préciser si applicable</option>
+              <option value="Débutant">Débutant</option>
+              <option value="Quelques heures de conduite">Quelques heures de conduite</option>
+              <option value="Permis à repasser">Permis à repasser</option>
+            </select>
+          </label>
+        </>
       )}
 
       {mode === "placement" && (
@@ -408,7 +528,54 @@ export function InquiryForm({
         </>
       )}
 
-      {mode === "puits-et-amenagement" && (
+      {mode === "immigration" && (
+        <>
+          <div className="contact-form__row">
+            <label>
+              Destination envisagée <span aria-hidden="true">*</span>
+              <input
+                name="destination"
+                type="text"
+                placeholder="Ex. : Canada, France, Allemagne, Dubaï..."
+                required
+              />
+              {fieldErrors.destination && (
+                <span className="contact-form__field-error">{fieldErrors.destination}</span>
+              )}
+            </label>
+            <label>
+              Type de visa / séjour <span aria-hidden="true">*</span>
+              <select name="visaType" defaultValue="" required>
+                <option value="" disabled>
+                  Choisir le type de demande
+                </option>
+                <option value="Visa études">Visa études</option>
+                <option value="Visa travail">Visa travail</option>
+                <option value="Visiteur / court séjour">Visiteur / court séjour</option>
+                <option value="Résidence permanente">Résidence permanente</option>
+                <option value="Regroupement familial">Regroupement familial</option>
+                <option value="Autre demande">Autre demande</option>
+              </select>
+              {fieldErrors.visaType && (
+                <span className="contact-form__field-error">{fieldErrors.visaType}</span>
+              )}
+            </label>
+          </div>
+          <label>
+            Calendrier prévu
+            <select name="timeline" defaultValue="">
+              <option value="">Préciser si applicable</option>
+              <option value="Dès que possible">Dès que possible</option>
+              <option value="Dans 1 à 3 mois">Dans 1 à 3 mois</option>
+              <option value="Dans 3 à 6 mois">Dans 3 à 6 mois</option>
+              <option value="Dans plus de 6 mois">Dans plus de 6 mois</option>
+              <option value="À définir">À définir</option>
+            </select>
+          </label>
+        </>
+      )}
+
+      {mode === "plomberie-puits-amenagement" && (
         <>
           <div className="contact-form__row">
             <label>
@@ -416,6 +583,9 @@ export function InquiryForm({
               <select name="workType" defaultValue="" required>
                 <option value="" disabled>
                   Choisir une prestation
+                </option>
+                <option value="Plomberie (fourniture et pose)">
+                  Plomberie (fourniture et pose)
                 </option>
                 <option value="Forage et réalisation de puits">
                   Forage et réalisation de puits

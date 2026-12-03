@@ -8,17 +8,17 @@ export const aboutTimeline: TimelineItem[] = [
   {
     year: "2022",
     title: "La création d'AZ Solution",
-    text: "AZ Solution SARL naît d'une volonté simple : accompagner concrètement les personnes et les entreprises dans leurs démarches au Cameroun."
+    text: "AZ Solution SARL naît d'une volonté simple : accompagner concrètement les personnes et les entreprises au Cameroun, à commencer par la vente de matériaux et la plomberie."
   },
   {
     year: "2023",
     title: "L'ouverture à de nouveaux services",
-    text: "Aux accompagnements immigration et voyage s'ajoutent les cours de langues, le placement de personnel et l'aménagement."
+    text: "Aux activités de construction s'ajoutent le forage de puits et l'aménagement, puis les cours de langues et le placement de personnel."
   },
   {
     year: "2024",
-    title: "Un accompagnement complété",
-    text: "L'immobilier et l'auto-école rejoignent l'offre, pour répondre à des besoins qui se succèdent souvent dans un même projet de vie."
+    title: "Un accompagnement complet",
+    text: "L'auto-école et la branche immigration rejoignent l'offre, pour répondre à des besoins qui se succèdent souvent dans un même projet de vie."
   },
   {
     year: "Aujourd'hui",
@@ -41,7 +41,7 @@ export const founderProfile: FounderProfile = {
   quote:
     "Chaque démarche est un projet de vie. Notre engagement est de vous offrir un accompagnement clair, rigoureux et humain à chaque étape.",
   bio: "Fondateur d'AZ Solution SARL en 2022, M. Wandji Loïck dirige l'entreprise et ses pôles opérationnels (Accueil, Commercial, Technique et Suivi & Conseil) entre Douala et Yaoundé avec une exigence constante de sérieux et de proximité.",
-  photoSrc: "/images/pdg-az.jpg"
+  photoSrc: "/images/pdg-az.avif"
 };
 
 export const companyDepartments = [
@@ -51,11 +51,11 @@ export const companyDepartments = [
   },
   {
     title: "Service commercial",
-    text: "Conseille sur les options de voyage et d'immigration, qualifie les dossiers et suit la relation client."
+    text: "Conseille sur les matériaux, la plomberie, le forage de puits et l'aménagement, qualifie les dossiers et suit la relation client."
   },
   {
     title: "Service technique",
-    text: "Gère les réservations de vols et d'hôtels ainsi que les outils numériques de l'entreprise."
+    text: "Gère les chantiers, le forage de puits, la pose de plomberie et les outils numériques de l'entreprise."
   },
   {
     title: "Service de suivi & conseil",
@@ -76,30 +76,30 @@ export type TestimonialMedia = {
 
 export const testimonialMedia: TestimonialMedia[] = [
   {
-    id: "aicha",
-    name: "Aïcha N.",
-    service: "Visa études",
-    serviceSlug: "immigration",
+    id: "jean-paul",
+    name: "Jean-Paul M.",
+    service: "Vente de matériaux de construction",
+    serviceSlug: "materiaux-de-construction",
     quote:
-      "Mon dossier de visa études a été préparé avec rigueur et suivi jusqu'au bout. Je recommande vivement AZ Solution.",
-    photoSrc: "",
-    videoSrc: ""
-  },
-  {
-    id: "samuel",
-    name: "Samuel T.",
-    service: "Cours de langues",
-    serviceSlug: "cours-de-langues",
-    quote:
-      "Les cours d'anglais m'ont réellement aidé à réussir mon test. Des formateurs à l'écoute et disponibles.",
+      "Les matériaux pour mon chantier ont été livrés dans les délais et à bon prix. Je recommande vivement AZ Solution.",
     photoSrc: "",
     videoSrc: ""
   },
   {
     id: "famille-tchoumi",
     name: "Famille Tchoumi",
-    service: "Puits & aménagement",
-    serviceSlug: "puits-et-amenagement",
+    service: "Plomberie, forage de puits & aménagement",
+    serviceSlug: "plomberie-puits-amenagement",
+    quote:
+      "L'installation de la plomberie de ma maison a été réalisée avec soin et dans les délais annoncés.",
+    photoSrc: "",
+    videoSrc: ""
+  },
+  {
+    id: "m-ngono",
+    name: "M. Ngono",
+    service: "Plomberie, forage de puits & aménagement",
+    serviceSlug: "plomberie-puits-amenagement",
     quote:
       "Une équipe sérieuse et disponible. Mon puits a été réalisé dans les délais annoncés.",
     photoSrc: "",

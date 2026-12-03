@@ -2,15 +2,15 @@ import Image from "next/image";
 import { siteConfig } from "@/config/site";
 import { heroChips } from "@/content/home";
 import { ContactDialog } from "../contact/ContactDialog";
-import { CheckIcon, PlaneIcon } from "../icons";
+import { CheckIcon, ShieldIcon } from "../icons";
 
 export function Hero() {
   return (
     <section className="hero">
       <div className="hero__bg" aria-hidden="true">
         {/* Image optimisée automatiquement en WebP/AVIF par Next.js */}
-        <Image
-          src="/images/hero.jpg"
+          <Image
+            src="/images/hero.webp"
           alt=""
           fill
           priority
@@ -23,19 +23,20 @@ export function Hero() {
       <div className="container hero__inner">
         <div className="hero__content">
           <span className="pill">
-            <PlaneIcon size={15} />
-            {siteConfig.agencyName} · depuis {siteConfig.foundedYear}
+            <ShieldIcon size={15} />
+            AZ Solution SARL — depuis {siteConfig.foundedYear}
           </span>
 
           <h1 className="hero__title">
-            Réalisez vos projets d&apos;immigration et de voyage{" "}
+            Vos projets de construction et d'aménagement{" "}
             <span>en toute confiance.</span>
           </h1>
 
           <p className="hero__lead">
-            Immigration, cours de langues, placement de personnel, immobilier,
-            puits et aménagement, auto-école : AZ Solution vous accompagne de la
-            première démarche jusqu&apos;à l&apos;installation.
+            Vente de matériaux de construction, plomberie, forage de puits et
+            aménagement, auto-école, placement de personnel, cours de langues et
+            immigration : AZ Solution vous accompagne de la première démarche
+            jusqu'à la réalisation.
           </p>
 
           <div className="hero__actions">

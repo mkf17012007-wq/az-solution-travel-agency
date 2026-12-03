@@ -27,18 +27,17 @@ export function Header() {
     <header className="site-header" id="top">
       <div className="header-main">
         <div className="container header-main__inner">
-          <a className="brand" href={linkHref("#top")} aria-label={`${siteConfig.name} Travel Agency — accueil`}>
+          <a className="brand" href={linkHref("#top")} aria-label={`${siteConfig.legalName} — accueil`}>
             <Image
               className="brand__logo"
               src={siteConfig.headerLogo}
-              alt={siteConfig.name}
+              alt={siteConfig.legalName}
               width={68}
               height={68}
               priority
             />
             <span className="brand__text">
-              <strong>{siteConfig.name}</strong>
-              <small>Travel Agency</small>
+              <strong>{siteConfig.legalName}</strong>
             </span>
           </a>
 

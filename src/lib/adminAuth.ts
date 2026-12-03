@@ -5,15 +5,14 @@ export const ADMIN_COOKIE_NAME = "az_admin_session";
 const SESSION_TTL_SECONDS = 60 * 60 * 24 * 7;
 
 export function isAdminConfigured(): boolean {
-  return Boolean(process.env.ADMIN_PASSWORD?.trim());
+  return Boolean(
+    process.env.ADMIN_PASSWORD?.trim() &&
+      process.env.ADMIN_SESSION_SECRET?.trim()
+  );
 }
 
 function getSigningSecret(): string {
-  return (
-    process.env.ADMIN_SESSION_SECRET?.trim() ||
-    process.env.ADMIN_PASSWORD?.trim() ||
-    ""
-  );
+  return process.env.ADMIN_SESSION_SECRET?.trim() ?? "";
 }
 
 export function verifyAdminPassword(candidate: string): boolean {

@@ -38,8 +38,8 @@ Ce document décrit les phases, les tâches et les critères d'acceptation. Il s
 
 Sections (cf. CDC §4) :
 - [x] Hero : accroche + sous-titre + CTA principal (contact) + CTA secondaire (services).
-- [x] Mise en avant AZ Solution Travel Agency (offre phare : immigration/voyage).
-- [x] Blocs des 6 services (Immigration, Cours de langues, Placement, Puits & aménagement, Immobilier, Auto-école) avec liens.
+- [x] Mise en avant de l'offre immigration/voyage.
+- [x] Blocs des 6 services (Matériaux, Plomberie/forage/aménagement, Auto-école, Placement, Cours de langues, Immigration) avec liens.
 - [x] Processus en 5 étapes.
 - [x] 2 à 3 témoignages (données provisoires).
 - [x] Atouts de l'entreprise.
@@ -50,12 +50,12 @@ Sections (cf. CDC §4) :
 ---
 
 ## Phase 3 — Pages services (TERMINÉE)
+- [x] Matériaux de construction : catalogue, fourniture et livraison.
 - [x] Immigration : vue d'ensemble, visas long/court séjour, étapes, services associés.
 - [x] Sous-pages : Visa études, Visa travail, Visa visiteur & court séjour.
 - [x] Cours de langues : langues, niveaux, tests préparés, horaires, tarifs.
 - [x] Placement de personnel : volet entreprises, volet candidats, secteurs, méthode.
-- [x] Puits et aménagement : types de travaux, méthode, devis (réalisations en attente de photos client).
-- [x] Immobilier : location/achat, services, étapes, zones.
+- [x] Plomberie, forage de puits & aménagement : types de travaux, méthode, devis (réalisations en attente de photos client).
 - [x] Auto-école : formation, véhicule, déroulement, tarifs.
 
 **Acceptation :** chaque page a un CTA dédié et des métadonnées propres.
@@ -66,7 +66,7 @@ Sections (cf. CDC §4) :
 - [x] À propos (histoire depuis 2022, fondateur, équipe, traitement de dossier).
 - [x] Témoignages (cartes texte + filtre par service + emplacements photos/vidéos).
 - [x] Contact (emplacement photo équipe, coordonnées, horaires, bouton d'évaluation ouvrant la fiche flotante).
-- [x] Mentions légales & politique de confidentialité (pages `/mentions-legales` et `/confidentialite` + liens footer ; RCCM/NIU/hébergeur à compléter).
+- [x] Mentions légales & politique de confidentialité (pages `/mentions-legales` et `/confidentialite` + liens footer ; hébergeur Namecheap/Vercel, gérant Wandji Loïck, création Fredy Miafo Kengne ; RCCM/NIU à compléter).
 - [ ] Carte Google Maps et réseaux sociaux (emplacements prêts dans `site.ts` / Footer, URLs client à fournir).
 
 **Acceptation :** parcours de contact complet et lisible.
@@ -82,7 +82,7 @@ Sections (cf. CDC §4) :
 - [x] **Notification de la même demande vers les différents numéros WhatsApp d'AZ** (`siteConfig.whatsappContacts`, Option A sans coût supplémentaire avec fiche préremplie vers le Chef du service commercial `+237 6 51 78 70 79`).
 - [x] Accusé de réception au visiteur (lorsqu'un e-mail est renseigné et SMTP configuré).
 - [x] Protection anti-spam (honeypot + rate-limit + Cloudflare Turnstile activé dès que `TURNSTILE_SECRET` et `NEXT_PUBLIC_TURNSTILE_SITE_KEY` sont renseignés).
-- [x] Formulaires dédiés : inscription cours, candidature placement, devis puits.
+- [x] Formulaires dédiés : inscription cours, candidature placement, devis plomberie/forage/aménagement.
 - [x] Validation serveur + messages d'erreur clairs (`/api/contact`).
 
 **Acceptation :** envoi fiable vers l'e-mail commercial **et** tous les numéros WhatsApp ; chaque demande indique le service ; aucune donnée sensible demandée.
@@ -103,7 +103,7 @@ Sections (cf. CDC §4) :
 - [x] Métadonnées par page, `sitemap.xml`, `robots.txt`.
 - [x] JSON-LD `LocalBusiness`, Open Graph.
 - [x] Analytics interne respectueux (`/admin`) + événements clics WhatsApp/formulaires (option Plausible en complément si souhaité).
-- [ ] Bandeau cookies si nécessaire.
+- [x] Bandeau cookies fonctionnel (accepter / refuser, consentement respecté par l'analytics).
 - [ ] Optimisation images (`public/images/*.jpg`), Core Web Vitals, socle accessibilité (contrastes, alt, clavier).
 
 **Acceptation :** scores Lighthouse corrects, indexation prête.
@@ -112,11 +112,11 @@ Sections (cf. CDC §4) :
 
 ## Phase 8 — Recette & mise en ligne
 - [ ] Recette client (5 jours ouvrés), corrections.
-- [ ] Mise en ligne sur Vercel : domaine `azsolutionsarl.com` enregistré chez Namecheap, DNS A `@` et CNAME `www` vers Vercel, enregistrements MX/TXT conservés.
-- [ ] Appliquer `migrations/001_store.sql` à la base PostgreSQL (le code crée aussi les tables si le rôle en a le droit).
-- [ ] Variables Vercel à renseigner : `ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET`, `CONTACT_TO_EMAIL`, `SMTP_*` (port 465 ou 587), `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET`, `TURNSTILE_HOSTNAMES`, `DATABASE_URL`.
-- [ ] Ne pas définir `DATABASE_SSL=disable` ni `DATABASE_SSL_REJECT_UNAUTHORIZED=false` en production (valeurs refusées au démarrage).
-- [ ] Turnstile est obligatoire en production : sans `TURNSTILE_SECRET`, le formulaire refuse les envois.
+- [x] Mise en ligne sur Vercel : domaine `azsolutionsarl.com` enregistré chez Namecheap, DNS A `@` et CNAME `www` vers Vercel, enregistrements MX/TXT conservés (version précédente déjà déployée).
+- [ ] Vérifier que `migrations/001_store.sql` est appliqué à la base PostgreSQL (le code crée aussi les tables si le rôle en a le droit).
+- [x] Variables Vercel renseignées : `ADMIN_PASSWORD`, `ADMIN_SESSION_SECRET`, `CONTACT_TO_EMAIL`, `SMTP_*` (port 465 ou 587), `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET`, `TURNSTILE_HOSTNAMES`, `DATABASE_URL`.
+- [ ] Vérifier qu'aucune variable `DATABASE_SSL=disable` ni `DATABASE_SSL_REJECT_UNAUTHORIZED=false` n'est définie en production (valeurs refusées au démarrage).
+- [x] Turnstile actif en production via `TURNSTILE_SECRET`.
 - [ ] Formation à l'administration + documentation d'utilisation.
 - [ ] Sauvegardes planifiées (base PostgreSQL + dépôt Git).
 - [ ] Garantie 1 mois (correction de bogues).
@@ -124,7 +124,7 @@ Sections (cf. CDC §4) :
 ---
 
 ## Dépendances & points bloquants
-- Textes, photos, témoignages signés et informations légales **à fournir par le client** (chemin critique).
+- Textes, photos, témoignages signés et **RCCM/NIU à fournir par le client** (chemin critique).
 - Décisions en attente : tarifs affichés ou non, périmètre RDV/témoignages/galerie.
 - Contrainte déploiement : Next.js 16 sans `output: 'export'` → runtime **Node.js 20+** requis. Hébergement retenu : **Vercel** ; le domaine `azsolutionsarl.com` reste enregistré chez Namecheap et ses DNS sont pointés vers Vercel. PostgreSQL externe obligatoire pour la persistance admin/analytique/rate-limit. SMTP autorisé sur les ports 465/587 (port 25 bloqué par Vercel).
 - Le client a déjà : domaine `azsolutionsarl.com` chez Namecheap et e-mail professionnel `info@azsolutionsarl.com`.

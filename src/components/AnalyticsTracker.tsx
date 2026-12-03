@@ -1,9 +1,18 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 const SESSION_KEY = "az_visitor_session";
+const CONSENT_KEY = "az_cookie_consent";
+
+function hasAnalyticsConsent(): boolean {
+  try {
+    return localStorage.getItem(CONSENT_KEY) === "accepted";
+  } catch {
+    return false;
+  }
+}
 
 function getSessionId(): string {
   try {
@@ -41,17 +50,31 @@ function sendBeaconEvent(payload: Record<string, string>) {
 
 export function AnalyticsTracker() {
   const pathname = usePathname();
+  const [consented, setConsented] = useState(false);
 
   useEffect(() => {
-    if (!pathname || pathname.startsWith("/admin")) return;
+    const sync = () => setConsented(hasAnalyticsConsent());
+    sync();
+    window.addEventListener("az-consent-changed", sync);
+    window.addEventListener("storage", sync);
+    return () => {
+      window.removeEventListener("az-consent-changed", sync);
+      window.removeEventListener("storage", sync);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!consented || !pathname || pathname.startsWith("/admin")) return;
     sendBeaconEvent({
       type: "pageview",
       path: pathname,
       sessionId: getSessionId()
     });
-  }, [pathname]);
+  }, [consented, pathname]);
 
   useEffect(() => {
+    if (!consented) return;
+
     const handleClick = (event: MouseEvent) => {
       const target = event.target as HTMLElement | null;
       const link = target?.closest("a[href]") as HTMLAnchorElement | null;
@@ -66,7 +89,7 @@ export function AnalyticsTracker() {
 
     document.addEventListener("click", handleClick, true);
     return () => document.removeEventListener("click", handleClick, true);
-  }, [pathname]);
+  }, [consented, pathname]);
 
   return null;
 }

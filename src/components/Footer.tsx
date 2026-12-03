@@ -27,11 +27,11 @@ export function Footer() {
     <footer className="site-footer">
       <div className="container site-footer__grid">
         <div className="site-footer__brand">
-          <a className="brand brand--footer" href="/#top" aria-label={`${siteConfig.name} — accueil`}>
+          <a className="brand brand--footer" href="/#top" aria-label={`${siteConfig.legalName} — accueil`}>
             <Image
               className="brand__logo"
               src={siteConfig.logo}
-              alt={siteConfig.name}
+              alt={siteConfig.legalName}
               width={104}
               height={104}
             />

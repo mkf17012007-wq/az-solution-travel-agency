@@ -20,21 +20,29 @@ export type Service = {
 
 export const services: Service[] = [
   {
-    slug: "immigration",
-    title: "Immigration & voyage",
+    slug: "materiaux-de-construction",
+    title: "Vente de matériaux de construction",
     description:
-      "Visas long et court séjour, assistance, billetterie et accompagnement jusqu'à l'installation.",
-    icon: "plane",
-    href: "/services/immigration",
+      "Ciment, fer, sable, gravier, tôles et quincaillerie : tout pour vos chantiers, particuliers et entreprises.",
+    icon: "shield",
+    href: "/services/materiaux-de-construction",
     featured: true
   },
   {
-    slug: "cours-de-langues",
-    title: "Cours de langues",
+    slug: "plomberie-puits-amenagement",
+    title: "Plomberie, forage de puits & aménagement",
     description:
-      "Français, anglais, allemand, italien et préparation aux tests de langue.",
-    icon: "globe",
-    href: "/services/cours-de-langues"
+      "Fourniture et pose de plomberie, forage de puits, aménagement de terrains et travaux de maçonnerie pour particuliers et entreprises.",
+    icon: "droplet",
+    href: "/services/plomberie-puits-amenagement"
+  },
+  {
+    slug: "auto-ecole",
+    title: "Auto-école",
+    description:
+      "Formation complète de conducteurs, de l'apprentissage au passage du permis.",
+    icon: "car",
+    href: "/services/auto-ecole"
   },
   {
     slug: "placement",
@@ -45,28 +53,20 @@ export const services: Service[] = [
     href: "/services/placement"
   },
   {
-    slug: "puits-et-amenagement",
-    title: "Puits & aménagement",
+    slug: "cours-de-langues",
+    title: "Cours de langues",
     description:
-      "Réalisation de puits et travaux d'aménagement pour particuliers et entreprises.",
-    icon: "droplet",
-    href: "/services/puits-et-amenagement"
+      "Français, anglais, allemand, italien et préparation aux tests de langue.",
+    icon: "globe",
+    href: "/services/cours-de-langues"
   },
   {
-    slug: "immobilier",
-    title: "Immobilier",
+    slug: "immigration",
+    title: "Immigration & voyage",
     description:
-      "Location et achat de biens avec un accompagnement personnalisé de bout en bout.",
-    icon: "home",
-    href: "/services/immobilier"
-  },
-  {
-    slug: "auto-ecole",
-    title: "Auto-école",
-    description:
-      "Formation complète de conducteurs, de l'apprentissage au passage du permis.",
-    icon: "car",
-    href: "/services/auto-ecole"
+      "Visas long et court séjour, assistance, billetterie et accompagnement jusqu'à l'installation.",
+    icon: "plane",
+    href: "/services/immigration"
   }
 ];
 
@@ -94,7 +94,7 @@ export const steps: Step[] = [
   {
     title: "Accompagnement",
     description:
-      "Nous traitons votre dossier et vous guidons à chaque étape des démarches."
+      "Nous traitons votre demande et vous guidons à chaque étape des démarches."
   },
   {
     title: "Suivi",
@@ -113,24 +113,24 @@ export type Testimonial = {
 export const testimonials: Testimonial[] = [
   {
     quote:
-      "Mon dossier de visa études a été préparé avec rigueur et suivi jusqu'au bout. Je recommande vivement AZ Solution.",
-    name: "Aïcha N.",
-    service: "Visa études",
-    serviceSlug: "immigration"
+      "Les matériaux pour mon chantier ont été livrés dans les délais et à bon prix. Une équipe sérieuse et disponible.",
+    name: "Jean-Paul M.",
+    service: "Vente de matériaux de construction",
+    serviceSlug: "materiaux-de-construction"
   },
   {
     quote:
-      "Les cours d'anglais m'ont réellement aidé à réussir mon test. Des formateurs à l'écoute et disponibles.",
-    name: "Samuel T.",
-    service: "Cours de langues",
-    serviceSlug: "cours-de-langues"
+      "L'installation de la plomberie de ma maison a été réalisée avec soin et dans les délais annoncés.",
+    name: "Famille Tchoumi",
+    service: "Plomberie, forage de puits & aménagement",
+    serviceSlug: "plomberie-puits-amenagement"
   },
   {
     quote:
       "Une équipe sérieuse et disponible. Mon puits a été réalisé dans les délais annoncés.",
-    name: "Famille Tchoumi",
-    service: "Puits & aménagement",
-    serviceSlug: "puits-et-amenagement"
+    name: "M. Ngono",
+    service: "Plomberie, forage de puits & aménagement",
+    serviceSlug: "plomberie-puits-amenagement"
   }
 ];
 

@@ -8,14 +8,14 @@ export type WhatsAppContact = {
 export const siteConfig = {
   name: "AZ Solution",
   legalName: "AZ Solution SARL",
-  agencyName: "AZ Solution Travel Agency",
+  agencyName: "AZ Solution SARL",
   foundedYear: 2022,
   domain: "www.azsolutionsarl.com",
-  logo: "/images/logo-az.jpg",
-  headerLogo: "/images/logo-url.jpg",
-  favicon: "/images/logo-url.jpg",
+  logo: "/images/logo.png",
+  headerLogo: "/images/logo.png",
+  favicon: "/images/logo.png",
   description:
-    "AZ Solution SARL vous accompagne en immigration et voyage, cours de langues, placement de personnel, puits et aménagement, immobilier et auto-école.",
+    "AZ Solution SARL vous accompagne dans la vente de matériaux de construction, la plomberie, le forage de puits et l'aménagement, l'auto-école, le placement de personnel, les cours de langues et l'immigration.",
   phoneDisplay: "+237 6 51 78 70 79",
   phoneHref: "tel:+237651787079",
   whatsappNumber: "237651787079",
@@ -32,7 +32,7 @@ export const siteConfig = {
   email: "info@azsolutionsarl.com",
   addressLines: ["Douala & Yaoundé, Cameroun"],
   googleMapsUrl: "https://www.google.com/maps/place/AZ+Solution+Travel+Agency/@3.8343896,11.491429,17z/data=!4m6!3m5!1s0x108bcf62a2f480cd:0xf04539cdd0253c6f!8m2!3d3.8343896!4d11.491429!16s%2Fg%2F11_1r7gk15?authuser=0&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
-  hours: "Lun. – Sam. : 8h – 18h",
+  hours: "Lun. à Sam. : 8h à 18h",
   socials: {
     facebook: "https://www.facebook.com/profile.php?id=61571910947406",
     instagram: "",

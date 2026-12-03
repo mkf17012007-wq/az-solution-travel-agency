@@ -24,10 +24,250 @@ export type ServicePageData = {
 };
 
 export const servicePages: Record<string, ServicePageData> = {
+  "materiaux-de-construction": {
+    slug: "materiaux-de-construction",
+    title: "Vente de matériaux de construction",
+    eyebrow: "Service phare — AZ Solution SARL",
+    lead: "Tout ce qu'il faut pour vos chantiers : ciment, fer, sable, gravier, tôles et quincaillerie, pour particuliers et entreprises.",
+    intro:
+      "Un chantier réussi commence par des matériaux de qualité, disponibles au bon moment et au bon prix. Nous vous accompagnons dans le choix, la commande et la livraison de vos matériaux de construction.",
+    image: "/images/services/materiaux-de-construction.jpg",
+    blocks: [
+      {
+        title: "Matériaux de base",
+        text: "Nous fournissons les matériaux essentiels pour tous types de construction et de rénovation.",
+        points: [
+          "Ciment et liants",
+          "Fer à béton et aciers",
+          "Sable et gravier",
+          "Blocs et briques"
+        ]
+      },
+      {
+        title: "Couverture et structure",
+        text: "Une gamme complète pour la charpente, la couverture et la finition de vos ouvrages.",
+        points: [
+          "Tôles et accessoires de couverture",
+          "Bois de charpente",
+          "Poutrelles et profilés",
+          "Quincaillerie et fixations"
+        ]
+      },
+      {
+        title: "Commande et livraison",
+        text: "Nous organisons la mise à disposition et la livraison selon le volume et la localisation de votre chantier.",
+        points: [
+          "Devis détaillé avant commande",
+          "Livraison sur site selon accord",
+          "Conseil sur les quantités nécessaires",
+          "Suivi jusqu'à la réception des matériaux"
+        ]
+      }
+    ],
+    highlights: [
+      "Matériaux de qualité pour vos chantiers",
+      "Devis clair avant commande",
+      "Livraison organisée selon vos besoins",
+      "Interlocuteur unique tout au long"
+    ]
+  },
+  "plomberie-puits-amenagement": {
+    slug: "plomberie-puits-amenagement",
+    title: "Plomberie, forage de puits & aménagement",
+    eyebrow: "Plomberie, forage de puits & aménagement",
+    lead: "Fourniture et pose de plomberie, forage de puits et aménagement de terrains, du devis à la remise des ouvrages.",
+    intro:
+      "Une installation fiable demande des matériaux adaptés, une pose soignée et un suivi rigoureux. Nous accompagnons les particuliers et les entreprises de l'étude du besoin jusqu'à la remise des ouvrages, pour la plomberie, le forage de puits et l'aménagement.",
+    image: "/images/services/plomberie-puits-amenagement.jpg",
+    blocks: [
+      {
+        title: "Fourniture de matériel",
+        text: "Nous fournissons les équipements et accessoires nécessaires à vos installations de plomberie.",
+        points: [
+          "Tuyaux et raccords",
+          "Robinetterie et sanitaires",
+          "Pompes et réservoirs",
+          "Accessoires et joints"
+        ]
+      },
+      {
+        title: "Pose, installation et dépannage",
+        text: "Nos équipes réalisent la pose selon les normes de votre site et assurent l'entretien comme le dépannage.",
+        points: [
+          "Installation sanitaire (habitat)",
+          "Installation industrielle",
+          "Raccordement aux réseaux et mise en service",
+          "Diagnostic, dépannage et entretien préventif"
+        ]
+      },
+      {
+        title: "Forage de puits",
+        text: "Nous réalisons le forage et la mise en place de puits pour l'approvisionnement en eau.",
+        points: [
+          "Forage et réalisation de puits",
+          "Équipement et tubage",
+          "Tests de débit",
+          "Mise en service"
+        ]
+      },
+      {
+        title: "Aménagement de terrains",
+        text: "Nous intervenons sur l'aménagement et la préparation de vos espaces extérieurs, avec devis et suivi.",
+        points: [
+          "Aménagement de terrains",
+          "Travaux de maçonnerie et finitions",
+          "Clôtures et remise en état",
+          "Visite préalable et devis détaillé"
+        ]
+      }
+    ],
+    highlights: [
+      "Fourniture et pose par la même équipe",
+      "Plomberie, forage de puits et aménagement réunis",
+      "Devis détaillé et visite préalable avant démarrage",
+      "Suivi jusqu'à la remise des ouvrages"
+    ]
+  },
+  "auto-ecole": {
+    slug: "auto-ecole",
+    title: "Auto-école",
+    eyebrow: "Auto-école",
+    lead: "Une formation structurée pour apprendre à conduire et préparer le passage du permis en toute confiance.",
+    intro:
+      "Notre auto-école accompagne les apprenants de la première leçon jusqu'à l'examen. Le programme est adapté à votre rythme, avec un suivi régulier de vos progrès.",
+    image: "/images/services/auto-ecole.jpg",
+    blocks: [
+      {
+        title: "Formation",
+        text: "La formation combine apprentissage théorique et mise en pratique progressive.",
+        points: [
+          "Code de la route et règles de circulation",
+          "Conduite progressive en circulation",
+          "Manœuvres et stationnement",
+          "Préparation de l'examen pratique"
+        ]
+      },
+      {
+        title: "Véhicule et encadrement",
+        text: "Les leçons se déroulent dans un véhicule adapté et avec un accompagnement personnalisé.",
+        points: [
+          "Véhicule d'apprentissage entretenu",
+          "Moniteur présent à chaque séance",
+          "Créneaux définis selon vos disponibilités",
+          "Retour constructif après chaque leçon"
+        ]
+      },
+      {
+        title: "Déroulement et tarifs",
+        text: "Les modalités de la formation sont expliquées avant l'inscription et le tarif est communiqué sur demande.",
+        points: [
+          "Inscription après échange sur votre situation",
+          "Programme et nombre de séances précisés",
+          "Tarif communiqué sur demande",
+          "Accompagnement jusqu'au passage du permis"
+        ]
+      }
+    ],
+    highlights: [
+      "Programme adapté à votre rythme",
+      "Suivi des progrès à chaque séance",
+      "Tarif communiqué sur demande",
+      "Préparation à l'examen pratique"
+    ]
+  },
+  placement: {
+    slug: "placement",
+    title: "Placement de personnel",
+    eyebrow: "Placement de personnel",
+    lead: "Mettre en relation les entreprises et les candidats, avec une méthode claire et un suivi des deux côtés.",
+    intro:
+      "Nous accompagnons les entreprises dans leur recherche de profils et les candidats dans leur démarche d'emploi. Notre rôle est de qualifier les besoins, de présenter des profils pertinents et de suivre les échanges jusqu'à la décision.",
+    image: "/images/services/placement.jpg",
+    blocks: [
+      {
+        title: "Volet entreprises",
+        text: "Nous prenons le temps de comprendre votre besoin avant de vous proposer des candidats.",
+        points: [
+          "Définition du poste et du profil recherché",
+          "Recherche et présélection de candidats",
+          "Organisation des entretiens",
+          "Suivi jusqu'à la décision finale"
+        ]
+      },
+      {
+        title: "Volet candidats",
+        text: "Nous vous accompagnons dans la préparation de votre candidature et dans vos échanges avec les recruteurs.",
+        points: [
+          "Étude de votre parcours et de vos attentes",
+          "Conseils pour le CV et la lettre de motivation",
+          "Préparation aux entretiens",
+          "Mise en relation avec des entreprises"
+        ]
+      },
+      {
+        title: "Secteurs et méthode",
+        text: "Nous intervenons dans plusieurs secteurs et adaptons notre méthode à chaque recherche.",
+        points: [
+          "Commerce, administration et services",
+          "Bâtiment et travaux d'aménagement",
+          "Restauration et hôtellerie",
+          "Profil recherché défini avant toute mise en relation"
+        ]
+      }
+    ],
+    highlights: [
+      "Besoins qualifiés avant mise en relation",
+      "Candidats et entreprises suivis",
+      "Confidentialité des informations transmises",
+      "Aucune garantie d'embauche : la décision revient à l'entreprise"
+    ]
+  },
+  "cours-de-langues": {
+    slug: "cours-de-langues",
+    title: "Cours de langues",
+    eyebrow: "Cours de langues",
+    lead: "Apprendre une langue pour étudier, travailler ou communiquer, à votre rythme et avec un suivi régulier.",
+    intro:
+      "Nos formations s'adressent aux débutants comme aux apprenants qui souhaitent consolider un niveau ou préparer un test. Le contenu est adapté à votre objectif et à votre niveau de départ.",
+    image: "/images/services/cours-de-langues.jpg",
+    blocks: [
+      {
+        title: "Langues proposées",
+        text: "Nous proposons des cours dans plusieurs langues, avec une approche adaptée à votre projet.",
+        points: ["Français", "Anglais", "Allemand", "Italien"]
+      },
+      {
+        title: "Niveaux et objectifs",
+        text: "Chaque parcours part d'une évaluation simple de votre niveau pour fixer des objectifs réalistes.",
+        points: [
+          "Du débutant au niveau avancé",
+          "Expression orale et compréhension",
+          "Écrit et vocabulaire professionnel",
+          "Préparation aux tests (TOEFL, IELTS, TCF, TEF...)"
+        ]
+      },
+      {
+        title: "Organisation des cours",
+        text: "Les séances sont organisées pour s'adapter à votre disponibilité et à votre rythme d'apprentissage.",
+        points: [
+          "Cours en présentiel",
+          "Horaires définis avec le formateur",
+          "Suivi pédagogique individuel",
+          "Points de progrès réguliers"
+        ]
+      }
+    ],
+    highlights: [
+      "Niveau de départ évalué avant l'inscription",
+      "Objectifs clairs et suivi régulier",
+      "Préparation aux tests selon votre projet",
+      "Horaires et modalités à convenir"
+    ]
+  },
   immigration: {
     slug: "immigration",
     title: "Immigration & voyage",
-    eyebrow: "Service phare — AZ Solution Travel Agency",
+    eyebrow: "Service — AZ Solution SARL",
     lead: "Un seul interlocuteur pour préparer votre départ, constituer votre dossier et vous accompagner jusqu'à votre installation.",
     intro:
       "Étudier, travailler, rendre visite à un proche ou découvrir un nouveau pays : chaque projet suit une procédure précise. Nous vous expliquons les étapes, vérifions les pièces demandées et suivons votre dossier avec vous.",
@@ -230,236 +470,6 @@ export const servicePages: Record<string, ServicePageData> = {
       "Vérification des justificatifs",
       "Organisation du voyage",
       "Aucune promesse de délivrance du visa"
-    ]
-  },
-  "cours-de-langues": {
-    slug: "cours-de-langues",
-    title: "Cours de langues",
-    eyebrow: "Cours de langues",
-    lead: "Apprendre une langue pour étudier, travailler ou communiquer, à votre rythme et avec un suivi régulier.",
-    intro:
-      "Nos formations s'adressent aux débutants comme aux apprenants qui souhaitent consolider un niveau ou préparer un test. Le contenu est adapté à votre objectif et à votre niveau de départ.",
-    image: "/images/services/cours-de-langues.jpg",
-    blocks: [
-      {
-        title: "Langues proposées",
-        text: "Nous proposons des cours dans plusieurs langues, avec une approche adaptée à votre projet.",
-        points: ["Français", "Anglais", "Allemand", "Italien"]
-      },
-      {
-        title: "Niveaux et objectifs",
-        text: "Chaque parcours part d'une évaluation simple de votre niveau pour fixer des objectifs réalistes.",
-        points: [
-          "Du débutant au niveau avancé",
-          "Expression orale et compréhension",
-          "Écrit et vocabulaire professionnel",
-          "Préparation aux tests (TOEFL, IELTS, TCF, TEF...)"
-        ]
-      },
-      {
-        title: "Organisation des cours",
-        text: "Les séances sont organisées pour s'adapter à votre disponibilité et à votre rythme d'apprentissage.",
-        points: [
-          "Cours en présentiel",
-          "Horaires définis avec le formateur",
-          "Suivi pédagogique individuel",
-          "Points de progrès réguliers"
-        ]
-      }
-    ],
-    highlights: [
-      "Niveau de départ évalué avant l'inscription",
-      "Objectifs clairs et suivi régulier",
-      "Préparation aux tests selon votre projet",
-      "Horaires et modalités à convenir"
-    ]
-  },
-  placement: {
-    slug: "placement",
-    title: "Placement de personnel",
-    eyebrow: "Placement de personnel",
-    lead: "Mettre en relation les entreprises et les candidats, avec une méthode claire et un suivi des deux côtés.",
-    intro:
-      "Nous accompagnons les entreprises dans leur recherche de profils et les candidats dans leur démarche d'emploi. Notre rôle est de qualifier les besoins, de présenter des profils pertinents et de suivre les échanges jusqu'à la décision.",
-    image: "/images/services/placement.jpg",
-    blocks: [
-      {
-        title: "Volet entreprises",
-        text: "Nous prenons le temps de comprendre votre besoin avant de vous proposer des candidats.",
-        points: [
-          "Définition du poste et du profil recherché",
-          "Recherche et présélection de candidats",
-          "Organisation des entretiens",
-          "Suivi jusqu'à la décision finale"
-        ]
-      },
-      {
-        title: "Volet candidats",
-        text: "Nous vous accompagnons dans la préparation de votre candidature et dans vos échanges avec les recruteurs.",
-        points: [
-          "Étude de votre parcours et de vos attentes",
-          "Conseils pour le CV et la lettre de motivation",
-          "Préparation aux entretiens",
-          "Mise en relation avec des entreprises"
-        ]
-      },
-      {
-        title: "Secteurs et méthode",
-        text: "Nous intervenons dans plusieurs secteurs et adaptons notre méthode à chaque recherche.",
-        points: [
-          "Commerce, administration et services",
-          "Bâtiment et travaux d'aménagement",
-          "Restauration et hôtellerie",
-          "Profil recherché défini avant toute mise en relation"
-        ]
-      }
-    ],
-    highlights: [
-      "Besoins qualifiés avant mise en relation",
-      "Candidats et entreprises suivis",
-      "Confidentialité des informations transmises",
-      "Aucune garantie d'embauche : la décision revient à l'entreprise"
-    ]
-  },
-  "puits-et-amenagement": {
-    slug: "puits-et-amenagement",
-    title: "Puits & aménagement",
-    eyebrow: "Puits & aménagement",
-    lead: "Des travaux d'aménagement organisés autour de votre besoin, du premier devis à la remise des ouvrages.",
-    intro:
-      "Nous accompagnons les particuliers et les entreprises pour la réalisation de puits et de travaux d'aménagement. Chaque intervention commence par une visite et une discussion sur vos attentes.",
-    image: "/images/services/puits-et-amenagement.jpg",
-    blocks: [
-      {
-        title: "Types de travaux",
-        text: "Nous intervenons sur différents besoins, avec une méthode adaptée à chaque site.",
-        points: [
-          "Forage et réalisation de puits",
-          "Aménagement de terrains",
-          "Travaux de maçonnerie et de finition",
-          "Entretien et remise en état"
-        ]
-      },
-      {
-        title: "Notre méthode",
-        text: "Le chantier est préparé en amont pour limiter les imprévus et clarifier les responsabilités.",
-        points: [
-          "Visite du site et échange sur le besoin",
-          "Étude technique et préparation du chantier",
-          "Planification des étapes",
-          "Suivi des travaux et points d'avancement"
-        ]
-      },
-      {
-        title: "Devis et suivi",
-        text: "Le devis précise le périmètre, les délais indicatifs et les conditions d'intervention avant tout démarrage.",
-        points: [
-          "Devis détaillé remis avant les travaux",
-          "Délais indicatifs communiqués",
-          "Interlocuteur unique pendant le chantier",
-          "Remise des ouvrages et vérification avec le client"
-        ]
-      }
-    ],
-    highlights: [
-      "Visite préalable du site",
-      "Devis clair avant démarrage",
-      "Suivi pendant les travaux",
-      "Intervention adaptée aux contraintes du site"
-    ]
-  },
-  immobilier: {
-    slug: "immobilier",
-    title: "Immobilier",
-    eyebrow: "Immobilier",
-    lead: "Location ou achat : nous vous accompagnons dans la recherche et les démarches, de la première visite à la finalisation.",
-    intro:
-      "Trouver un logement ou un bien à acheter demande du temps et de la rigueur. Nous vous aidons à cadrer votre recherche, à organiser les visites et à comprendre les étapes administratives.",
-    image: "/images/services/immobilier.jpg",
-    blocks: [
-      {
-        title: "Location",
-        text: "Nous vous accompagnons dans la recherche d'un logement correspondant à votre budget et à vos critères.",
-        points: [
-          "Étude de votre budget et de vos critères",
-          "Sélection de biens correspondants",
-          "Organisation des visites",
-          "Accompagnement pour la constitution du dossier"
-        ]
-      },
-      {
-        title: "Achat",
-        text: "De la recherche à la signature, nous vous aidons à y voir clair dans les étapes d'un achat.",
-        points: [
-          "Recherche selon votre projet",
-          "Vérification des documents du bien",
-          "Mise en relation avec les intervenants",
-          "Suivi jusqu'à la finalisation"
-        ]
-      },
-      {
-        title: "Zones et accompagnement",
-        text: "Nous intervenons principalement à Douala et Yaoundé, avec la possibilité d'étendre la recherche selon votre projet.",
-        points: [
-          "Douala et environs",
-          "Yaoundé et environs",
-          "Accompagnement à distance si nécessaire",
-          "Coordination avec nos autres services"
-        ]
-      }
-    ],
-    highlights: [
-      "Recherche cadrée selon votre budget",
-      "Visites organisées",
-      "Documents expliqués avant signature",
-      "Aucune promesse de transaction"
-    ]
-  },
-  "auto-ecole": {
-    slug: "auto-ecole",
-    title: "Auto-école",
-    eyebrow: "Auto-école",
-    lead: "Une formation structurée pour apprendre à conduire et préparer le passage du permis en toute confiance.",
-    intro:
-      "Notre auto-école accompagne les apprenants de la première leçon jusqu'à l'examen. Le programme est adapté à votre rythme, avec un suivi régulier de vos progrès.",
-    image: "/images/services/auto-ecole.jpg",
-    blocks: [
-      {
-        title: "Formation",
-        text: "La formation combine apprentissage théorique et mise en pratique progressive.",
-        points: [
-          "Code de la route et règles de circulation",
-          "Conduite progressive en circulation",
-          "Manœuvres et stationnement",
-          "Préparation de l'examen pratique"
-        ]
-      },
-      {
-        title: "Véhicule et encadrement",
-        text: "Les leçons se déroulent dans un véhicule adapté et avec un accompagnement personnalisé.",
-        points: [
-          "Véhicule d'apprentissage entretenu",
-          "Moniteur présent à chaque séance",
-          "Créneaux définis selon vos disponibilités",
-          "Retour constructif après chaque leçon"
-        ]
-      },
-      {
-        title: "Déroulement et tarifs",
-        text: "Les modalités de la formation sont expliquées avant l'inscription et le tarif est communiqué sur demande.",
-        points: [
-          "Inscription après échange sur votre situation",
-          "Programme et nombre de séances précisés",
-          "Tarif communiqué sur demande",
-          "Accompagnement jusqu'au passage du permis"
-        ]
-      }
-    ],
-    highlights: [
-      "Programme adapté à votre rythme",
-      "Suivi des progrès à chaque séance",
-      "Tarif communiqué sur demande",
-      "Préparation à l'examen pratique"
     ]
   }
 };

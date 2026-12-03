@@ -1,6 +1,7 @@
+import Link from "next/link";
 import { testimonials } from "@/content/home";
 import { SectionHeading } from "../SectionHeading";
-import { StarIcon } from "../icons";
+import { ArrowRightIcon, StarIcon } from "../icons";
 
 export function Testimonials() {
   return (
@@ -31,10 +32,12 @@ export function Testimonials() {
           ))}
         </div>
 
-        <p className="section-note">
-          Témoignages illustratifs, à remplacer par des avis clients réels
-          publiés avec leur accord.
-        </p>
+        <div className="section-cta">
+          <Link className="btn btn--ghost" href="/temoignages">
+            Voir tous les témoignages et vidéos
+            <ArrowRightIcon size={16} />
+          </Link>
+        </div>
       </div>
     </section>
   );

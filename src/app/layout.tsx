@@ -12,20 +12,19 @@ const siteUrl = `https://${siteConfig.domain}`;
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "AZ Solution SARL — Immigration, voyage et services au Cameroun",
-    template: "%s · AZ Solution"
+    default: "AZ Solution SARL — Matériaux de construction, plomberie et services au Cameroun",
+    template: "%s — AZ Solution"
   },
   description: siteConfig.description,
   keywords: [
-    "immigration Cameroun",
-    "agence de voyage",
-    "visa études",
-    "visa travail",
+    "matériaux de construction Cameroun",
+    "plomberie habitat industrie",
+    "forage de puits",
+    "aménagement",
+    "auto-école",
     "cours de langues",
     "placement de personnel",
-    "puits et aménagement",
-    "immobilier",
-    "auto-école",
+    "immigration",
     "AZ Solution",
     "Douala",
     "Yaoundé"
@@ -41,7 +40,7 @@ export const metadata: Metadata = {
     locale: "fr_FR",
     url: siteUrl,
     siteName: siteConfig.legalName,
-    title: "AZ Solution SARL — Immigration, voyage et services au Cameroun",
+    title: "AZ Solution SARL — Matériaux de construction, plomberie et services au Cameroun",
     description: siteConfig.description
   },
   robots: {

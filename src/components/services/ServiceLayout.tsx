@@ -4,6 +4,7 @@ import { services } from "@/content/home";
 import type { ServicePageData } from "@/content/services";
 import type { FormMode } from "@/lib/contactSchema";
 import { ContactDialog } from "../contact/ContactDialog";
+import { InquiryForm } from "../contact/InquiryForm";
 import { ArrowRightIcon, CheckIcon } from "../icons";
 import { SectionHeading } from "../SectionHeading";
 import { ServiceCta } from "./ServiceCta";
@@ -38,12 +39,33 @@ const dedicatedFormConfig: Partial<
     lead: "Que vous soyez candidat ou entreprise, décrivez le profil recherché pour une mise en relation ciblée.",
     submitLabel: "Transmettre ma demande de placement"
   },
-  "puits-et-amenagement": {
-    mode: "puits-et-amenagement",
-    eyebrow: "Devis travaux",
-    title: "Demander une étude et un devis pour vos travaux",
+  "plomberie-puits-amenagement": {
+    mode: "plomberie-puits-amenagement",
+    eyebrow: "Devis plomberie & travaux",
+    title: "Demander un devis plomberie, forage ou aménagement",
     lead: "Précisez la nature du projet et la localisation du site pour planifier une visite technique et un devis.",
     submitLabel: "Demander mon devis"
+  },
+  "materiaux-de-construction": {
+    mode: "materiaux-de-construction",
+    eyebrow: "Devis matériaux",
+    title: "Demander un devis pour vos matériaux",
+    lead: "Précisez les matériaux, les quantités et le lieu de livraison pour recevoir notre programme.",
+    submitLabel: "Demander mon devis matériaux"
+  },
+  "auto-ecole": {
+    mode: "auto-ecole",
+    eyebrow: "Inscription",
+    title: "S'inscrire à l'auto-école",
+    lead: "Indiquez la formule souhaitée et vos disponibilités pour une inscription.",
+    submitLabel: "Envoyer ma demande d'inscription"
+  },
+  immigration: {
+    mode: "immigration",
+    eyebrow: "Projet d'immigration",
+    title: "Préparer votre projet d'immigration ou de voyage",
+    lead: "Précisez votre destination, le type de visa et votre calendrier...",
+    submitLabel: "Transmettre mon projet"
   }
 };
 
@@ -193,14 +215,10 @@ export function ServiceLayout({ page }: ServiceLayoutProps) {
               title={dedicatedForm.title}
               lead={dedicatedForm.lead}
             />
-            <ContactDialog
-              buttonClassName="btn btn--primary btn--lg"
-              buttonLabel={dedicatedForm.submitLabel}
+            <InquiryForm
               mode={dedicatedForm.mode}
               defaultServices={[formServiceSlug]}
               submitLabel={dedicatedForm.submitLabel}
-              dialogEyebrow={dedicatedForm.eyebrow}
-              dialogTitle={dedicatedForm.title}
             />
           </div>
         </section>

@@ -4,15 +4,23 @@ import { availabilitySlots, clientCities } from "@/content/pages";
 
 export type FormMode =
   | "contact"
+  | "materiaux-de-construction"
   | "cours-de-langues"
+  | "auto-ecole"
   | "placement"
-  | "puits-et-amenagement";
+  | "immigration"
+  | "plomberie-puits-amenagement";
 
 export const FORM_MODE_LABELS: Record<FormMode, string> = {
   contact: "Demande de contact & évaluation",
+  "materiaux-de-construction":
+    "Demande de devis — Vente de matériaux de construction",
   "cours-de-langues": "Inscription — Cours de langues",
+  "auto-ecole": "Inscription — Auto-école",
   placement: "Candidature / Besoin — Placement de personnel",
-  "puits-et-amenagement": "Demande de devis — Puits & aménagement"
+  immigration: "Demande d'accompagnement — Immigration & voyage",
+  "plomberie-puits-amenagement":
+    "Demande de devis — Plomberie, forage de puits & aménagement"
 };
 
 export type InquiryDetails = Record<string, string>;
@@ -37,9 +45,12 @@ export type ValidationResult =
 
 const validModes = new Set<FormMode>([
   "contact",
+  "materiaux-de-construction",
   "cours-de-langues",
+  "auto-ecole",
   "placement",
-  "puits-et-amenagement"
+  "immigration",
+  "plomberie-puits-amenagement"
 ]);
 
 const serviceMap = new Map(services.map((service) => [service.slug, service.title]));
@@ -47,12 +58,22 @@ const slotSet = new Set<string>(availabilitySlots);
 const citySet = new Set<string>(clientCities);
 
 const DETAIL_LABELS: Record<string, string> = {
+  projectType: "Type de projet",
+  materialsNeeded: "Matériaux recherchés",
+  deliveryLocation: "Lieu de livraison",
+  quantity: "Quantités estimées",
   language: "Langue souhaitée",
   level: "Niveau estimé",
   objective: "Objectif",
+  trainingType: "Formule souhaitée",
+  availability: "Disponibilités",
+  experience: "Expérience de conduite",
   profile: "Vous êtes",
   sector: "Secteur d'activité",
   position: "Poste ou profil concerné",
+  destination: "Destination envisagée",
+  visaType: "Type de visa / séjour",
+  timeline: "Calendrier prévu",
   workType: "Type de travaux",
   siteLocation: "Quartier / localisation du chantier",
   siteStatus: "État du terrain"
@@ -152,15 +173,28 @@ export function validateInquiry(raw: unknown): ValidationResult {
     }
   };
 
-  if (mode === "cours-de-langues") {
+  if (mode === "materiaux-de-construction") {
+    assignDetail("projectType", 100, true, "Veuillez préciser le type de projet.");
+    assignDetail("materialsNeeded", 240, true, "Veuillez indiquer les matériaux recherchés.");
+    assignDetail("deliveryLocation", 120, true, "Veuillez indiquer le lieu de livraison.");
+    assignDetail("quantity", 160, false);
+  } else if (mode === "cours-de-langues") {
     assignDetail("language", 60, true, "Veuillez choisir une langue.");
     assignDetail("level", 60, true, "Veuillez indiquer votre niveau actuel.");
     assignDetail("objective", 160, false);
+  } else if (mode === "auto-ecole") {
+    assignDetail("trainingType", 100, true, "Veuillez choisir une formule.");
+    assignDetail("availability", 160, true, "Veuillez indiquer vos disponibilités.");
+    assignDetail("experience", 100, false);
   } else if (mode === "placement") {
     assignDetail("profile", 60, true, "Veuillez préciser si vous êtes candidat ou entreprise.");
     assignDetail("sector", 100, true, "Veuillez indiquer le secteur d'activité.");
     assignDetail("position", 140, true, "Veuillez préciser le poste ou profil recherché.");
-  } else if (mode === "puits-et-amenagement") {
+  } else if (mode === "immigration") {
+    assignDetail("destination", 100, true, "Veuillez indiquer la destination envisagée.");
+    assignDetail("visaType", 100, true, "Veuillez préciser le type de visa ou de séjour.");
+    assignDetail("timeline", 100, false);
+  } else if (mode === "plomberie-puits-amenagement") {
     assignDetail("workType", 100, true, "Veuillez choisir le type de travaux.");
     assignDetail("siteLocation", 120, true, "Veuillez indiquer le quartier ou la localisation du chantier.");
     assignDetail("siteStatus", 120, false);

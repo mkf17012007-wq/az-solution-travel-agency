@@ -238,8 +238,8 @@ section[id] {
 
 .brand__logo {
   display: block;
-  width: 68px;
-  height: auto;
+  width: 86px;
+  height: 86px;
   object-fit: contain;
 }
 
@@ -251,17 +251,10 @@ section[id] {
 
 .brand__text strong {
   color: var(--navy-900);
-  font-size: 1.3rem;
+  font-size: 1.2rem;
   font-weight: 800;
   letter-spacing: 0.2px;
-}
-
-.brand__text small {
-  color: #4a4536;
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .nav--desktop {
@@ -817,6 +810,7 @@ section[id] {
 
 .brand--footer .brand__logo {
   width: 104px;
+  height: 104px;
 }
 
 .site-footer__desc {
@@ -943,6 +937,43 @@ section[id] {
 .breadcrumb a:hover {
   color: var(--brand);
   text-decoration: underline;
+}
+
+/* --- Responsive service cards --- */
+@media (max-width: 640px) {
+  .service-blocks {
+    grid-template-columns: 1fr;
+  }
+
+  .service-block {
+    padding: 1rem;
+  }
+
+  .service-card__media {
+    height: 180px;
+  }
+}
+
+/* --- Responsive header --- */
+@media (max-width: 960px) {
+  :root {
+    --header-h: 80px;
+  }
+  .brand__logo {
+    width: 70px;
+    height: 70px;
+  }
+}
+
+/* Very small screens */
+@media (max-width: 420px) {
+  :root {
+    --header-h: 72px;
+  }
+  .brand__logo {
+    width: 56px;
+    height: 56px;
+  }
 }
 
 .service-hero {
@@ -2489,12 +2520,23 @@ section[id] {
   outline-offset: 2px;
 }
 
+@media (max-width: 640px) {
+  .contact-form input[type="text"],
+  .contact-form input[type="tel"],
+  .contact-form input[type="email"],
+  .contact-form select,
+  .contact-form textarea {
+    font-size: 1rem;
+  }
+}
+
+/* TikTok link */
 .tiktok-link {
   display: inline-block;
-  color: var(--navy-900);
-  font-size: 1.15rem;
+  color: #eadfb8;
+  font-size: 1.4rem;
   line-height: 1;
   text-decoration: none;
-  font-weight: 600;
+  font-weight: 700;
   vertical-align: middle;
 }

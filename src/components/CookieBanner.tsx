@@ -1,19 +1,47 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+
+const CONSENT_KEY = "az_cookie_consent";
+const LEGACY_KEY = "cookieAccepted";
+
+type Consent = "accepted" | "refused";
+
+function readConsent(): Consent | null {
+  try {
+    const stored = localStorage.getItem(CONSENT_KEY);
+    if (stored === "accepted" || stored === "refused") return stored;
+    if (localStorage.getItem(LEGACY_KEY) === "true") return "accepted";
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+function writeConsent(value: Consent) {
+  try {
+    localStorage.setItem(CONSENT_KEY, value);
+    localStorage.removeItem(LEGACY_KEY);
+    window.dispatchEvent(new Event("az-consent-changed"));
+  } catch {
+    // Stockage bloqué : le bandeau est simplement masqué.
+  }
+}
 
 export function CookieBanner() {
-  const [accepted, setAccepted] = useState<boolean>(false);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    if (!localStorage.getItem("cookieAccepted")) {
-      // Pas de retour, le bandeau s'affichera
-    } else {
-      setAccepted(true);
-    }
+    setVisible(readConsent() === null);
   }, []);
 
-  if (accepted) return null;
+  if (!visible) return null;
+
+  const choose = (value: Consent) => {
+    writeConsent(value);
+    setVisible(false);
+  };
 
   return (
     <div
@@ -28,18 +56,24 @@ export function CookieBanner() {
         zIndex: 9999,
         color: "var(--yellow-light, #FFEA00)",
       }}
-      role="alert"
+      role="dialog"
+      aria-live="polite"
+      aria-label="Consentement aux cookies"
     >
-      <p>
-        Nous utilisons des cookies pour améliorer votre expérience de navigation.
-        En continuant, vous acceptez notre politique de confidentialité.
+      <p style={{ margin: "0 0 0.75rem" }}>
+        Nous utilisons un outil de mesure d&apos;audience interne pour améliorer votre
+        expérience. Vous pouvez accepter ou refuser ce suivi.{" "}
+        <Link
+          href="/confidentialite"
+          style={{ color: "inherit", textDecoration: "underline" }}
+        >
+          Politique de confidentialité
+        </Link>
       </p>
       <div style={{ display: "flex", gap: "1rem", justifyContent: "flex-end" }}>
         <button
-          onClick={() => {
-            localStorage.setItem("cookieAccepted", "true");
-            setAccepted(true);
-          }}
+          type="button"
+          onClick={() => choose("accepted")}
           style={{
             background: "var(--yellow-light, #FFEA00)",
             color: "#000",
@@ -52,10 +86,8 @@ export function CookieBanner() {
           Accepter
         </button>
         <button
-          onClick={() => {
-            localStorage.setItem("cookieAccepted", "true");
-            setAccepted(true);
-          }}
+          type="button"
+          onClick={() => choose("refused")}
           style={{
             background: "var(--surface, #f5f5f5)",
             color: "var(--ink-soft, #666)",

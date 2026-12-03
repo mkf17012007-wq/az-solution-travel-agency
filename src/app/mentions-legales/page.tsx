@@ -21,8 +21,8 @@ export default function LegalNoticePage() {
       <section className="section">
         <div className="container legal-content">
           <div className="legal-note">
-            Certaines informations administratives (RCCM, NIU, représentant légal et coordonnées
-            de l&apos;hébergeur) restent à compléter avant la mise en production définitive.
+            Le RCCM et le NIU seront ajoutés dès réception des documents officiels de
+            l&apos;entreprise.
           </div>
 
           <article className="legal-card">
@@ -44,10 +44,13 @@ export default function LegalNoticePage() {
                 <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
               </li>
               <li>
-                <strong>Directeur de publication :</strong> [Nom du gérant à compléter]
+                <strong>Directeur de publication :</strong> M. Wandji Loïck
               </li>
               <li>
-                <strong>Immatriculation (RCCM / NIU) :</strong> [Numéros officiels à compléter]
+                <strong>Conception et développement :</strong> M. Fredy Miafo Kengne
+              </li>
+              <li>
+                <strong>Immatriculation (RCCM / NIU) :</strong> à compléter
               </li>
             </ul>
           </article>
@@ -55,16 +58,24 @@ export default function LegalNoticePage() {
           <article className="legal-card">
             <h2>2. Hébergement</h2>
             <p>
-              Le site est hébergé sur une infrastructure sécurisée dont les coordonnées exactes
-              seront précisées lors de la mise en ligne finale :
+              Le site est hébergé sur une infrastructure sécurisée. Le nom de domaine est
+              enregistré et géré chez Namecheap, Inc., et l&apos;application est exécutée sur
+              l&apos;infrastructure Vercel Inc.
             </p>
             <ul>
               <li>
-                <strong>Hébergeur :</strong> [Nom de l&apos;hébergeur à compléter]
+                <strong>Hébergeur / nom de domaine :</strong> Namecheap, Inc., 4600 East
+                Washington Street, Suite 305, Phoenix, AZ 85034, États-Unis —{" "}
+                <a href="https://www.namecheap.com/support/" target="_blank" rel="noreferrer">
+                  namecheap.com
+                </a>
               </li>
               <li>
-                <strong>Adresse / Contact :</strong> [Adresse et contact de l&apos;hébergeur à
-                compléter]
+                <strong>Plateforme d&apos;hébergement :</strong> Vercel Inc., 440 N Barranca Ave
+                #4133, Covina, CA 91723, États-Unis —{" "}
+                <a href="https://vercel.com" target="_blank" rel="noreferrer">
+                  vercel.com
+                </a>
               </li>
             </ul>
           </article>
@@ -73,9 +84,10 @@ export default function LegalNoticePage() {
             <h2>3. Nature des prestations et absence de promesse de résultat</h2>
             <p>
               {siteConfig.legalName} propose des services d&apos;accompagnement, de conseil, de
-              préparation de dossiers et d&apos;orientation dans les domaines de l&apos;immigration
-              et du voyage, des cours de langues, du placement de personnel, des travaux de puits
-              et d&apos;aménagement, de l&apos;immobilier et de la formation à la conduite.
+              préparation de dossiers et d&apos;orientation dans les domaines de la vente de
+              matériaux de construction, de la plomberie, du forage de puits et de
+              l&apos;aménagement, de l&apos;auto-école, du placement de personnel, des cours de
+              langues, ainsi que de l&apos;immigration et du voyage.
             </p>
             <p>
               Les informations publiées sur ce site ont un caractère indicatif et ne constituent

@@ -11,7 +11,7 @@ import { ContactCta } from "@/components/home/ContactCta";
 
 export const metadata: Metadata = {
   title: {
-    absolute: "AZ Solution SARL — Immigration, voyage et services au Cameroun"
+    absolute: "AZ Solution SARL — Matériaux de construction, plomberie et services au Cameroun"
   },
   description: siteConfig.description,
   openGraph: {
@@ -19,23 +19,23 @@ export const metadata: Metadata = {
     locale: "fr_FR",
     url: `https://${siteConfig.domain}`,
     siteName: siteConfig.legalName,
-    title: "AZ Solution SARL — Immigration, voyage et services au Cameroun",
+    title: "AZ Solution SARL — Matériaux de construction, plomberie et services au Cameroun",
     description: siteConfig.description,
     images: [
       {
-        url: `https://${siteConfig.domain}/images/logo-url.jpg`,
-        width: 800,
-        height: 600,
-        alt: "Logo TikTok AZ Solution"
+        url: `https://${siteConfig.domain}/images/logo.png`,
+        width: 382,
+        height: 512,
+        alt: "Logo AZ Solution SARL"
       }
     ]
   },
   twitter: {
     card: "summary_large_image",
-    title: "AZ Solution SARL — Immigration, voyage et services au Cameroun",
+    title: "AZ Solution SARL — Matériaux de construction, plomberie et services au Cameroun",
     description: siteConfig.description,
     images: [
-      `https://${siteConfig.domain}/images/logo-url.jpg`
+      `https://${siteConfig.domain}/images/logo.png`
     ]
   }
 };
@@ -44,7 +44,6 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   name: siteConfig.legalName,
-  alternateName: siteConfig.agencyName,
   description: siteConfig.description,
   foundingDate: String(siteConfig.foundedYear),
   areaServed: "Cameroun",
@@ -65,13 +64,12 @@ const jsonLd = {
   url: `https://${siteConfig.domain}`,
   openingHours: siteConfig.hours,
   knowsAbout: [
-    "Immigration et visas",
-    "Voyage et billetterie",
-    "Cours de langues",
+    "Vente de matériaux de construction",
+    "Plomberie, forage de puits et aménagement",
+    "Auto-école",
     "Placement de personnel",
-    "Puits et aménagement",
-    "Immobilier",
-    "Auto-école"
+    "Cours de langues",
+    "Immigration et visas"
   ]
 };
 

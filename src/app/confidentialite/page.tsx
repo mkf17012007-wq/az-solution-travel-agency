@@ -64,9 +64,15 @@ export default function PrivacyPolicyPage() {
           <article className="legal-card">
             <h2>4. Mesure d&apos;audience et cookies</h2>
             <p>
-              Le site privilégie des outils de mesure d&apos;audience respectueux de la vie privée
-              et limite le dépôt de traceurs au strict nécessaire pour le fonctionnement du site et
-              la protection contre le spam.
+              Le site utilise un outil de mesure d&apos;audience interne (pages vues, clics
+              WhatsApp) afin d&apos;améliorer ses contenus et son fonctionnement. Aucun cookie
+              publicitaire n&apos;est déposé et aucune donnée n&apos;est revendue.
+            </p>
+            <p>
+              Lors de votre première visite, un bandeau vous permet d&apos;accepter ou de refuser
+              cette mesure d&apos;audience. Si vous refusez, aucun événement de mesure n&apos;est
+              enregistré. Vous pouvez modifier votre choix à tout moment en effaçant les données du
+              site dans votre navigateur.
             </p>
           </article>
 
