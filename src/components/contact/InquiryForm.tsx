@@ -2,6 +2,7 @@
 
 import type { FormEvent } from "react";
 import { useCallback, useState } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { siteConfig, whatsappHref } from "@/config/site";
 import { services } from "@/content/home";
@@ -229,15 +230,10 @@ export function InquiryForm({
         </div>
 
         <div className="contact-dialog__actions">
-          <a
-            className="btn btn--ghost"
-            href={`mailto:${siteConfig.email}?subject=${encodeURIComponent(
-              "Demande de contact AZ Solution"
-            )}&body=${encodeURIComponent(result.summary)}`}
-          >
+          <Link className="btn btn--ghost" href="/contact">
             <MailIcon size={18} />
-            Envoyer aussi par e-mail
-          </a>
+            Nous écrire
+          </Link>
           <button className="btn btn--ghost" type="button" onClick={resetFormState}>
             Nouvelle demande
           </button>

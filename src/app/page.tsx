@@ -65,7 +65,6 @@ const jsonLd = {
     }
   ],
   telephone: siteConfig.phoneDisplay,
-  email: siteConfig.email,
   url: `https://${siteConfig.domain}`,
   openingHours: siteConfig.hours,
   knowsAbout: [

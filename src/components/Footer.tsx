@@ -89,7 +89,7 @@ export function Footer() {
             </li>
             <li>
               <MailIcon size={17} />
-              <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
+              <Link href="/contact">Nous écrire</Link>
             </li>
             <li>
               <MapPinIcon size={17} />
