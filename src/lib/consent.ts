@@ -1,4 +1,4 @@
-import { sendGTMEvent } from "@next/third-parties/google";
+import { sendGAEvent, sendGTMEvent } from "@next/third-parties/google";
 
 export const CONSENT_KEY = "az_cookie_consent";
 export const LEGACY_CONSENT_KEY = "cookieAccepted";
@@ -44,6 +44,18 @@ export function trackGtmEvent(data: Record<string, unknown>): void {
   if (!hasAnalyticsConsent()) return;
   try {
     sendGTMEvent(data);
+  } catch {
+    // Analytics must never interrupt user actions.
+  }
+}
+
+/**
+ * Sends a GA4 event only when the visitor accepted analytics.
+ */
+export function trackGaEvent(eventName: string, params: Record<string, unknown>): void {
+  if (!hasAnalyticsConsent()) return;
+  try {
+    sendGAEvent("event", eventName, params);
   } catch {
     // Analytics must never interrupt user actions.
   }

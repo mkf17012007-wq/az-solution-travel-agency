@@ -1,25 +1,42 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import {
+  CONSENT_EVENT,
   readAnalyticsConsent,
   writeAnalyticsConsent,
   type AnalyticsConsent
 } from "@/lib/consent";
 
+function subscribe(callback: () => void) {
+  window.addEventListener(CONSENT_EVENT, callback);
+  window.addEventListener("storage", callback);
+  return () => {
+    window.removeEventListener(CONSENT_EVENT, callback);
+    window.removeEventListener("storage", callback);
+  };
+}
+
+function getSnapshot() {
+  return readAnalyticsConsent();
+}
+
+function getServerSnapshot() {
+  return null;
+}
+
 export function CookieBanner() {
-  const [visible, setVisible] = useState(false);
+  const consent = useSyncExternalStore(
+    subscribe,
+    getSnapshot,
+    getServerSnapshot
+  );
 
-  useEffect(() => {
-    setVisible(readAnalyticsConsent() === null);
-  }, []);
-
-  if (!visible) return null;
+  if (consent !== null) return null;
 
   const choose = (value: AnalyticsConsent) => {
     writeAnalyticsConsent(value);
-    setVisible(false);
   };
 
   return (
@@ -44,7 +61,13 @@ export function CookieBanner() {
         expérience. Vous pouvez accepter ou refuser ce suivi.{" "}
         <Link
           href="/confidentialite"
-          style={{ color: "inherit", textDecoration: "underline" }}
+          style={{
+            color: "inherit",
+            textDecoration: "underline",
+            display: "inline-flex",
+            alignItems: "center",
+            minHeight: "48px",
+          }}
         >
           Politique de confidentialité
         </Link>
@@ -60,6 +83,8 @@ export function CookieBanner() {
             padding: "0.5rem 1rem",
             borderRadius: "0.3rem",
             cursor: "pointer",
+            minHeight: "48px",
+            minWidth: "48px",
           }}
         >
           Accepter
@@ -74,6 +99,8 @@ export function CookieBanner() {
             padding: "0.5rem 1rem",
             borderRadius: "0.3rem",
             cursor: "pointer",
+            minHeight: "48px",
+            minWidth: "48px",
           }}
         >
           Refuser

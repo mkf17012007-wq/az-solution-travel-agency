@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type CSSProperties } from "react";
+import Link from "next/link";
 import { SectionHeading } from "@/components/SectionHeading";
 import { services, type Testimonial } from "@/content/home";
 import type { TestimonialMedia } from "@/content/pages";
@@ -198,9 +199,9 @@ export function TestimonialsFilterable({
 
           <div className="testimonial-share">
             <p>Vous avez été accompagné par AZ Solution ? Partagez votre expérience.</p>
-            <a className="btn btn--primary" href="/contact">
+            <Link className="btn btn--primary" href="/contact">
               Partager mon témoignage
-            </a>
+            </Link>
           </div>
         </div>
       </section>

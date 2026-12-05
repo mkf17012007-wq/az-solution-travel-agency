@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import type { CSSProperties } from "react";
 import { ContactCta } from "@/components/home/ContactCta";
 import { PageHero } from "@/components/PageHero";
@@ -14,16 +15,14 @@ import { CheckIcon, ShieldIcon, UsersIcon } from "@/components/icons";
 
 export const metadata: Metadata = {
   title: "À propos d'AZ Solution SARL | Douala & Yaoundé",
-  description: `Découvrez l'histoire et la méthode de ${siteConfig.legalName}, à Douala et Yaoundé. AZ Solution accompagne particuliers et entreprises depuis 2022 dans la vente de matériaux, la plomberie, le forage de puits et bien plus encore.`,
+  description:
+    "Découvrez l'histoire et la méthode d'AZ Solution SARL, à Douala et Yaoundé. Matériaux, plomberie, forage pour particuliers et entreprises depuis 2022.",
   alternates: { canonical: "/a-propos" }
 };
 
 export default function AboutPage() {
   const hasTeamImage = Boolean(teamImageSrc);
   const teamImage = hasTeamImage ? `url(${teamImageSrc})` : "none";
-  const founderImage = founderProfile.photoSrc
-    ? `url(${founderProfile.photoSrc})`
-    : "none";
 
   return (
     <>
@@ -40,10 +39,11 @@ export default function AboutPage() {
         <h2 className="section-title">Deux villes, une seule ambition</h2>
           <p>
            Fondée en {siteConfig.foundedYear} par M. Wandji Loïck, AZ Solution accompagne les
-          particuliers et les entreprises à Douala, Yaoundé et à l&apos;international. Ce
-          qui a commencé avec l&apos;immigration et le voyage (AZ Solution Travel Agency)
-          s&apos;est élargi à cinq autres pôles complémentaires, toujours avec la même
-          exigence dans le suivi des dossiers.
+          particuliers et les entreprises à Douala, Yaoundé et à l&apos;international. Partie
+          de la vente de matériaux et de la plomberie, l&apos;entreprise a progressivement
+          élargi son offre au forage de puits, à l&apos;aménagement, aux cours de langues,
+          au placement de personnel et à l&apos;auto-école, avant d&apos;ajouter
+          l&apos;immigration — toujours avec la même exigence dans le suivi des dossiers.
         </p>
         <p>
           Notre organisation interne — accueil, pôle commercial, pôle technique et
@@ -68,18 +68,18 @@ export default function AboutPage() {
 
       <section className="section section--muted">
         <div className="container founder-section">
-          <div
-            className="founder-photo"
-            role="img"
-            aria-label={
-              founderProfile.photoSrc
-                ? `${founderProfile.name} — ${founderProfile.role}`
-                : "Photo du PDG d'AZ Solution à ajouter"
-            }
-            style={{ "--img": founderImage } as CSSProperties}
-          >
-            {!founderProfile.photoSrc && (
-              <span>Photo du PDG à ajouter (public/images/pdg-az.jpg)</span>
+          <div className="founder-photo">
+            {founderProfile.photoSrc ? (
+              <Image
+                src={founderProfile.photoSrc}
+                alt={`${founderProfile.name} — ${founderProfile.role}`}
+                fill
+                sizes="(max-width: 900px) 100vw, 360px"
+                className="founder-photo__img"
+                style={{ objectFit: "cover", objectPosition: "center top" }}
+              />
+            ) : (
+              <span>Photo du PDG à ajouter</span>
             )}
           </div>
           <div className="founder-content">
@@ -112,7 +112,7 @@ export default function AboutPage() {
               </div>
               <div>
                 <CheckIcon size={22} />
-                <span>Suivi jusqu'au bout</span>
+                <span>Suivi jusqu&apos;au bout</span>
               </div>
             </div>
           </div>

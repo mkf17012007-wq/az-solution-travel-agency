@@ -9,7 +9,7 @@ import { Testimonials } from "@/components/home/Testimonials";
 import { Strengths } from "@/components/home/Strengths";
 import { ContactCta } from "@/components/home/ContactCta";
 
-const homeTitle = "Matériaux, Plomberie & Services au Cameroun | AZ Solution";
+const homeTitle = "Matériaux & plomberie au Cameroun | AZ Solution";
 const homeDescription =
   "Matériaux de construction, plomberie, forage, auto-école, placement, langues et immigration à Douala et Yaoundé. Demandez votre évaluation.";
 
@@ -28,10 +28,10 @@ export const metadata: Metadata = {
     description: homeDescription,
     images: [
       {
-        url: `https://${siteConfig.domain}/images/logo.png`,
-        width: 382,
-        height: 512,
-        alt: "Logo AZ Solution SARL"
+        url: `https://${siteConfig.domain}/images/og-az-solution.jpg`,
+        width: 1200,
+        height: 630,
+        alt: "AZ Solution SARL — matériaux, plomberie et services au Cameroun"
       }
     ]
   },
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     title: homeTitle,
     description: homeDescription,
     images: [
-      `https://${siteConfig.domain}/images/logo.png`
+      `https://${siteConfig.domain}/images/og-az-solution.jpg`
     ]
   }
 };
@@ -65,7 +65,6 @@ const jsonLd = {
     }
   ],
   telephone: siteConfig.phoneDisplay,
-  email: siteConfig.email,
   url: `https://${siteConfig.domain}`,
   openingHours: siteConfig.hours,
   knowsAbout: [

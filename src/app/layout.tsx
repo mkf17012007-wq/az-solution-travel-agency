@@ -11,7 +11,7 @@ const siteUrl = `https://${siteConfig.domain}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.azsolutionsarl.com"),
-  title: "Matériaux, plomberie & services au Cameroun | AZ Solution",
+  title: "Matériaux & plomberie au Cameroun | AZ Solution",
   description:
     "Matériaux de construction, plomberie, forage, auto-école, placement, langues et immigration à Douala et Yaoundé. Demandez votre évaluation.",
   keywords: [
@@ -39,7 +39,21 @@ export const metadata: Metadata = {
     url: siteUrl,
     siteName: siteConfig.legalName,
     title: "AZ Solution SARL — Matériaux de construction, plomberie et services au Cameroun",
-    description: siteConfig.description
+    description: siteConfig.description,
+    images: [
+      {
+        url: `${siteUrl}/images/og-az-solution.jpg`,
+        width: 1200,
+        height: 630,
+        alt: "AZ Solution SARL — matériaux, plomberie et services au Cameroun"
+      }
+    ]
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "AZ Solution SARL — Matériaux de construction, plomberie et services au Cameroun",
+    description: siteConfig.description,
+    images: [`${siteUrl}/images/og-az-solution.jpg`]
   },
   robots: {
     index: true,

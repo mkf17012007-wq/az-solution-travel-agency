@@ -33,9 +33,15 @@ export async function generateMetadata({ params }: ServiceRouteProps): Promise<M
 
   const city = cityMap[slug] || "Cameroun";
 
+  const titleMap: Record<string, string> = {
+    "plomberie-puits-amenagement": "Plomberie, forage & aménagement"
+  };
+
+  const seoTitle = titleMap[slug] || page.title;
+
   return {
-    title: `${page.title} à ${city} | AZ Solution`,
-    description: page.lead + " Demande d'évaluation disponible à " + city,
+    title: `${seoTitle} à ${city} | AZ Solution`,
+    description: `${page.lead} Demande d'évaluation à ${city}.`,
     alternates: { canonical: `/services/${slug}` },
     openGraph: {
       title: `${page.title} · AZ Solution`,

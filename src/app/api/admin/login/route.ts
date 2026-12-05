@@ -17,7 +17,9 @@ export async function POST(request: Request) {
   }
 
   const rateLimitKey = `admin-login:${getClientIp(request)}`;
-  const limit = await checkRateLimit(rateLimitKey, 5, 15 * 60 * 1000);
+  const limit = await checkRateLimit(rateLimitKey, 5, 15 * 60 * 1000, {
+    failClosed: true
+  });
   if (!limit.allowed) {
     return NextResponse.json(
       {

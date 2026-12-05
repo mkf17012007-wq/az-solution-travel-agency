@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { whatsappHref } from "@/config/site";
 import { ContactDialog } from "../contact/ContactDialog";
 import { WhatsAppIcon } from "../icons";
@@ -30,9 +31,9 @@ export function ContactCta() {
             <WhatsAppIcon size={18} />
             Discuter sur WhatsApp
           </a>
-          <a className="btn btn--outline-light btn--lg" href="/contact">
+          <Link className="btn btn--outline-light btn--lg" href="/contact">
             Voir la page contact
-          </a>
+          </Link>
         </div>
       </div>
     </section>

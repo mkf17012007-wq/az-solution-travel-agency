@@ -2,11 +2,12 @@
 
 import type { FormEvent } from "react";
 import { useCallback, useState } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { siteConfig, whatsappHref } from "@/config/site";
 import { services } from "@/content/home";
 import { availabilitySlots, clientCities } from "@/content/pages";
-import { trackGtmEvent } from "@/lib/consent";
+import { trackGaEvent, trackGtmEvent } from "@/lib/consent";
 import type { FormMode } from "@/lib/contactSchema";
 import { MailIcon, WhatsAppIcon } from "@/components/icons";
 import { isTurnstileEnabled, TurnstileWidget } from "./TurnstileWidget";
@@ -167,15 +168,16 @@ export function InquiryForm({
         whatsappLinks: payload.whatsappLinks || []
       });
 
-      if (turnstileRequired) {
-        setTurnstileReset((count) => count + 1);
-      }
-
       trackGtmEvent({
         event: "formulaire_envoye",
         page: pathname || "/",
         mode,
         services: selectedServices
+      });
+      trackGaEvent("envoi_formulaire", {
+        page: pathname || "/",
+        mode,
+        service: selectedServices.join(", ") || "non précisé"
       });
     } catch {
       setError(
@@ -233,15 +235,10 @@ export function InquiryForm({
         </div>
 
         <div className="contact-dialog__actions">
-          <a
-            className="btn btn--ghost"
-            href={`mailto:${siteConfig.email}?subject=${encodeURIComponent(
-              "Demande de contact AZ Solution"
-            )}&body=${encodeURIComponent(result.summary)}`}
-          >
+          <Link className="btn btn--ghost" href="/contact">
             <MailIcon size={18} />
-            Envoyer aussi par e-mail
-          </a>
+            Nous écrire
+          </Link>
           <button className="btn btn--ghost" type="button" onClick={resetFormState}>
             Nouvelle demande
           </button>

@@ -32,3 +32,8 @@ next-env.d.ts
 # runtime admin & analytics store
 /data/
 lighthouse-report.json
+
+# tests
+/coverage/
+/playwright-report/
+/test-results/

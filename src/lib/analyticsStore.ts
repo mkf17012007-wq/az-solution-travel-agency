@@ -14,6 +14,10 @@ const LEGACY_SERVICE_SLUGS: Record<string, string> = {
   "puits-et-amenagement": "plomberie-puits-amenagement"
 };
 
+const LEGACY_ORPHAN_LABELS: Record<string, string> = {
+  immobilier: "Immobilier (ancien service)"
+};
+
 function countServiceRequests(
   serviceCounts: Record<string, number>,
   slug: string
@@ -100,8 +104,16 @@ export async function recordInquiryEvent(item: {
   });
 }
 
-export async function getStreamingVideos() {
-  return analyticsStoreDriver.withRead((store) => store.streamingVideos);
+export async function getStreamingVideos(): Promise<StreamingVideoItem[]> {
+  try {
+    return await analyticsStoreDriver.withRead((store) => store.streamingVideos);
+  } catch (error) {
+    console.warn(
+      "[AZ Solution] Vidéos streaming indisponibles, affichage des témoignages statiques :",
+      error
+    );
+    return [];
+  }
 }
 
 export async function addStreamingVideo(input: {
@@ -165,14 +177,32 @@ export async function getAdminDashboardData() {
       const targetTitle = serviceTitleMap.get(targetSlug);
       if (targetTitle) serviceTitleMap.set(oldSlug, targetTitle);
     }
+    for (const [slug, label] of Object.entries(LEGACY_ORPHAN_LABELS)) {
+      serviceTitleMap.set(slug, label);
+    }
 
-    const rankedServices = services
-      .map((service) => ({
+    const knownSlugs = new Set(services.map((service) => service.slug));
+    const remappedSlugs = new Set(Object.keys(LEGACY_SERVICE_SLUGS));
+
+    const orphanServices = Object.entries(store.serviceCounts)
+      .filter(
+        ([slug, count]) =>
+          count > 0 && !knownSlugs.has(slug) && !remappedSlugs.has(slug)
+      )
+      .map(([slug, count]) => ({
+        slug,
+        title: LEGACY_ORPHAN_LABELS[slug] ?? `${slug} (ancien service)`,
+        count
+      }));
+
+    const rankedServices = [
+      ...services.map((service) => ({
         slug: service.slug,
         title: service.title,
         count: countServiceRequests(store.serviceCounts, service.slug)
-      }))
-      .sort((a, b) => b.count - a.count);
+      })),
+      ...orphanServices
+    ].sort((a, b) => b.count - a.count);
 
     const totalServiceRequests = rankedServices.reduce(
       (acc, s) => acc + s.count,

@@ -49,10 +49,10 @@ export function Services() {
                 <div className="service-card__body">
                   <h3>{service.title}</h3>
                   <p>{service.description}</p>
-                  <a className="service-card__link" href={service.href}>
+                  <Link className="service-card__link" href={service.href}>
                     Découvrir le service
                     <ArrowRightIcon size={16} />
-                  </a>
+                  </Link>
                 </div>
               </article>
             </Reveal>

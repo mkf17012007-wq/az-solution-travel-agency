@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import type { CSSProperties } from "react";
 import { ContactDialog } from "@/components/contact/ContactDialog";
 import { PageHero } from "@/components/PageHero";
@@ -57,7 +58,7 @@ export default function ContactPage() {
               </li>
               <li>
                 <MailIcon size={18} />
-                <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
+                <Link href="#contact">Nous écrire</Link>
               </li>
               <li>
                 <MapPinIcon size={18} />
