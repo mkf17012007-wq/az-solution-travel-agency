@@ -15,7 +15,8 @@ import { CheckIcon, ShieldIcon, UsersIcon } from "@/components/icons";
 
 export const metadata: Metadata = {
   title: "À propos d'AZ Solution SARL | Douala & Yaoundé",
-  description: `Découvrez l'histoire et la méthode de ${siteConfig.legalName}, à Douala et Yaoundé. AZ Solution accompagne particuliers et entreprises depuis 2022 dans la vente de matériaux, la plomberie, le forage de puits et bien plus encore.`,
+  description:
+    "Découvrez l'histoire et la méthode d'AZ Solution SARL, à Douala et Yaoundé. Matériaux, plomberie, forage pour particuliers et entreprises depuis 2022.",
   alternates: { canonical: "/a-propos" }
 };
 
