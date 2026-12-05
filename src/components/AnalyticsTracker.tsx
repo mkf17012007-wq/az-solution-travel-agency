@@ -1,16 +1,23 @@
 "use client";
 
-import { GoogleTagManager } from "@next/third-parties/google";
+import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
   CONSENT_EVENT,
   hasAnalyticsConsent,
+  trackGaEvent,
   trackGtmEvent
 } from "@/lib/consent";
 
 const SESSION_KEY = "az_visitor_session";
 const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID?.trim() || "GTM-M3F8WJJC";
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID?.trim();
+
+function serviceFromPath(path: string) {
+  const match = path.match(/^\/services\/([^/]+)/);
+  return match ? match[1] : "general";
+}
 
 function getSessionId(): string {
   try {
@@ -79,13 +86,19 @@ export function AnalyticsTracker() {
       if (!link) return;
       if (link.href.includes("wa.me/")) {
         const currentPath = pathname || "/";
+        const service = serviceFromPath(currentPath);
         sendBeaconEvent({
           type: "whatsapp_click",
           path: currentPath
         });
         trackGtmEvent({
           event: "clic_whatsapp",
-          page: currentPath
+          page: currentPath,
+          service
+        });
+        trackGaEvent("clic_whatsapp", {
+          page: currentPath,
+          service
         });
       }
     };
@@ -94,9 +107,14 @@ export function AnalyticsTracker() {
     return () => document.removeEventListener("click", handleClick, true);
   }, [consented, pathname]);
 
-  if (!consented || !GTM_ID || pathname?.startsWith("/admin")) {
+  if (!consented || pathname?.startsWith("/admin")) {
     return null;
   }
 
-  return <GoogleTagManager gtmId={GTM_ID} />;
+  return (
+    <>
+      {GTM_ID && <GoogleTagManager gtmId={GTM_ID} />}
+      {GA_ID && <GoogleAnalytics gaId={GA_ID} />}
+    </>
+  );
 }

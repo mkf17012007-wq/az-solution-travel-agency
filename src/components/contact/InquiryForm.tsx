@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 import { siteConfig, whatsappHref } from "@/config/site";
 import { services } from "@/content/home";
 import { availabilitySlots, clientCities } from "@/content/pages";
-import { trackGtmEvent } from "@/lib/consent";
+import { trackGaEvent, trackGtmEvent } from "@/lib/consent";
 import type { FormMode } from "@/lib/contactSchema";
 import { MailIcon, WhatsAppIcon } from "@/components/icons";
 import { isTurnstileEnabled, TurnstileWidget } from "./TurnstileWidget";
@@ -173,6 +173,11 @@ export function InquiryForm({
         page: pathname || "/",
         mode,
         services: selectedServices
+      });
+      trackGaEvent("envoi_formulaire", {
+        page: pathname || "/",
+        mode,
+        service: selectedServices.join(", ") || "non précisé"
       });
     } catch {
       setError(
