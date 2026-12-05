@@ -2122,20 +2122,23 @@ section[id] {
 }
 
 .founder-photo {
+  position: relative;
   display: grid;
   place-items: center;
   aspect-ratio: 4 / 5;
   width: 100%;
+  overflow: hidden;
   border-radius: var(--radius-lg);
   background-color: var(--navy-900);
-  background-image: var(--img);
-  background-position: center top;
-  background-size: cover;
   box-shadow: var(--shadow);
   border: 2px solid rgba(212, 175, 55, 0.45);
   color: #bdb7a0;
   text-align: center;
   padding: 1.5rem;
+}
+
+.founder-photo__img {
+  object-fit: cover;
 }
 
 .founder-role {

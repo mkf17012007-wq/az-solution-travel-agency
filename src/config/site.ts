@@ -11,8 +11,8 @@ export const siteConfig = {
   agencyName: "AZ Solution SARL",
   foundedYear: 2022,
   domain: "www.azsolutionsarl.com",
-  logo: "/images/logo.png",
-  headerLogo: "/images/logo.png",
+  logo: "/images/logo.webp",
+  headerLogo: "/images/logo.webp",
   favicon: "/images/logo.png",
   description:
     "AZ Solution SARL vous accompagne dans la vente de matériaux de construction, la plomberie, le forage de puits et l'aménagement, l'auto-école, le placement de personnel, les cours de langues et l'immigration.",

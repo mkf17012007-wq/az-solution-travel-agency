@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import type { CSSProperties } from "react";
 import { ContactCta } from "@/components/home/ContactCta";
 import { PageHero } from "@/components/PageHero";
@@ -21,9 +22,6 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   const hasTeamImage = Boolean(teamImageSrc);
   const teamImage = hasTeamImage ? `url(${teamImageSrc})` : "none";
-  const founderImage = founderProfile.photoSrc
-    ? `url(${founderProfile.photoSrc})`
-    : "none";
 
   return (
     <>
@@ -69,18 +67,18 @@ export default function AboutPage() {
 
       <section className="section section--muted">
         <div className="container founder-section">
-          <div
-            className="founder-photo"
-            role="img"
-            aria-label={
-              founderProfile.photoSrc
-                ? `${founderProfile.name} — ${founderProfile.role}`
-                : "Photo du PDG d'AZ Solution à ajouter"
-            }
-            style={{ "--img": founderImage } as CSSProperties}
-          >
-            {!founderProfile.photoSrc && (
-              <span>Photo du PDG à ajouter (public/images/pdg-az.jpg)</span>
+          <div className="founder-photo">
+            {founderProfile.photoSrc ? (
+              <Image
+                src={founderProfile.photoSrc}
+                alt={`${founderProfile.name} — ${founderProfile.role}`}
+                fill
+                sizes="(max-width: 900px) 100vw, 360px"
+                className="founder-photo__img"
+                style={{ objectFit: "cover", objectPosition: "center top" }}
+              />
+            ) : (
+              <span>Photo du PDG à ajouter</span>
             )}
           </div>
           <div className="founder-content">
