@@ -2566,6 +2566,11 @@ section[id] {
   min-height: 48px;
 }
 
+.breadcrumb a {
+  min-width: 48px;
+  justify-content: center;
+}
+
 .site-footer__col ul {
   gap: 8px;
 }
