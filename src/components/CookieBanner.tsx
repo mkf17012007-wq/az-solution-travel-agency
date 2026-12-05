@@ -61,7 +61,13 @@ export function CookieBanner() {
         expérience. Vous pouvez accepter ou refuser ce suivi.{" "}
         <Link
           href="/confidentialite"
-          style={{ color: "inherit", textDecoration: "underline" }}
+          style={{
+            color: "inherit",
+            textDecoration: "underline",
+            display: "inline-flex",
+            alignItems: "center",
+            minHeight: "48px",
+          }}
         >
           Politique de confidentialité
         </Link>
@@ -77,6 +83,8 @@ export function CookieBanner() {
             padding: "0.5rem 1rem",
             borderRadius: "0.3rem",
             cursor: "pointer",
+            minHeight: "48px",
+            minWidth: "48px",
           }}
         >
           Accepter
@@ -91,6 +99,8 @@ export function CookieBanner() {
             padding: "0.5rem 1rem",
             borderRadius: "0.3rem",
             cursor: "pointer",
+            minHeight: "48px",
+            minWidth: "48px",
           }}
         >
           Refuser
