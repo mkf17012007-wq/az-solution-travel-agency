@@ -39,7 +39,21 @@ export const metadata: Metadata = {
     url: siteUrl,
     siteName: siteConfig.legalName,
     title: "AZ Solution SARL — Matériaux de construction, plomberie et services au Cameroun",
-    description: siteConfig.description
+    description: siteConfig.description,
+    images: [
+      {
+        url: `${siteUrl}/images/hero.webp`,
+        width: 1672,
+        height: 941,
+        alt: "AZ Solution SARL — matériaux, plomberie et services au Cameroun"
+      }
+    ]
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "AZ Solution SARL — Matériaux de construction, plomberie et services au Cameroun",
+    description: siteConfig.description,
+    images: [`${siteUrl}/images/hero.webp`]
   },
   robots: {
     index: true,

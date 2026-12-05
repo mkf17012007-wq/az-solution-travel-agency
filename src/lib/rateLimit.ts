@@ -63,7 +63,8 @@ function checkLocalRateLimit(
 export async function checkRateLimit(
   key: string,
   limit = 5,
-  windowMs = 10 * 60 * 1000
+  windowMs = 10 * 60 * 1000,
+  options: { failClosed?: boolean } = {}
 ): Promise<RateLimitResult> {
   if (!hasPostgres) {
     return checkLocalRateLimit(key, limit, windowMs);
@@ -75,11 +76,21 @@ export async function checkRateLimit(
     const code = (error as { code?: string })?.code ?? "erreur inconnue";
     const message =
       (error as { message?: string })?.message ?? "message indisponible";
+    const failClosed = options.failClosed ?? false;
     console.error(
-      "[AZ Solution] Rate limit PostgreSQL indisponible, requete autorisee (fail-open) :",
+      `[AZ Solution] Rate limit PostgreSQL indisponible, requete ${
+        failClosed ? "refusee (fail-closed)" : "autorisee (fail-open)"
+      } :`,
       code,
       message
     );
+    if (failClosed) {
+      return {
+        allowed: false,
+        remaining: 0,
+        retryAfterSeconds: Math.ceil(windowMs / 1000)
+      };
+    }
     return {
       allowed: true,
       remaining: limit,

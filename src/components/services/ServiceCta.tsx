@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { whatsappHref } from "@/config/site";
 import { ContactDialog } from "../contact/ContactDialog";
 import { WhatsAppIcon } from "../icons";
@@ -27,9 +28,9 @@ export function ServiceCta({ title, slug }: ServiceCtaProps) {
             buttonLabel="Demander une évaluation"
             defaultServices={[slug]}
           />
-          <a className="btn btn--outline-light btn--lg" href="/contact">
+          <Link className="btn btn--outline-light btn--lg" href="/contact">
             Voir la page contact
-          </a>
+          </Link>
           <a
             className="btn btn--whatsapp btn--lg"
             href={whatsappHref(message)}

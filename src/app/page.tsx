@@ -28,10 +28,10 @@ export const metadata: Metadata = {
     description: homeDescription,
     images: [
       {
-        url: `https://${siteConfig.domain}/images/logo.png`,
-        width: 382,
-        height: 512,
-        alt: "Logo AZ Solution SARL"
+        url: `https://${siteConfig.domain}/images/hero.webp`,
+        width: 1672,
+        height: 941,
+        alt: "AZ Solution SARL — matériaux, plomberie et services au Cameroun"
       }
     ]
   },
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     title: homeTitle,
     description: homeDescription,
     images: [
-      `https://${siteConfig.domain}/images/logo.png`
+      `https://${siteConfig.domain}/images/hero.webp`
     ]
   }
 };

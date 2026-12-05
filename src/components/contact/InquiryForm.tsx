@@ -167,10 +167,6 @@ export function InquiryForm({
         whatsappLinks: payload.whatsappLinks || []
       });
 
-      if (turnstileRequired) {
-        setTurnstileReset((count) => count + 1);
-      }
-
       trackGtmEvent({
         event: "formulaire_envoye",
         page: pathname || "/",

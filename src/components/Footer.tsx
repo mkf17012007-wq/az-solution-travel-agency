@@ -5,12 +5,12 @@ import { services } from "@/content/home";
 import {
   ClockIcon,
   FacebookIcon,
-  GlobeIcon,
   InstagramIcon,
   LinkedInIcon,
   MailIcon,
   MapPinIcon,
   PhoneIcon,
+  TikTokIcon,
   WhatsAppIcon
 } from "./icons";
 
@@ -20,7 +20,7 @@ export function Footer() {
     { href: siteConfig.socials.facebook, label: "Facebook", icon: FacebookIcon },
     { href: siteConfig.socials.instagram, label: "Instagram", icon: InstagramIcon },
     { href: siteConfig.socials.linkedin, label: "LinkedIn", icon: LinkedInIcon },
-    { href: siteConfig.socials.tiktok, label: "TikTok", icon: null }
+    { href: siteConfig.socials.tiktok, label: "TikTok", icon: TikTokIcon }
   ].filter((item) => item.href);
 
   return (
@@ -47,11 +47,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                {Icon ? (
-                  <Icon size={20} />
-                ) : (
-                  <span className="tiktok-link">t</span>
-                )}
+                <Icon size={20} />
               </a>
             ))}
             </div>

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { heroChips } from "@/content/home";
 import { ContactDialog } from "../contact/ContactDialog";
@@ -28,7 +29,7 @@ export function Hero() {
           </span>
 
           <h1 className="hero__title">
-            Vos projets de construction et d'aménagement{" "}
+            Vos projets de construction et d&apos;aménagement{" "}
             <span>en toute confiance.</span>
           </h1>
 
@@ -36,7 +37,7 @@ export function Hero() {
             Vente de matériaux de construction, plomberie, forage de puits et
             aménagement, auto-école, placement de personnel, cours de langues et
             immigration : AZ Solution vous accompagne de la première démarche
-            jusqu'à la réalisation.
+            jusqu&apos;à la réalisation.
           </p>
 
           <div className="hero__actions">
@@ -44,9 +45,9 @@ export function Hero() {
               buttonClassName="btn btn--primary btn--lg"
               buttonLabel="Demander une évaluation"
             />
-            <a className="btn btn--ghost btn--lg" href="#services">
+            <Link className="btn btn--ghost btn--lg" href="#services">
               Découvrir nos services
-            </a>
+            </Link>
           </div>
 
           <ul className="hero__chips">

@@ -1,25 +1,42 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import {
+  CONSENT_EVENT,
   readAnalyticsConsent,
   writeAnalyticsConsent,
   type AnalyticsConsent
 } from "@/lib/consent";
 
+function subscribe(callback: () => void) {
+  window.addEventListener(CONSENT_EVENT, callback);
+  window.addEventListener("storage", callback);
+  return () => {
+    window.removeEventListener(CONSENT_EVENT, callback);
+    window.removeEventListener("storage", callback);
+  };
+}
+
+function getSnapshot() {
+  return readAnalyticsConsent();
+}
+
+function getServerSnapshot() {
+  return null;
+}
+
 export function CookieBanner() {
-  const [visible, setVisible] = useState(false);
+  const consent = useSyncExternalStore(
+    subscribe,
+    getSnapshot,
+    getServerSnapshot
+  );
 
-  useEffect(() => {
-    setVisible(readAnalyticsConsent() === null);
-  }, []);
-
-  if (!visible) return null;
+  if (consent !== null) return null;
 
   const choose = (value: AnalyticsConsent) => {
     writeAnalyticsConsent(value);
-    setVisible(false);
   };
 
   return (

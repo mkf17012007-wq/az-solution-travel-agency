@@ -2538,13 +2538,3 @@ section[id] {
   }
 }
 
-/* TikTok link */
-.tiktok-link {
-  display: inline-block;
-  color: #eadfb8;
-  font-size: 1.4rem;
-  line-height: 1;
-  text-decoration: none;
-  font-weight: 700;
-  vertical-align: middle;
-}

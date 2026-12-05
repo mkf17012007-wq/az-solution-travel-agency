@@ -40,10 +40,11 @@ export default function AboutPage() {
         <h2 className="section-title">Deux villes, une seule ambition</h2>
           <p>
            Fondée en {siteConfig.foundedYear} par M. Wandji Loïck, AZ Solution accompagne les
-          particuliers et les entreprises à Douala, Yaoundé et à l&apos;international. Ce
-          qui a commencé avec l&apos;immigration et le voyage (AZ Solution Travel Agency)
-          s&apos;est élargi à cinq autres pôles complémentaires, toujours avec la même
-          exigence dans le suivi des dossiers.
+          particuliers et les entreprises à Douala, Yaoundé et à l&apos;international. Partie
+          de la vente de matériaux et de la plomberie, l&apos;entreprise a progressivement
+          élargi son offre au forage de puits, à l&apos;aménagement, aux cours de langues,
+          au placement de personnel et à l&apos;auto-école, avant d&apos;ajouter
+          l&apos;immigration — toujours avec la même exigence dans le suivi des dossiers.
         </p>
         <p>
           Notre organisation interne — accueil, pôle commercial, pôle technique et
@@ -112,7 +113,7 @@ export default function AboutPage() {
               </div>
               <div>
                 <CheckIcon size={22} />
-                <span>Suivi jusqu'au bout</span>
+                <span>Suivi jusqu&apos;au bout</span>
               </div>
             </div>
           </div>

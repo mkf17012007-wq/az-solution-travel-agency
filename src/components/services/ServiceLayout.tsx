@@ -102,9 +102,9 @@ export function ServiceLayout({ page }: ServiceLayoutProps) {
                 buttonLabel="Demander une évaluation"
                 defaultServices={[formServiceSlug]}
               />
-              <a className="btn btn--ghost btn--lg" href="/contact">
+              <Link className="btn btn--ghost btn--lg" href="/contact">
                 Nous contacter
-              </a>
+              </Link>
             </div>
           </div>
           <div className="service-hero__media">

@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Témoignages à Douala & Yaoundé | AZ Solution",
   description:
-    "Découvrez les retours des clients accompagnés par AZ Solution, en texte, en photo et en vidéo streaming. Retours sur le déménagement, la plomberie, les cours de langues et bien plus.",
+    "Découvrez les retours des clients accompagnés par AZ Solution, en texte, en photo et en vidéo. Retours sur les matériaux, la plomberie et le forage, les cours de langues, l'immigration et bien plus.",
   alternates: { canonical: "/temoignages" }
 };
 

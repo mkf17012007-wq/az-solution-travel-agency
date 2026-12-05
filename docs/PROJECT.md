@@ -169,7 +169,7 @@ Chaque page de service (`/services/[slug]`) génère automatiquement :
 - `feat:`Nouvelle fonctionnalité
 - `fix:`Correction de bug
 - `refactor:`Refactoring sans changement de comportement
-- `docs:)`Modification de documentation
+- `docs:`Modification de documentation
 - `chore:`Tâches de maintenance
 
 ### Formulaires de contact
