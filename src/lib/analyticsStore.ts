@@ -104,8 +104,16 @@ export async function recordInquiryEvent(item: {
   });
 }
 
-export async function getStreamingVideos() {
-  return analyticsStoreDriver.withRead((store) => store.streamingVideos);
+export async function getStreamingVideos(): Promise<StreamingVideoItem[]> {
+  try {
+    return await analyticsStoreDriver.withRead((store) => store.streamingVideos);
+  } catch (error) {
+    console.warn(
+      "[AZ Solution] Vidéos streaming indisponibles, affichage des témoignages statiques :",
+      error
+    );
+    return [];
+  }
 }
 
 export async function addStreamingVideo(input: {

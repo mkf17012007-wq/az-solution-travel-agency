@@ -11,13 +11,16 @@ import {
   recordWhatsappClick
 } from "@/lib/analyticsStore";
 
-const holder = vi.hoisted(() => ({ data: null as unknown }));
+const holder = vi.hoisted(() => ({ data: null as unknown, failRead: false }));
 
 vi.mock("./store", () => ({
   analyticsStoreDriver: {
     withTransaction: async (work: (data: unknown) => unknown) =>
       work(holder.data),
-    withRead: async (work: (data: unknown) => unknown) => work(holder.data)
+    withRead: async (work: (data: unknown) => unknown) => {
+      if (holder.failRead) throw new Error("stockage indisponible");
+      return work(holder.data);
+    }
   }
 }));
 
@@ -35,6 +38,7 @@ const validVideo = {
 beforeEach(() => {
   store = emptyStore();
   holder.data = store;
+  holder.failRead = false;
 });
 
 describe("recordPageView", () => {
@@ -155,6 +159,16 @@ describe("videos streaming", () => {
     expect(await deleteStreamingVideo(result.item.id)).toBe(true);
     expect(await deleteStreamingVideo("absent")).toBe(false);
     expect(await getStreamingVideos()).toHaveLength(0);
+  });
+
+  it("renvoie une liste vide si le stockage est indisponible", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    try {
+      holder.failRead = true;
+      await expect(getStreamingVideos()).resolves.toEqual([]);
+    } finally {
+      warn.mockRestore();
+    }
   });
 });
 
