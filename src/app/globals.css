@@ -2571,6 +2571,13 @@ section[id] {
   justify-content: center;
 }
 
+.filter-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+}
+
 .site-footer__col ul {
   gap: 8px;
 }
